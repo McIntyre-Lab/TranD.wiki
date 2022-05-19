@@ -4,7 +4,7 @@
 * [Installation](#installation)
 * [TranD Overview](#trand-overview)
 * [Transcriptome Consolidation](#transcriptome-consolidation)
-  * [Example command line usage: Consolidate GTF and calculate complexity measures only (do not generate events)]()
+  * [Example command line usage: Consolidate GTF and calculate complexity measures only (do not generate events)](#example-command-line-usage-consolidate-gtf-and-calculate-complexity-measures-only-do-not-generate-events)
 * [Single Transcriptome Evaluation](#single-transcriptome-evaluation)
   * [Pairwise Mode](#pairwise-mode)
   * [Gene Mode](#gene-mode)
@@ -118,7 +118,8 @@ $ trand GTF.gtf --consolidate --consolPrefix tr --complexityOnly --outdir /path/
 2. Include consolidate flag (--consolidate) to consolidate transcripts prior to generating complexity measures.  If omitted, the tool will not consolidate transcripts in the input GTF file.  Complexity measure and events will be generated on the input GTF file directly.
 3. Include complexity only flag (--complexityOnly) to generate complexity measures and exit before generating events.
 4. A user-specified prefix (--consolPrefix) to be added to consolidated transcript_id values (default: “tr”).
-5. Full path to output directory. If the directory does not exist it will be created. To overwrite output files in a preexisting directory, use the –force/-f option.
+5. Full path to output directory.
+6. If the directory does not exist it will be created. To overwrite output files in a preexisting directory, use the –force/-f option.
 ##### Output:
 1. Box plots of complexity metrics (complexity_plots.png) 
    - number of transcripts per gene
@@ -157,13 +158,32 @@ $ trand GTF.gtf --consolidate --consolPrefix tr --complexityOnly --outdir /path/
 5. Key file (transcript_id_2_consolidation_id.csv) connecting each transcript_id value in the input GTF to the transcript_id value in the consolidated output GTF.
    - gene_id
    - transcript_id: transcript_id in the starting GTF file
-   - consolidation_transcript_id, transcript_id in the output consolidation GTF file
+   - consolidation_transcript_id: transcript_id in the output consolidation GTF file
 
 ## Single Transcriptome Evaluation
 With input of a single transcriptome, TranD generates complexity measures from the input GTF file or, if specified, from the consolidated GTF file.  Gene level complexity measures can be calculated by comparing pairs of transcripts within a gene (‘pairwise’) or by comparing all transcripts within a gene (‘gene’). If ‘gene’ mode is selected then a CSV file containing all possible exon regions and exon fragments is created along with a summary plot describing the transcriptome.
 
 ### Pairwise Mode
+Pairwise mode 
 
 ### Gene Mode
+Gene mode compares all transcripts within each gene and outputs a transcriptome summary plot like the example below (_D. melanogaster_ r6.17) and generates exon region and exon fragment event files representing the exonic space of each gene.
+<img src="https://data.rc.ufl.edu/pub/mcintyre/trand/one_gtf/d_melanogaster_6.17/TranD_gene_dmel617/transcriptome_summary_plot.png" width="780" height="600" >
+#### Example command line usage: Generate event file by comparing all transcript for a gene and output transcriptome summary plot
+NOTE: If you want to keep intron retention events, add --keepir (Default: remove transcripts with intron retention)
+```
+$ trand GTF.gtf --ea gene --keepir --outdir /path/to/output
+```
+##### Input:
+Inputs are the same as [above](#input)
+##### Output:
+1. Complexity (and consolidation if --consolidate used) output files described [above](#output)
+2. A CSV file of exon regions (event_analysis_er.csv)
+3. A CSV file of exon fragments (event_analysis_ef.csv)
+4. A CSV file of transcript_id values (ir_transcripts.csv) for transcripts with intron retention events when compared to all other transcripts of the gene (NOTE: this file is empty if --keepir is not used)
+5. A CSV file of all junctions in the transcriptome with columns for gene_id, transcript_id, and coords (_chrom_:_start-10_:_end+9_:_strand_, where start coordinate is 1-based)
+11. Plot (transcriptome_summary_plot.png) and auto-generated figure legend (transcriptome_summary_plot.rtf) for a summary of the transcriptome structure
+12. Plot (all_gene_prop_nt_variability.png) and auto-generated figure legend (all_gene_prop_nt_variability.rtf) for the distribution of the proportion of nucleotide variability (calculated as the number of nucleotides that are contained in at least one but not all exons of the gene over the total number of nucleotides included in at least one exon of the gene).
+13. Plot () and auto-generated figure legend ()
 
 ## Comparison of Two Transcriptomes
