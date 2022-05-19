@@ -1,6 +1,6 @@
 
 ***
-### Table of Contents
+## Table of Contents
 * [Installation](#installation)
 * [TranD Overview](#trand-overview)
 * [Transcriptome Consolidation](#transcriptome-consolidation)
