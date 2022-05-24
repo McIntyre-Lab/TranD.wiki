@@ -8,7 +8,9 @@
 * [Single Transcriptome Evaluation](#single-transcriptome-evaluation)
   * [Pairwise Mode](#pairwise-mode)
   * [Gene Mode](#gene-mode)
-* [Comparison of Two Transcriptomes](#comparison-of-two-transcriptome)
+    * [Example command line usage: Generate event file by comparing all transcript for a gene and output transcriptome summary plot](#example-command-line-usage-generate-event-file-by-comparing-all-transcript-for-a-gene-and-output-transcriptome-summary-plot)
+* [Comparison of Two Transcriptomes](#comparison-of-two-transcriptomes)
+  * [Example command line for comparing two transcriptomes](#example-command-line-for-comparing-two-transcriptomes)
 ***
 
 ## Installation
@@ -164,7 +166,7 @@ $ trand GTF.gtf --consolidate --consolPrefix tr --complexityOnly --outdir /path/
 With input of a single transcriptome, TranD generates complexity measures from the input GTF file or, if specified, from the consolidated GTF file.  Gene level complexity measures can be calculated by comparing pairs of transcripts within a gene (‘pairwise’) or by comparing all transcripts within a gene (‘gene’). If ‘gene’ mode is selected then a CSV file containing all possible exon regions and exon fragments is created along with a summary plot describing the transcriptome.
 
 ### Pairwise Mode
-Pairwise mode 
+Pairwise mode compares all transcript pairs within each gene and outputs...
 
 ### Gene Mode
 Gene mode compares all transcripts within each gene and outputs a transcriptome summary plot like the example below (_D. melanogaster_ r6.17) and generates exon region and exon fragment event files representing the exonic space of each gene.
@@ -187,3 +189,30 @@ Inputs are the same as [above](#input)
 13. Plot () and auto-generated figure legend ()
 
 ## Comparison of Two Transcriptomes
+Compare two transcriptomes that are from the same genomic coordinates (both sets of transcript coordinates map to the same genome). Transcriptomes must have shared gene_id values for transcripts to be compared within each shared gene.
+
+#### Example command line for comparing two transcriptomes:
+```
+trand \
+    /path/to/reads.gtf \	# GTF of first transcriptome
+    /path/to/ref.gtf \		# GTF of second transcriptome
+    -o /path/to/outdir \	# TranD output directory
+    -1 name1 \			# Name for first transcriptome (default: “d1”)
+    -2 name2 \			# Name for second transcriptome (default: “d2”)
+    -p both \			# Output option for table of transcript pairs
+    -i \			# Skip intermediate output files
+    -f \			# Force output to overwrite if running again
+    -n 8			# Number of CPU (default: 1)
+```
+##### Input:
+1. Two GTF files corresponding to the transcriptomes of interest. Files must contain “exon” features with transcript_id and gene_id values indicated in attributes.
+2. Names associated with each transcriptome to be used in output tables and plots (default: “d1” and “d2”). Names must be alphanumeric with no spaces or special characters other than “_”.
+3. Full path to output directory, if it does not exist, it will automatically be created. The directory can already exist, and the output files will be replaced if present in directory and “--force/-f” option is set.
+4. Output category option allows user to select the output table of transcript pairs to only be minimum pairs from the “first” transcriptome, only minimum pairs from the “second” transcriptome, minimum pairs for “both” transcriptomes (minimum pair in either), or output “all” pairwise transcript pairs regardless of minimum pair classification. (Default: “both”)
+5. Number of CPU to use for parallelization (default: 1, no parallelization). TranD splits by gene to each CPU so if you have many genes with lower numbers of transcripts then increasing this value will help with speed (genes with higher numbers of transcripts may not benefit as well).
+6. **Optional**: Indicator to skip output of intermediate files (“--skip-intermediate/-i”) and only output the minimum distance output file and all plots.
+##### Output:
+1. Output CSV file (called _pairwise_transcript_distance.csv_ if output category is “all”, or _minimum_pairwise_transcript_distance.csv_ otherwise) which includes the transcript distance and minimum distance output for all pairwise transcripts pairs (“all”), all minimum pairs of the first transcriptome to the second transcriptome (“first”), all minimum pairs of the second transcriptome to the frist transcriptome (“second”), or the minimum pairs for either the first transcriptome and/or the second transcriptome (“both”). The distance columns are described in [_transcript_distance_column_descriptions.xlsx_]() (first 56 columns of output file). The minimum distance columns are described in [_minimum_distance_column_descriptions.xlsx_]() (last 36 columns of output file).
+2. Box plots of complexity metrics (_[name]_complexity_plots.png_) and automatically generated figure legend (_[name]_complexity_plots.rtf_) for each transcriptome, where _[name]_ represents the names given to each transcriptome (or “d1” and “d2” as default).
+3. Various plots described in TranD manuscript and automatically generated figure legends for each.
+4. If intermediate files are output (no “-i”), CSV file of pairwise events generated for each pair is output (_event_analysis.csv_).
