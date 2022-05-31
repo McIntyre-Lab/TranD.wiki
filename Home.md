@@ -1,5 +1,8 @@
 # Welcome to the TranD project!
 
+## User Guide
+For instructions on how to install and use TranD see the [User Guide](https://github.com/McIntyre-Lab/TranD/wiki/User-Guide).
+
 ## Precomputed Datasets
 We prepared sets of precomputed TranD output files for commonly used genomes. See the [TranD Precomputed Data](https://github.com/McIntyre-Lab/TranD/wiki/Precomputed-Output) page for a list of precomputed outputs for popular genomes and pairwise comparisons.
 ## New Data Requests
