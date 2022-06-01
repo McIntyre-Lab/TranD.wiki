@@ -9,11 +9,11 @@ This data was computed from pairwise and full gene transcript complements in a s
   * [TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/one_gtf/d_melanogaster_6.17/)
 * D. simulans FlyBase r2.02
   * [Input GTF](https://ftp.flybase.net/releases/FB2017_04/dsim_r2.02/gtf/dsim-all-r2.02.gtf.gz)
-  * [TranD Output](TODO)
+  * [TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/one_gtf/d_simulans_2.02/)
 * Z. Mays
 
 # Two GTF TranD
 This data was computed from pairwise comparisons between genes in two GTF files. Transcripts are compared for each gene pair.
 
-* C. elegans L1 vs Adult
+* 
 * 
