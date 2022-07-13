@@ -170,7 +170,7 @@ Pairwise mode compares all transcript pairs within each gene and outputs...
 
 ### Gene Mode
 Gene mode compares all transcripts within each gene and outputs a transcriptome summary plot like the example below (_D. melanogaster_ r6.17) and generates exon region and exon fragment event files representing the exonic space of each gene.
-<img src="https://data.rc.ufl.edu/pub/mcintyre/trand/one_gtf/d_melanogaster_6.17/TranD_gene_dmel617/transcriptome_summary_plot.png" width="780" height="600" >
+<img src="https://data.rc.ufl.edu/pub/mcintyre/trand/one_gtf/d_melanogaster_6.17/gene/transcriptome_summary_plot.png" width="780" height="600" >
 #### Example command line usage: Generate event file by comparing all transcript for a gene and output transcriptome summary plot
 NOTE: If you want to keep intron retention events, add --keepir (Default: remove transcripts with intron retention)
 ```
