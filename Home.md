@@ -1,4 +1,5 @@
 # Welcome to the TranD project!
+<img src="https://github.com/McIntyre-Lab/TranD/blob/main/docs/TranD_logo_white_bg.png" width="445" height="175">
 
 ## User Guide
 For instructions on how to install and use TranD see the [User Guide](https://github.com/McIntyre-Lab/TranD/wiki/User-Guide).
