@@ -14,16 +14,28 @@
 ***
 
 ## Installation
-To install TranD run
+To install TranD create a new conda environment with python (>=3.7)
 ```
+conda create TranD python=3.8
+```
+For the most recent PyPI release, activate the new environment and install with pip:
+```
+conda activate TranD
 pip install trand
 ```
-in activated conda or virtualenv environment
+OR
 
-If you clone this repository you can use the source/requirements.txt file to pip install required dependencies with
+For the most recent code in this repository, set up a development environment by cloning the repository:
 ```
-pip install -r source/requirements.txt
+git clone https://github.com/McIntyre-Lab/TranD.git
 ```
+Then, change directories (cd) into the source directory of the TranD clone and install TranD using pip:
+```
+conda activate TranD
+cd /path/to/TranD/source
+pip install -e .
+```
+
 See the [PyPI TranD page](https://pypi.org/project/trand/) for reference.
 
 We will add a conda trand package in the near future.
