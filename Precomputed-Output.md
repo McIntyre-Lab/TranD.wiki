@@ -7,7 +7,7 @@ This data was computed from pairwise and full gene transcript complements in a s
 
 * C. elegans - Ensembl WBcel235.49
 ([Input GTF](http://ftp.ensemblgenomes.org/pub/metazoa/release-49/gtf/caenorhabditis_elegans/Caenorhabditis_elegans.WBcel235.49.gtf.gz))
-([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/one_gtf/c_elegans/))
+([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/one_gtf/c_elegans_WBcel235.49))
 
 * D. rerio - GRCz11
 ([Input GTF](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/002/035/GCF_000002035.6_GRCz11/GCF_000002035.6_GRCz11_genomic.gtf.gz))
@@ -15,11 +15,11 @@ This data was computed from pairwise and full gene transcript complements in a s
 
 * D. melanogaster - FlyBase r6.17
 ([Input GTF](https://ftp.flybase.net/releases/FB2017_04/dmel_r6.17/gtf/dmel-all-r6.17.gtf.gz))
-([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/one_gtf/d_melanogaster_6.17/))
+([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/one_gtf/d_melanogaster_6.17))
 
 * D. simulans - FlyBase r2.02
 ([Input GTF](https://ftp.flybase.net/releases/FB2017_04/dsim_r2.02/gtf/dsim-all-r2.02.gtf.gz))
-([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/one_gtf/d_simulans_2.02/))
+([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/one_gtf/d_simulans_2.02))
 
 * G. gallus - GRCg7b
 ([Input GTF](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/016/699/485/GCF_016699485.2_bGalGal1.mat.broiler.GRCg7b/GCF_016699485.2_bGalGal1.mat.broiler.GRCg7b_genomic.gtf.gz))
