@@ -5,11 +5,11 @@
 * [TranD Overview](#trand-overview)
 * [Transcriptome Consolidation](#transcriptome-consolidation)
   * [Example command line usage: Consolidate GTF and calculate complexity measures only (do not generate events)](#example-command-line-usage-consolidate-gtf-and-calculate-complexity-measures-only-do-not-generate-events)
-* [Single Transcriptome Evaluation](#single-transcriptome-evaluation)
+* [Single Transcriptome Evaluation](#single-transcriptome-evaluation) (TranD 1 GTF)
   * [Pairwise Mode](#pairwise-mode)
   * [Gene Mode](#gene-mode)
     * [Example command line usage: Generate event file by comparing all transcript for a gene and output transcriptome summary plot](#example-command-line-usage-generate-event-file-by-comparing-all-transcript-for-a-gene-and-output-transcriptome-summary-plot)
-* [Comparison of Two Transcriptomes](#comparison-of-two-transcriptomes)
+* [Comparison of Two Transcriptomes](#comparison-of-two-transcriptomes) (TranD 2 GTF)
   * [Example command line for comparing two transcriptomes](#example-command-line-for-comparing-two-transcriptomes)
 ***
 
