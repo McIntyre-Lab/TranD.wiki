@@ -47,9 +47,9 @@ awk '$3=="transcript"||$3=="exon"' ensembl_Homo_sapiens.GRCh38.104.chr_patch_hap
 ## Run gffcompare on refseq GTF using ensembl GTF file for annotation
 gffcompare -r ${OUTD}/hg38_ensembl_xrpt_exon.gtf -o ${OUTD}/hg38_refseq_2_ensembl ${ROZ}/${RSGTF}
 ```
-To update the GTF files with the corrected associated gene_id values, [correct_gffcompare_GTF_gene_id_05avn.py](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/human_hg38_refseq_vs_ensembl/scripts/correct_gffcompare_GTF_gene_id_05avn.py) is used:
+To update the GTF files with the corrected associated gene_id values, use the TranD utility [correct_gffcompare_GTF_gene_id_05avn.py](https://github.com/McIntyre-Lab/TranD/utilities/correct_gffcompare_GTF_gene_id_05avn.py):
 ```
-python $PROJ/scripts/correct_gffcompare_GTF_gene_id_05avn.py \
+python correct_gffcompare_GTF_gene_id_05avn.py \
     -a ${OUTD}/hg38_refseq_2_ensembl.annotated.gtf \
     -k \
     -g ${ROZ}/${RSGTF} \
