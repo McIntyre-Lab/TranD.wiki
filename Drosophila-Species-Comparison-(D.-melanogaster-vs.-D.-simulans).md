@@ -6,6 +6,18 @@ More detailed [documentation](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf
 
 For more information on how to run TranD, see the [User Guide](https://github.com/McIntyre-Lab/TranD/wiki/User-Guide).
 
+# Prepare orthologous gene file
+
+Reformat [annotated ortholog file from FlyBase](https://ftp.flybase.net/releases/FB2017_04/precomputed_files/orthologs/dmel_orthologs_in_drosophila_species_fb_2017_04.tsv.gz) to contain only D. melanogaster to D. simulans, split coordinates into separate columns (FlyBase format = start..end), make strand value +/- (FlyBase format = 1/-1), remove “Dsim\” from the Ortholog_GeneSymbol elements, and flag one-to-one orthologs (one D. simulans gene is orthologous to only one D. melanogaster gene and vice versa).
+
+```
+python reformat_FB_orthologs.py \
+    -i dmel_orthologs_in_drosophila_species_fb_2017_04.tsv \
+    -s Dsim \
+    -n sim \
+    -o dmel_orthologs_dsim_fb_2017_04.csv
+```
+
 # Get reference transcript FASTA sequences
 
 Transcript sequences are extracted to be mapped to the reference genome of each species.
@@ -156,3 +168,93 @@ trand \
     -f \
     -n ${N_CPU}
 ```
+
+# Combine mapped reference with orthologous genes
+
+Combine mapped reference genes and annotated orthologous gene information to identify genes that do not reciprocally map back to the annotation in either species to remove from further comparisons.
+
+```
+python make_mapped_ref_ortho_gene_list_03avn.py \
+    --pairwise1 TranD_mel2mel_ref_vs_map/mel_ref_vs_mel_map_pairwise_transcript_distance.csv \
+    --pairwise2 TranD_sim2sim_ref_vs_map/sim_ref_vs_sim_map_pairwise_transcript_distance.csv \
+    -n1 mel,mel_ref,mel_map \
+    -n2 sim,sim_ref,sim_map \
+    --ortholog dmel_orthologs_dsim_fb_2017_04.csv \
+    --gene1 mel_geneID \
+    --gene2 sim_geneID \
+    -o mel_sim_mapped_ortho_gene_info.csv \
+    -list1 mel_mapped_retained_gene.txt \
+    -list2 sim_mapped_retained_gene.txt
+```
+
+Subset the mapped GTF for gene where all transcripts map back to exact junctions (in both species if the gene is an ortholog) using the TranD utility [subset_gtf_simple_03avn.py](https://github.com/McIntyre-Lab/TranD/utilities/subset_gtf_simple_03avn.py)
+
+```
+python subset_gtf_simple_03avn.py \
+    -g mel2mel_corrected_associated_gene.gtf \
+    -t gene_id \
+    -i mel_mapped_retained_gene.txt \
+    -o mel2mel_subset_mapped_ref.gtf
+
+python subset_gtf_simple_03avn.py \
+    -g mel2sim_corrected_associated_gene.gtf \
+    -t gene_id \
+    -i sim_mapped_retained_gene.txt \
+    -o mel2sim_subset_mapped_ref.gtf
+
+python subset_gtf_simple_03avn.py \
+    -g sim2mel_corrected_associated_gene.gtf \
+    -t gene_id \
+    -i mel_mapped_retained_gene.txt \
+    -o sim2mel_subset_mapped_ref.gtf
+
+python subset_gtf_simple_03avn.py \
+    -g sim2sim_corrected_associated_gene.gtf \
+    -t gene_id \
+    -i sim_mapped_retained_gene.txt \
+    -o sim2sim_subset_mapped_ref.gtf
+```
+
+# Union reference
+
+To make a union reference containing all unique splice junction chains across the two species, the subset GTF of each are concatenated together and consolidated with TranD on D. melanogaster coordinates and on D. simulans coordinates:
+
+```
+cat mel2mel_subset_mapped_ref.gtf sim2mel_subset_mapped_ref.gtf \
+    > combine2mel_corrected_associated_gene.gtf
+mkdir -p TranD_consol_union_2_mel
+
+trand \
+    combine2mel_corrected_associated_gene.gtf \
+    -c \
+    -k \
+    -e gene \
+    --consolidate \
+    --consolPrefix tr \
+    -x union2mel \
+    -l TranD_consol_union_2_mel/TranD_consol_union_2_mel.log \
+    -o TranD_consol_union_2_mel \
+    -f \
+    -n ${N_CPU}
+
+cat mel2sim_subset_mapped_ref.gtf sim2sim_subset_mapped_ref.gtf \
+    > combine2sim_corrected_associated_gene.gtf
+mkdir -p TranD_consol_union_2_sim
+
+trand \
+    combine2sim_corrected_associated_gene.gtf \
+    -c \
+    -k \
+    -e gene \
+    --consolidate \
+    --consolPrefix tr \
+    -x union2sim \
+    -l TranD_consol_union_2_sim/TranD_consol_union_2_sim.log \
+    -o TranD_consol_union_2_sim \
+    -f \
+    -n ${N_CPU}
+```
+
+The GTF of the union reference on the D. melanogaster coordinates is TranD_consol_union_2_mel/union2mel_consolidated_transcriptome.gtf in the example given and can be downloaded from [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/union_reference/union2mel_consolidated_transcriptome.gtf).
+
+The GTF of the union reference on the D. simulans coordinates is TranD_consol_union_2_sim/union2sim_consolidated_transcriptome.gtf in the example given and can be downloaded from [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/union_reference/union2sim_consolidated_transcriptome.gtf).
