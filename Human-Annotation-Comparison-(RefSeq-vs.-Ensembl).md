@@ -55,6 +55,7 @@ python correct_gffcompare_GTF_gene_id_05avn.py \
     -g ${ROZ}/${RSGTF} \
     -o ${OUTD}/hg38_refseq_2_ensembl_corrected_associated_gene.gtf
 ```
+NOTE: The -k argument used here ensures that if there is a RefSeq gene with no exon overlap to an Ensembl gene, the RefSeq gene retains the RefSeq gene_id value (without the -k option, all gene_id values are replaced with either a reference gene_id or a gffcompare XLOC identifier)
 
 # Splice junction consolidation of each annotation
 Annotations may contain transcripts with identical splice junction chains, these are consolidated within each reference first.
