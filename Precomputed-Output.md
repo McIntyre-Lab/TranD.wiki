@@ -37,11 +37,11 @@ This data was computed from pairwise and full gene transcript complements in a s
 ([Input](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/017/654/675/GCF_017654675.1_Xenopus_laevis_v10.1/GCF_017654675.1_Xenopus_laevis_v10.1_genomic.gtf.gz))
 ([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/one_gtf/x_laevis_10.1))
 
-* Z. Mays - B73v4
+* Z. mays - B73v4
 ([Input GTF](http://ftp.ensemblgenomes.org/pub/plants/release-41/gtf/zea_mays/Zea_mays.B73_RefGen_v4.41.gtf.gz))
 ([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/one_gtf/z_mays_B73v4))
 
-* Z. Mays - B73v5
+* Z. mays - B73v5
 ([Input GTF](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/902/167/145/GCF_902167145.1_Zm-B73-REFERENCE-NAM-5.0/GCF_902167145.1_Zm-B73-REFERENCE-NAM-5.0_genomic.gtf.gz))
 ([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/one_gtf/z_mays_B73v5))
 
