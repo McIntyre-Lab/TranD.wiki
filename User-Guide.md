@@ -199,7 +199,7 @@ Inputs are the same as [above](#input)
 2. A CSV file of exon regions (event_analysis_er.csv)
 3. A CSV file of exon fragments (event_analysis_ef.csv)
 4. A CSV file of transcript_id values (ir_transcripts.csv) for transcripts with intron retention events when compared to all other transcripts of the gene (NOTE: this file is empty if --keepir is not used)
-5. A CSV file of all junctions in the transcriptome with columns for gene_id, transcript_id, and coords (_chrom_:_start-10_:_end+9_:_strand_, where start coordinate is 1-based)
+5. A CSV file of all junctions in the transcriptome with columns for gene_id, transcript_id, and coords (_chrom_:_start-10_:_end+9_:_strand_, where start coordinate is 0-based)
 11. Plot (transcriptome_summary_plot.png) and auto-generated figure legend (transcriptome_summary_plot.rtf) for a summary of the transcriptome structure
 12. Plot (all_gene_prop_nt_variability.png) and auto-generated figure legend (all_gene_prop_nt_variability.rtf) for the distribution of the proportion of nucleotide variability (calculated as the number of nucleotides that are contained in at least one but not all exons of the gene over the total number of nucleotides included in at least one exon of the gene).
 13. Plot () and auto-generated figure legend ()
