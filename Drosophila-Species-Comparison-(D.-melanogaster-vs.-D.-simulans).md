@@ -1,5 +1,8 @@
 Below is a description of the method used to compare the Drosophila species reference annotations of D. melanogaster FlyBase r6.17 and D. simulans FlyBase r2.02 and generate a union reference on [D. melanogaster genome coordinates](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/union_reference/union2mel_consolidated_transcriptome.gtf) and on [D. simulans genome coordinates](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/union_reference/union2mel_consolidated_transcriptome.gtf).
 
+We have also generated a reciprocal minimum transcript comparison file found [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/dmel617_dsim202_transcript_ortholog_file.csv) that classifies transcript pairs as putative transcript orthologs (TO), exon region overlaps (ERO), reciprocal minimum pairs (RMP), or no reciprocal minimum (NRM) in the other species. [See below]() for definitions of each classification.
+
+
 All steps described below are implemented as 2 Nextflow scripts: [NF_get_ref_transcript_fasta.nf](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/scripts/NF_get_ref_transcript_fasta.nf) [NF_compare_species_ref.nf](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/scripts/NF_compare_species_ref.nf)
 
 More detailed [documentation](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/documentation/) and [scripts](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/scripts/) are in the links provided.
@@ -169,24 +172,6 @@ trand \
     -n ${N_CPU}
 ```
 
-# Combine mapped reference with orthologous genes
-
-Combine mapped reference genes and annotated orthologous gene information to identify genes that do not reciprocally map back to the annotation in either species to remove from further comparisons.
-
-```
-python make_mapped_ref_ortho_gene_list_03avn.py \
-    --pairwise1 TranD_mel2mel_ref_vs_map/mel_ref_vs_mel_map_pairwise_transcript_distance.csv \
-    --pairwise2 TranD_sim2sim_ref_vs_map/sim_ref_vs_sim_map_pairwise_transcript_distance.csv \
-    -n1 mel,mel_ref,mel_map \
-    -n2 sim,sim_ref,sim_map \
-    --ortholog dmel_orthologs_dsim_fb_2017_04.csv \
-    --gene1 mel_geneID \
-    --gene2 sim_geneID \
-    -o mel_sim_mapped_ortho_gene_info.csv \
-    -list1 mel_mapped_retained_gene.txt \
-    -list2 sim_mapped_retained_gene.txt
-```
-
 # Union reference
 
 To make a union reference containing all unique splice junction chains across the two species, the mapped GTF of species each are concatenated together and consolidated with TranD on D. melanogaster coordinates and on D. simulans coordinates:
@@ -232,7 +217,7 @@ The GTF of the union reference on the D. melanogaster coordinates is TranD_conso
 The GTF of the union reference on the D. simulans coordinates is TranD_consol_union_2_sim/union2sim_consolidated_transcriptome.gtf in the example given and can be downloaded from [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/union_reference/union2sim_consolidated_transcriptome.gtf).
 
 
-# Compare D. melanogaster to D. simulans mapped references with TranD
+# Make D. melanogaster-D. simulans Reciprocal Minimum Transcript File
 
 Add prefix of "map" to mapped GTF transcript_id values.
 ```
@@ -272,4 +257,32 @@ trand \
     -n ${N_CPU}
 ```
 
+Combine mapped reference genes and annotated orthologous gene information to identify genes that do not reciprocally map back to the annotation in either species.
 
+```
+python make_mapped_ref_ortho_gene_list_03avn.py \
+    --pairwise1 TranD_mel2mel_ref_vs_map/mel_ref_vs_mel_map_pairwise_transcript_distance.csv \
+    --pairwise2 TranD_sim2sim_ref_vs_map/sim_ref_vs_sim_map_pairwise_transcript_distance.csv \
+    -n1 mel,mel_ref,mel_map \
+    -n2 sim,sim_ref,sim_map \
+    --ortholog dmel_orthologs_dsim_fb_2017_04.csv \
+    --gene1 mel_geneID \
+    --gene2 sim_geneID \
+    -o mel_sim_mapped_ortho_gene_info.csv \
+    -list1 mel_mapped_retained_gene.txt \
+    -list2 sim_mapped_retained_gene.txt
+```
+
+In progress...instructions/code for creating reciprocal minimum transcript file from TranD outputs
+
+We generated a reciprocal minimum transcript comparison file found [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/dmel617_dsim202_transcript_ortholog_file.csv) that classifies transcript pairs as putative transcript orthologs (TO), exon region overlaps (ERO), reciprocal minimum pairs (RMP), or no reciprocal minimum (NRM) in the other species. [See below](https://github.com/McIntyre-Lab/TranD/wiki/Drosophila-Species-Comparison-D.-melanogaster-vs.-D.-simulans#definitions-of-transcript-pair-classifications) for definitions of each classification.
+
+## Definitions of transcript pair classifications
+TO are defined by the following (on both sets of coordinates):
+- are reciprocal minimums
+- do not contain an IR event relative to the other
+- have all overlapping exon regions
+- a total of ≤ 15 nt difference between the pair across all alternative donors/acceptors
+ERO are defined similarly as TO but contain > 15 nt difference across all alternative donors/acceptors.
+RMP are defined similarly as ERO but with IR or some sort of exon difference between the reciprocal minimum pairs.
+NRM are defined as having no reciprocal minimum on either set of coordinates.
