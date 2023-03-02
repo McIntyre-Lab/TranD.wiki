@@ -283,6 +283,9 @@ TO are defined by the following (on both sets of coordinates):
 - do not contain an IR event relative to the other
 - have all overlapping exon regions
 - a total of ≤ 15 nt difference between the pair across all alternative donors/acceptors
+
 ERO are defined similarly as TO but contain > 15 nt difference across all alternative donors/acceptors.
+
 RMP are defined similarly as ERO but with IR or some sort of exon difference between the reciprocal minimum pairs.
+
 NRM are defined as having no reciprocal minimum on either set of coordinates.
