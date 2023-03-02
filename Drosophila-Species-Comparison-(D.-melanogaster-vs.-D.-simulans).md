@@ -187,40 +187,12 @@ python make_mapped_ref_ortho_gene_list_03avn.py \
     -list2 sim_mapped_retained_gene.txt
 ```
 
-Subset the mapped GTF for gene where all transcripts map back to exact junctions (in both species if the gene is an ortholog) using the TranD utility [subset_gtf_simple_03avn.py](https://github.com/McIntyre-Lab/TranD/utilities/subset_gtf_simple_03avn.py)
-
-```
-python subset_gtf_simple_03avn.py \
-    -g mel2mel_corrected_associated_gene.gtf \
-    -t gene_id \
-    -i mel_mapped_retained_gene.txt \
-    -o mel2mel_subset_mapped_ref.gtf
-
-python subset_gtf_simple_03avn.py \
-    -g mel2sim_corrected_associated_gene.gtf \
-    -t gene_id \
-    -i sim_mapped_retained_gene.txt \
-    -o mel2sim_subset_mapped_ref.gtf
-
-python subset_gtf_simple_03avn.py \
-    -g sim2mel_corrected_associated_gene.gtf \
-    -t gene_id \
-    -i mel_mapped_retained_gene.txt \
-    -o sim2mel_subset_mapped_ref.gtf
-
-python subset_gtf_simple_03avn.py \
-    -g sim2sim_corrected_associated_gene.gtf \
-    -t gene_id \
-    -i sim_mapped_retained_gene.txt \
-    -o sim2sim_subset_mapped_ref.gtf
-```
-
 # Union reference
 
-To make a union reference containing all unique splice junction chains across the two species, the subset GTF of each are concatenated together and consolidated with TranD on D. melanogaster coordinates and on D. simulans coordinates:
+To make a union reference containing all unique splice junction chains across the two species, the mapped GTF of species each are concatenated together and consolidated with TranD on D. melanogaster coordinates and on D. simulans coordinates:
 
 ```
-cat mel2mel_subset_mapped_ref.gtf sim2mel_subset_mapped_ref.gtf \
+cat mel2mel_corrected_associated_gene.gtf sim2mel_corrected_associated_gene.gtf \
     > combine2mel_corrected_associated_gene.gtf
 mkdir -p TranD_consol_union_2_mel
 
@@ -237,7 +209,7 @@ trand \
     -f \
     -n ${N_CPU}
 
-cat mel2sim_subset_mapped_ref.gtf sim2sim_subset_mapped_ref.gtf \
+cat mel2sim_corrected_associated_gene.gtf sim2sim_corrected_associated_gene.gtf \
     > combine2sim_corrected_associated_gene.gtf
 mkdir -p TranD_consol_union_2_sim
 
@@ -258,3 +230,46 @@ trand \
 The GTF of the union reference on the D. melanogaster coordinates is TranD_consol_union_2_mel/union2mel_consolidated_transcriptome.gtf in the example given and can be downloaded from [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/union_reference/union2mel_consolidated_transcriptome.gtf).
 
 The GTF of the union reference on the D. simulans coordinates is TranD_consol_union_2_sim/union2sim_consolidated_transcriptome.gtf in the example given and can be downloaded from [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/union_reference/union2sim_consolidated_transcriptome.gtf).
+
+
+# Compare D. melanogaster to D. simulans mapped references with TranD
+
+Add prefix of "map" to mapped GTF transcript_id values.
+```
+python $PROJ/scripts/add_prefix_gtf.py \
+    -g mel2mel_corrected_associated_gene.gtf \
+    -t transcript_id \
+    -p map \
+    -o TranD_mel2mel_consol_ref_map/mel2mel_map_prefix.gtf
+
+python $PROJ/scripts/add_prefix_gtf.py \
+    -g sim2sim_corrected_associated_gene.gtf \
+    -t transcript_id \
+    -p map \
+    -o TranD_sim2sim_consol_ref_map/sim2sim_map_prefix.gtf
+```
+
+Concatenate mapped GTF and annotated reference GTF files.
+```
+cat dmel-all-r6.17.gtf TranD_mel2mel_consol_ref_map/mel2mel_map_prefix.gtf \
+    > TranD_mel2mel_consol_ref_map/mel2mel_ref_map.gtf
+
+cat dsim-all-r2.02.gtf TranD_sim2sim_consol_ref_map/sim2sim_map_prefix.gtf \
+    > TranD_sim2sim_consol_ref_map/sim2sim_ref_map.gtf
+```
+
+Consolidate using TranD to identify transcripts that share splice junction chains
+```
+trand \
+    TranD_mel2mel_consol_ref_map/mel2mel_ref_map.gtf \
+    -c \
+    --consolidate \
+    --consolPrefix mel \
+    -o TranD_mel2mel_consol_ref_map \
+    -l TranD_mel2mel_consol_ref_map/TranD_mel2mel_consol_annot_map.log \
+    -x mel_ref_map \
+    -f \
+    -n ${N_CPU}
+```
+
+
