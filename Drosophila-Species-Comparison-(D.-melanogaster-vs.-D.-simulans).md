@@ -137,47 +137,94 @@ python correct_gffcompare_GTF_gene_id_05avn.py \
 ```
 NOTE: All gene_id values are given either a reference gene_id (if there is an exon overlap on the same strand) or a gffcompare XLOC identifier (if there is no exon overlap with a reference gene).
 
-# Compare mapped transcripts to reference annotation
+# (Optional) Compare mapped transcripts to reference annotation
 
-Using TranD 2 GTF, compare the coordinates of mapped transcripts to the associated reference annotation within each species to identify any differences in annotation caused by mapping of the transcripts.
+Compare the coordinates of mapped transcripts to the associated reference annotation within each species to identify any differences in annotation caused by mapping of the transcripts.
+
+The below example is for the D. melanogaster transcripts mapped to the D. melanogaster genome. The same process will also be done for the D. simulans transcripts mapped to the D. simulans genome.
 
 ```
-TD_OUT=TranD_mel2mel_ref_vs_map
+TD_OUT=TranD_mel2mel_consol_ref_map
     mkdir -p ${TD_OUT}
 
-trand \
-    ${REF_GTF} \
-    ${CORRECTED_GTF} \
-    -o ${TD_OUT} \
-    -l ${TD_OUT}/TranD_mel2mel_annot_vs_map.log \
-    -1 mel_ref \
-    -2 mel_map \
-    -p all \
-    -f \
-    -n ${N_CPU}
+Add prefix of "map" to mapped GTF transcript_id values.
+python add_prefix_gtf.py \
+    -g mel2mel_corrected_associated_gene.gtf \
+    -t transcript_id \
+    -p map \
+    -o ${TD_OUT}/mel2mel_map_prefix.gtf
 
-
-TD_OUT=TranD_sim2sim_ref_vs_map
-    mkdir -p ${TD_OUT}
+cat dmel-all-r6.17.gtf ${TD_OUT}/mel2mel_map_prefix.gtf \
+    > ${TD_OUT}/mel2mel_ref_map.gtf
 
 trand \
-    ${REF_GTF} \
-    ${CORRECTED_GTF} \
+    ${TD_OUT}/mel2mel_ref_map.gtf \
+    -c \
+    --consolidate \
+    --consolPrefix mel \
     -o ${TD_OUT} \
-    -l ${TD_OUT}/TranD_sim2sim_annot_vs_map.log \
-    -1 sim_ref \
-    -2 sim_map \
-    -p all \
+    -l ${TD_OUT}/TranD_mel2mel_consol_annot_map.log \
+    -x mel_ref_map \
     -f \
     -n ${N_CPU}
+```
+
+Combine mapped reference genes and annotated orthologous gene information. Identify genes that do not reciprocally map back to the annotation in either species to (optionally) remove from further comparisons.
+
+NOTE: In the D. melanogaster vs. D. simulans comparison, we have retained all transcripts, but noted where there are differences in the mapping location compared to the respective annotation GTF.
+
+The --gene2 and --gene2 arguments are the names used in the ortholog file for gene_id values
+
+```
+python make_mapped_ref_ortho_gene_list_03avn.py \
+    --species1 TranD_mel2mel_consol_ref_map/mel_ref_map_transcript_id_2_consolidation_id.csv \
+    --species2 TranD_sim2sim_consol_ref_map/sim_ref_map_transcript_id_2_consolidation_id.csv \
+    -n1 mel \
+    -n2 sim \
+    --ortholog dmel_orthologs_dsim_fb_2017_04.csv \
+    --gene1 mel_geneID \
+    --gene2 sim_geneID \
+    -o mel_sim_mapped_ortho_gene_info.csv \
+    -list1 mel_mapped_retained_gene.txt \
+    -list2 sim_mapped_retained_gene.txt \
+    > mel_sim_ortho_map_counts.txt
+```
+
+Subset mapped GTF for transcripts that map back properly (OPTIONAL):
+
+```
+for NAME in mel sim; do
+    ## Subset GTF using sing the TranD utility [subset_gtf_simple_03avn.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/subset_gtf_simple_03avn.py)
+    ## for genes that "pass" in mapping and comparison to the annotation
+    ## Passing genes have all transcripts map back to the same reference junctions (FSM)
+    python subset_gtf_simple_03avn.py \
+        -g !{OUTD}/${NAME}2${REF}_corrected_associated_gene.gtf \
+        -t gene_id \
+        -i !{SUBSET_GENE} \
+        -o !{OUTD}/${NAME}2${REF}_subset_mapped_ref.gtf
+done
 ```
 
 # Union reference
 
 To make a union reference containing all unique splice junction chains across the two species, the mapped GTF of species each are concatenated together and consolidated with TranD on D. melanogaster coordinates and on D. simulans coordinates:
 
+The example below shows for just the D. melanogaster genome coordinates and the same process would be used for the D. simulans genome.
+
 ```
-cat mel2mel_corrected_associated_gene.gtf sim2mel_corrected_associated_gene.gtf \
+## Add species prefix to each transcript name
+python add_prefix_gtf.py \
+    -g mel2mel_corrected_associated_gene.gtf \
+    -t transcript_id \
+    -p mel \
+    -o mel_subset_mapped_ref_prefix.gtf
+python add_prefix_gtf.py \
+    -g sim2mel_corrected_associated_gene.gtf \
+    -t transcript_id \
+    -p sim \
+    -o sim_subset_mapped_ref_prefix.gtf
+
+cat mel_subset_mapped_ref_prefix.gtf sim_subset_mapped_ref_prefix.gtf \
     > combine2mel_corrected_associated_gene.gtf
 mkdir -p TranD_consol_union_2_mel
 
@@ -193,87 +240,110 @@ trand \
     -o TranD_consol_union_2_mel \
     -f \
     -n ${N_CPU}
+```
 
-cat mel2sim_corrected_associated_gene.gtf sim2sim_corrected_associated_gene.gtf \
-    > combine2sim_corrected_associated_gene.gtf
-mkdir -p TranD_consol_union_2_sim
+Get counts of the number of genes/transcripts in one or both species
 
-trand \
-    combine2sim_corrected_associated_gene.gtf \
-    -c \
-    -k \
-    -e gene \
-    --consolidate \
-    --consolPrefix tr \
-    -x union2sim \
-    -l TranD_consol_union_2_sim/TranD_consol_union_2_sim.log \
-    -o TranD_consol_union_2_sim \
-    -f \
-    -n ${N_CPU}
+```
+python count_gene_xcrpt_in_union.py \
+    -i TranD_consol_union_2_mel/union2mel_transcript_id_2_consolidation_id.csv \
+    -n1 mel \
+    -n2 sim \
+    -g TranD_consol_union_2_mel/union2mel_gene_flags.csv \
+    -t TranD_consol_union_2_mel/union2mel_UJC_flags.csv \
+    -c TranD_consol_union_2_mel/union2mel_summary_counts.csv
 ```
 
 The GTF of the union reference on the D. melanogaster coordinates is TranD_consol_union_2_mel/union2mel_consolidated_transcriptome.gtf in the example given and can be downloaded from [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/union_reference/union2mel_consolidated_transcriptome.gtf).
 
 The GTF of the union reference on the D. simulans coordinates is TranD_consol_union_2_sim/union2sim_consolidated_transcriptome.gtf in the example given and can be downloaded from [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/union_reference/union2sim_consolidated_transcriptome.gtf).
 
+# Compare Unique Junction Chains (UJC)
 
-# Make D. melanogaster-D. simulans Reciprocal Minimum Transcript File
+Do splice-match consolidation of each species mapped transcript GTF file and compare between species on the same set of coordinates.
 
-Add prefix of "map" to mapped GTF transcript_id values.
+The example below is for the D. melanogaster genome coordinates, and the same process would be used for the D. simulans genome.
+
 ```
-python $PROJ/scripts/add_prefix_gtf.py \
-    -g mel2mel_corrected_associated_gene.gtf \
-    -t transcript_id \
-    -p map \
-    -o TranD_mel2mel_consol_ref_map/mel2mel_map_prefix.gtf
-
-python $PROJ/scripts/add_prefix_gtf.py \
-    -g sim2sim_corrected_associated_gene.gtf \
-    -t transcript_id \
-    -p map \
-    -o TranD_sim2sim_consol_ref_map/sim2sim_map_prefix.gtf
-```
-
-Concatenate mapped GTF and annotated reference GTF files.
-```
-cat dmel-all-r6.17.gtf TranD_mel2mel_consol_ref_map/mel2mel_map_prefix.gtf \
-    > TranD_mel2mel_consol_ref_map/mel2mel_ref_map.gtf
-
-cat dsim-all-r2.02.gtf TranD_sim2sim_consol_ref_map/sim2sim_map_prefix.gtf \
-    > TranD_sim2sim_consol_ref_map/sim2sim_ref_map.gtf
-```
-
-Consolidate using TranD to identify transcripts that share splice junction chains
-```
+## Consolidate mel transcriptome
 trand \
-    TranD_mel2mel_consol_ref_map/mel2mel_ref_map.gtf \
+    mel2mel_corrected_associated_gene.gtf \
     -c \
+    -k \
+    -e gene \
     --consolidate \
-    --consolPrefix mel \
-    -o TranD_mel2mel_consol_ref_map \
-    -l TranD_mel2mel_consol_ref_map/TranD_mel2mel_consol_annot_map.log \
-    -x mel_ref_map \
+    --consolPrefix mel_UJC \
+    -x mel_UJC \
+    -o TranD_consolidate_mapped_mel_2_mel \
+    -n ${N_CPU} \
+    -f
+
+## Consolidate sim transcriptome
+trand \
+    sim2sim_corrected_associated_gene.gtf \
+    -c \
+    -k \
+    -e gene \
+    --consolidate \
+    --consolPrefix sim_UJC \
+    -x sim_UJC \
+    -o TranD_consolidate_mapped_sim_2_mel \
+    -n ${N_CPU} \
+    -f
+
+## TranD 2 GTF of consolidated mel vs sim
+trand \
+    TranD_consolidate_mapped_mel_2_${SPECIES}/mel_UJC_consolidated_transcriptome.gtf \
+    TranD_consolidate_mapped_sim_2_${SPECIES}/sim_UJC_consolidated_transcriptome.gtf \
+    -e pairwise \
+    -k \
+    -x mel_vs_sim \
+    -1 mel \
+    -2 sim \
+    -p all \
+    -o TranD_consol_mel_vs_sim_2_mel \
     -f \
     -n ${N_CPU}
 ```
 
-Combine mapped reference genes and annotated orthologous gene information to identify genes that do not reciprocally map back to the annotation in either species.
+# Make D. melanogaster-D. simulans Reciprocal Minimum Transcript File
+
+Merge UJC key files from individual species' consolidations with the union consolidation key file for each set of coordinates.
+
+NOTE: The -i option is the input directory that contains the following: TranD_consolidate_mapped_[species1]_2_[species1], TranD_consolidate_mapped_[species1]_2_[species2], TranD_consolidate_mapped_[species2]_2_[species2], TranD_consolidate_mapped_[species2]_2_[species1], TranD_consol_union_2_[species1], and TranD_consol_union_2_[species2] directories.
 
 ```
-python make_mapped_ref_ortho_gene_list_03avn.py \
-    --pairwise1 TranD_mel2mel_ref_vs_map/mel_ref_vs_mel_map_pairwise_transcript_distance.csv \
-    --pairwise2 TranD_sim2sim_ref_vs_map/sim_ref_vs_sim_map_pairwise_transcript_distance.csv \
-    -n1 mel,mel_ref,mel_map \
-    -n2 sim,sim_ref,sim_map \
-    --ortholog dmel_orthologs_dsim_fb_2017_04.csv \
-    --gene1 mel_geneID \
-    --gene2 sim_geneID \
-    -o mel_sim_mapped_ortho_gene_info.csv \
-    -list1 mel_mapped_retained_gene.txt \
-    -list2 sim_mapped_retained_gene.txt
+python get_combined_union_consol_key_file_02avn.py \
+    -i ${IND} \
+    -s1 mel \
+    -s2 sim \
+    -g1 mFB617 \
+    -g2 sFB202 \
+    -o ${OUTD} \
+    > ${IND}/mel_mFB617_sim_sFB202_UJC_key_log.txt
 ```
 
-In progress...instructions/code for creating reciprocal minimum transcript file from TranD outputs
+Combine:
+
+1) comparison of D. melanogaster vs. D. simulans mapped transcripts onto each set of coordinates
+
+2) Unique junction chains from each species mapped to each set of coordinates
+
+To create a file that classifies transcript pairs across transcripts between the two species.
+
+NOTE: The -i option is the input directory that contains the following: TranD_consol_[species1]_vs_[species2]_2_[species1] and TranD_consol_[species1]_vs_[species2]_2_[species2] directories, as well as union_UJC_key_file_2_[species1].csv and union_UJC_key_file_2_[species2].csv.
+
+```
+python make_transcript_ortholog_file_02avn.py \
+    -i ${IND} \
+    -s1 mel \
+    -s2 sim \
+    -g1 mFB617 \
+    -g2 sFB202 \
+    -o ${OUTD} \
+    > mel_mFB617_sim_sFB202_ortholog_file_log.txt
+```
+
 
 We generated a reciprocal minimum transcript comparison file found [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/dmel617_dsim202_transcript_ortholog_file.csv) that classifies transcript pairs as putative transcript orthologs (TO), exon region overlaps (ERO), reciprocal minimum pairs (RMP), or no reciprocal minimum (NRM) in the other species. [See below](https://github.com/McIntyre-Lab/TranD/wiki/Drosophila-Species-Comparison-D.-melanogaster-vs.-D.-simulans#definitions-of-transcript-pair-classifications) for definitions of each classification.
 
