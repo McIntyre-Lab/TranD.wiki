@@ -1,6 +1,6 @@
 Below is a description of the method used to compare the Drosophila species reference annotations of D. melanogaster FlyBase r6.17 and D. simulans FlyBase r2.02 and generate a union reference on [D. melanogaster genome coordinates](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/union_reference/union2mel_consolidated_transcriptome.gtf) and on [D. simulans genome coordinates](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/union_reference/union2mel_consolidated_transcriptome.gtf).
 
-We have also generated a reciprocal minimum transcript comparison file found [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/dmel617_dsim202_transcript_ortholog_file.csv) that classifies transcript pairs as putative transcript orthologs (TO), exon region overlaps (ERO), reciprocal minimum pairs (RMP), or no reciprocal minimum (NRM) in the other species. [See below](#definitions-of-transcript-pair-classifications) for definitions of each classification.
+We have also generated a reciprocal minimum transcript comparison file found [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/mel_mFB617_sim_sFB202_transcript_ortholog_file.csv) that classifies transcript pairs as putative transcript orthologs (TO), exon region overlaps (ERO), reciprocal minimum pairs (RMP), or no reciprocal minimum (NRM) in the other species. [See below](#definitions-of-transcript-pair-classifications) for definitions of each classification.
 
 
 All steps described below are implemented as 2 Nextflow scripts: [NF_get_ref_transcript_fasta.nf](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/scripts/NF_get_ref_transcript_fasta.nf) [NF_compare_species_ref.nf](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/scripts/NF_compare_species_ref.nf)
@@ -345,7 +345,7 @@ python make_transcript_ortholog_file_02avn.py \
 ```
 
 
-We generated a reciprocal minimum transcript comparison file found [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/dmel617_dsim202_transcript_ortholog_file.csv) that classifies transcript pairs as putative transcript orthologs (TO), exon region overlaps (ERO), reciprocal minimum pairs (RMP), or no reciprocal minimum (NRM) in the other species. [See below](https://github.com/McIntyre-Lab/TranD/wiki/Drosophila-Species-Comparison-D.-melanogaster-vs.-D.-simulans#definitions-of-transcript-pair-classifications) for definitions of each classification.
+We generated a reciprocal minimum transcript comparison file found [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/mel_mFB617_sim_sFB202_transcript_ortholog_file.csv) that classifies transcript pairs as putative transcript orthologs (TO), exon region overlaps (ERO), reciprocal minimum pairs (RMP), or no reciprocal minimum (NRM) in the other species. [See below](https://github.com/McIntyre-Lab/TranD/wiki/Drosophila-Species-Comparison-D.-melanogaster-vs.-D.-simulans#definitions-of-transcript-pair-classifications) for definitions of each classification.
 
 ## Definitions of transcript pair classifications
 TO are defined by the following (on both sets of coordinates):
