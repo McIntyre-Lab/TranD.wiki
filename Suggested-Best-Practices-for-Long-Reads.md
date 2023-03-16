@@ -13,7 +13,7 @@
 - [Read selection](#Read-selection)
 - [Transcript model estimation](#Transcript-model-estimation)
 - [Validation of transcript model estimation](#validation-of-transcript-model-estimation)
-
+- [Quantification of reads](#Quantification-of-reads)
 
 # **Overview of Best Practices**
 ![Long Read Flowchart]()
@@ -400,3 +400,7 @@ bedtools bamtobed \
 ```
 
 # **Validation of transcript model estimation**
+In progress...
+
+# **Quantification of reads**
+In progress...
