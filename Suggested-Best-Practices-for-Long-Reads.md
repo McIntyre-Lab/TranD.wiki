@@ -12,6 +12,7 @@
 - [Get associated gene_id values](#Get-associated-gene_id-values)
 - [Read selection](#Read-selection)
 - [Transcript model estimation](#Transcript-model-estimation)
+- [Validation of transcript model estimation](#validation-of-transcript-model-estimation)
 
 
 # **Overview of Best Practices**
@@ -397,3 +398,5 @@ bedtools bamtobed \
     '{print $1"\t"source"\t""exon""\t"$2+1"\t"$3"\t"".""\t"$6"\t"".""\t""gene_id " "\"" $4 "\"" "; " "transcript_id " "\"" $4 "\"" ";"}' \
     > ${sam2gtf_OUTD}/${SPECIES}_2_${MAP}_realign.gtf
 ```
+
+# **Validation of transcript model estimation**
