@@ -288,10 +288,14 @@ python ${HPC_FLAIR_DIR}/flair/flair.py 23 \
 ```
 
 # Get common associated gene_id values
+In progress...
 
 # TranD compare IsoSeq3 cluster vs. FLAIR
+In progress...
 
 # TranD compare IsoSeq3 cluster to mapped reference
+In progress...
 
 # TranD compare FLAIR to mapped reference
+In progress...
 
