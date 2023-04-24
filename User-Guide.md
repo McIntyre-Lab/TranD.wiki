@@ -14,31 +14,50 @@
 ***
 
 ## Installation
-To install TranD create a new conda environment with python (>=3.7)
-```
-conda create TranD python=3.8
-```
-For the most recent PyPI release, activate the new environment and install with pip:
-```
-conda activate TranD
-pip install trand
-```
-OR
 
-For the most recent code in this repository, set up a development environment by cloning the repository:
+Installation of TranD can be done in 2 steps.
+
+#### **Step 1:**
+Create a new conda environment with python (>=3.7) and activate the environment. Note there are two ways to create the environment depending on the location you would like to save the environment.
+
 ```
-git clone https://github.com/McIntyre-Lab/TranD.git
-```
-Then, change directories (cd) into the source directory of the TranD clone and install TranD using pip:
-```
-conda activate TranD
-cd /path/to/TranD/source
-pip install -e .
+## To place environment in your default conda environment location
+conda create TranD_env python=3.8
+conda activate TranD_env
+
+## To place environment in a specific location
+conda create -p /path/to/conda_envs/TranD_env python=3.8
+conda activate /path/to/conda_envs/TranD_env
 ```
 
-See the [PyPI TranD page](https://pypi.org/project/trand/) for reference.
+#### **Step 2:**
+Install TranD and dependencies. This can be done 3 different ways: A) with pip for most recent PyPI release, B) with conda for most recent conda release (should be same release as in PyPI), or C) clone this github repository to get most recent TranD code (may include updates that have not been released yet).
 
-We will add a conda trand package in the near future.
+    A) For the most recent PyPI release, activate the new environment and install with pip:
+```
+    pip install trand
+```
+
+    OR
+
+    B) For the most recent conda release, activate
+```
+    conda install -c bioconda trand
+```
+
+    OR
+
+    C) For the most recent code in this repository, set up a development environment by cloning the repository:
+```
+    cd /path/to/github_clones
+    git clone https://github.com/McIntyre-Lab/TranD.git
+```
+    Then, change directories (cd) into the source directory of the TranD clone and install TranD using pip:
+```
+    conda activate TranD
+    cd /path/to/github_clones/TranD/source
+    pip install -e .
+```
 
 ## TranD Overview
 TranD has 2 overarching modes: 1 GTF or 2 GTF inputs.  
