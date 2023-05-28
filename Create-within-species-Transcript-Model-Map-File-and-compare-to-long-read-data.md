@@ -74,6 +74,7 @@ python make_union_key_file.py \
     -u /path/to/output_directory/flair_iso_union_UJC.csv \
     -o /path/to/output_directory/flair_isoseq3_union_key.csv    
 ```
+Note that there are the arguments --prefix1 and --prefix2 that can be used if an additional prefix is added to the UJC file after UJC identification (i.e., the UJC for each annotation were given the same prefix and an additional prefix was added to the GTF using the [add_prefix_gtf.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/add_prefix_gtf.py). However, if the process above is used, then these prefix arguments should not be used.
 
 # Run TranD 2GTF pairwise on FLAIR and IsoSeq3
 
