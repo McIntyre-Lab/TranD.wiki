@@ -55,3 +55,7 @@ This data was computed from pairwise comparisons between genes in two GTF files.
 * D. melanogaster PacBio FLAIR vs. IsoSeq3 cluster (Raw Data - pending) (IsoSeq3 cluster [GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dros_pb_flair_vs_isoseq3/mel_2_mel_isoseq3cluster_consolidated_transcriptome.gtf)) (FLAIR [GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dros_pb_flair_vs_isoseq3/mel_2_mel_flair_consolidated_transcriptome.gtf)) ([Method](https://github.com/McIntyre-Lab/TranD/wiki/Long-read-Method-Comparison-(Drosophila-PacBio))) ([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dros_pb_flair_vs_isoseq3/TranD_consol_isoseq3cluster_vs_FLAIR_mel_2_mel/))
 
 * D. simulans PacBio FLAIR vs. IsoSeq3 cluster (Raw Data - pending) (IsoSeq3 cluster [GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dros_pb_flair_vs_isoseq3/sim_2_sim_isoseq3cluster_consolidated_transcriptome.gtf)) (FLAIR [GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dros_pb_flair_vs_isoseq3/sim_2_sim_flair_consolidated_transcriptome.gtf)) ([Method](https://github.com/McIntyre-Lab/TranD/wiki/Long-read-Method-Comparison-(Drosophila-PacBio))) ([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dros_pb_flair_vs_isoseq3/TranD_consol_isoseq3cluster_vs_FLAIR_sim_2_sim/))
+
+# Transcript Model Map
+
+* 
