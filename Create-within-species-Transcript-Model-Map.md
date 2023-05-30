@@ -45,8 +45,8 @@ python id_ujc_07avn.py \
 Note that the -t argument can be changed to any desired prefix for ujc_id transcript model names. In this example, we use "flair" so all UJC will be names will be "flair_[gene_id]_#". The -p argument sets the prefix of the two output files that will be written to the directory provided in the -o argument.
 
 The output of this step will be:
-1. A GTF file of representative UJC transcript models (/path/to/output_directory/outputPrefix_flair_UJC.gtf)
-2. A UJC key file of original FLAIR transcript model id values matched to the associated UJC id value (/path/to/output_directory/outputPrefix_flair_UJC_ID.csv)
+1. A GTF file of representative UJC transcript models (/path/to/output_directory/)
+2. A UJC key file of original FLAIR transcript model id values matched to the associated UJC id value (/path/to/output_directory/)
 
 ## 2. Identify UJC for second set of transcript models
 
@@ -54,13 +54,13 @@ To identify unique junction chains (UJC), use the TranD utility [id_ujc.py](http
 
 ```
 python id_ujc.py \
-    -i /path/to/input_isoseq3cluster.gtf \    # Input GTF file
+    -i /path/to/input_isoseq3.gtf \           # Input GTF file
     -t isoseq3 \                              # Prefix to use for transcript_id values for the representative UJC transcript models
     -o /path/to/output_directory \            # Output directory
     -p outputPrefix_isoseq3                   # Output file prefix
 ```
 
-Note that the -t argument can be changed to any desired prefix for ujc_id transcript model names. This transcript model prefix MUST be different from the prefix used in the first step so that transcript models can be distinguished between the two annotations. In this example, we use "isoseq3" so all UJC will be names will be "isoseq3[gene_id]_#". The -p argument sets the prefix of the two output files that will be written to the directory provided in the -o argument.
+Note that the -t argument can be changed to any desired prefix for ujc_id transcript model names. This transcript model prefix MUST be different from the prefix used in the first step so that transcript models can be distinguished between the two annotations. In this example, we use "isoseq3" so all UJC will be names will be "isoseq3_[gene_id]_#". The -p argument sets the prefix of the two output files that will be written to the directory provided in the -o argument.
 
 The output of this step will be:
 1. A GTF file of representative UJC transcript models (/path/to/output_directory/outputPrefix_isoseq3_UJC.gtf)
@@ -110,7 +110,7 @@ trand \
     /path/to/output_directory/outputPrefix_isoseq3_UJC.gtf \
     -o /path/to/output_directory/TranD_2GTF_output \
     -1 FLAIR \
-    -2 isoseeq3 \
+    -2 isoseq3 \
     -e pairwise \
     -p all \
     -f \
@@ -129,7 +129,7 @@ python id_ERG.py \
     -g \                          ## Argument to output the GTF of representative ERG transcript models
     -p FLAIR_vs_isoseq3 \         ## Prefix for output files
     -o /path/to/output_directory  ## Path to output directory
-    
+```    
 
 # Make Transcript Model Map File
 
