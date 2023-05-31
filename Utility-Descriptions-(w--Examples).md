@@ -4,45 +4,63 @@ Below is a description of various utilities that can be used independently, eith
 TranD installation is required to use each of these utilities. For information on how to run and install TranD, see the [User Guide](https://github.com/McIntyre-Lab/TranD/wiki/User-Guide).
 
 # **Utility List**
-**GTF Alteration Utilities**
+**GTF Alteration**
 
-- [Add Prefix to GTF](#add-prefix-to-gtf-add_prefix_gtfpy)
-- [Correct gene_id in GffCompare GTF](#correct-gene_id-in-gffcompare-gtf-correct_gffcompare_gtf_gene_idpy)
-
-***
-
-**Unique Junction Chain (UJC) Utilities**
-
-- [Identify UJCs](#identify-ujcs-id_ujcpy)
-- [Count UJCs](#count-ujcs-count_ujcpy)
-- [Identify **and** Count UJCs](#identify-and-count-ujcs-count_readspy)
+- [Add Prefix to GTF](#add_prefix_gtfpy)
+- [Correct gene_id in GffCompare GTF](#correct_gffcompare_gtf_gene_idpy)
+- [Subset GTF](#subset_gtfpy)
 
 ***
 
-**TranD Pairwise Input Utilities**
+**Unique Junction Chains (UJCs)**
 
-- [Identify Exon Region Groups (ERGs)](#identify-exon-region-groups-ergs-id_ergpy)
-
-***
-
-**Plotting Utilities**
-
-- [Ignore Alternative Splicing Type](#ignore-alternative-splicing-type-in-plot-ignore_as_typepy)
+- [Identify UJCs](#id_ujcpy)
+- [Count UJCs](#count_ujcpy)
+- [Identify **and** Count UJCs](#count_readspy)
+- [Make Union Key File](#make_union_key_file)
 
 ***
 
-## Add Prefix to GTF: add_prefix_gtf.py
+**TranD Output Analysis**
 
-## Correct gene_id in GffCompare GTF: correct_gffcompare_GTF_gene_id.py
+- [Subset TranD Pairwise Transcript Distance File](#subset_trand_pairwise_transcript_distancepy)
+- [Identify Exon Region Groups (ERGs)](#id_ergpy)
+- [Make Transcript Map](#make_transcript_mappy)
 
-## Identify UJCs: id_ujc.py
+***
 
-## Count UJCs: count_ujc.py
+**Plotting**
+- [Plot Pairs Without Reciprocal Minimums (Extras)](#plot_extra_min_pair_upsetpy)
+- [Plot from TranD Output Files](#plot_trand_from_output_filespy)
+- [Ignore Alternative Splicing Type](#ignore_as_typepy)
 
-## Identify and Count UJCs: count_reads.py 
+***
 
+## add_prefix_gtf.py
 
-## Ignore Alternative Splicing Type (in Plot): ignore_AS_type.py
+## correct_gffcompare_GTF_gene_id.py
+
+## subset_gtf.py
+
+## subset_trand_pairwise_transcript_distance.py 
+
+## id_ujc.py
+
+## count_ujc.py
+
+## count_reads.py 
+
+## make_union_key_file.py
+
+## id_ERG.py
+
+## make_transcript_map.py
+
+## plot_extra_min_pair_upset.py
+
+## plot_trand_from_output_files.py
+
+## ignore_AS_type.py
 
 
 
