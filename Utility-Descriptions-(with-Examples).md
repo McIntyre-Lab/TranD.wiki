@@ -1,5 +1,5 @@
 
-Below is a description of various utilities that can be used independently, either using part of TranD output data or creating files that would be useful in conjunction with TranD analysis.
+Below is a description the various utilities found in **TranD/utilities** that can be used independently. Utilities either use part of TranD output data or create files that would be useful in conjunction with TranD analysis.
 
 TranD installation is required to use each of these utilities. For information on how to run and install TranD, see the [User Guide](https://github.com/McIntyre-Lab/TranD/wiki/User-Guide).
 
@@ -84,15 +84,43 @@ python Trand/utilities/add_prefix_gtf.py \
 ## make_union_key_file.py
 
 ## id_ERG.py
-**Overview:** A utility designed to add a 
+**Overview:** A utility designed to add organize transcripts found within a **TranD pairwise transcript distance** output file into Exon Region Groups (ERGs). ERGs are groups of transcripts that share 100% of their exon regions. The output is the following 3-4 files:
 
+- A csv unique on transcript_id, with the following columns:
+```
+gene_id, ERG, number of exon regions, a flag for non-overlap, and (if it occurs) transcripts in its group that it does not overlap with.
+```
+Non-overlap is possible if, for example: transcript A overlaps with B and B overlaps with C, but A does not overlap with C. The three transcripts will still be in the same group, despite this non-overlap
+
+- A csv unique on ERG, with the following columns: number, size (number of transcripts), gene_id, a list of the transcripts in the group, a flag for non-overlap, a flag for intron retention (IR) within the group, the number of transcripts with IR, the proportion of transcripts with IR, the number of exon regions, and the min, max, mean and median number/proportion of nucleotides different between the transcripts in the group.
+
+- A csv unique on genes, listing: the number ERGs per gene, and even more columns I forgot
+
+Note on using this utility for 2 GTF output: 
+- The ERG file will contain which GTF the group belongs to (1 = GTF1, 2 = GTF2, 3 = GTF3)
+- Add more here
 **Typical Usage:**
+
+```
+python
+```
+Notes:
+- Notably, allows for inclusion or exclusion of transcripts in ERGs on the basis of intron retention.
+- 
 
 **Additional Arguments:**
 
 **Examples:**
+[Sample Input]() |
+[Sample Output]()
+
+Sample output generated using the following command: 
+```
+python
+```
 
 **Known Error Triggers:**
+
 ## make_transcript_map.py
 
 ## plot_extra_min_pair_upset.py
