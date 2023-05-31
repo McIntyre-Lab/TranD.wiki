@@ -66,7 +66,7 @@ python Trand/utilities/add_prefix_gtf.py \
      -g TranD/utility_input/dmel-all-r6.17.gtf \
      -t transcript_id \
      -p pre \
-     -o TranD/utility_output/GTF_Alteration/add_prefix_example.gtf 
+     -o TranD/utility_output/GTF_ALTERATION/add_prefix_example.gtf 
 ```
 
 ## correct_gffcompare_GTF_gene_id.py
@@ -114,9 +114,9 @@ number of ERGs per gene and the min, max, mean, and median for: the number of ex
 
 ```
 python id_ERG.py \
--i /path/to/input.csv \       # TranD output, pairwise transcript distance
--ir Y \                       # OR N, to exclude transcripts from ERGs based on IR
--o /path/to/outputdirectory   # output directory, must already exist
+     -i /path/to/input.csv \       # TranD output, pairwise transcript distance
+     -ir Y \                       # OR N, to exclude transcripts from ERGs based on IR
+     -o /path/to/outputdirectory   # output directory, must already exist
 ```
 Notes:
 - Notably, allows for inclusion or exclusion of transcripts in ERGs on the basis of intron retention.
@@ -126,12 +126,20 @@ Notes:
 - It is recommended to use ``` -p (prefix) ``` to add a prefix for the output files, otherwise the utility will default to the original file name when writing files.
 
 **Examples:**
-[Sample Input]() |
-[Sample Output]()
+This example is a 1GTF file, however the utility can be used for both 1GTF and 2GTF TranD output.
+
+[Sample Input](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/dmel_pairwise_transcript_distance.csv) |
+[Sample Output](https://github.com/McIntyre-Lab/TranD/blob/main/utility_output/ID_ERG/)
 
 Sample output generated using the following command: 
+
 ```
-python
+python Trand/utilities/id_ERG.py \
+     -i TranD/utility_input/dmel_pairwise_transcript_distance.csv \
+     -ir Y \
+     -p dmel617 \
+     -g \
+     -o TranD/utility_output/ID_ERG/
 ```
 
 **Known Error Triggers:**
