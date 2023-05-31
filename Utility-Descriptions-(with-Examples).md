@@ -45,30 +45,28 @@ TranD installation is required to use each of these utilities. For information o
 
 ```
 python add_prefix_gtf.py \
--g /path/to/input_gtf.gtf # Input GTF
--t transcript_id # OR gene_id
--p tr # Prefix to be added
-
+     -g /path/to/input_gtf.gtf # Input GTF \
+     -t transcript_id # OR gene_id \
+     -p tr # Prefix to be added \
+     -o /path/to/output_gtf.gtf # Name and path of desired output file
 ```
 
 Notes: 
 - The first two attributes of the GTF file must be transcript_id and gene_id, in any order.
 - The default -t (id type) is transcript_id.
 
-**Examples:** [Sample Input](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/dmel-all-r6.17.gtf)
+**Examples:**
+[Sample Input](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/dmel-all-r6.17.gtf)
+[Sample Output]()
 
+Generated using the following command:
 
 ```
 python add_prefix_gtf.py \
-    -g 
-```
-
-```
-python id_ujc.py \
-    -i /path/to/input_isoseq3.gtf \           # Input GTF file
-    -t isoseq3 \                              # Prefix to use for transcript_id values for the representative UJC transcript models
-    -o /path/to/output_directory \            # Output directory
-    -p outputPrefix_isoseq3                   # Output file prefix
+     -g TranD/utility_input/dmel-all-r6.17.gtf
+     -t transcript_id
+     -p pre
+     -o TranD/utility_output/GTF_Alteration/add_prefix_example.gtf
 ```
 
 ## correct_gffcompare_GTF_gene_id.py
