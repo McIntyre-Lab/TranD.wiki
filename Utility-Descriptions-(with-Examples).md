@@ -38,6 +38,39 @@ TranD installation is required to use each of these utilities. For information o
 
 ## add_prefix_gtf.py
 
+**Overview:** A utility designed to add a prefix to either the gene_ids or transcript_ids of a GTF file.
+
+
+**Typical Usage:**
+
+```
+python add_prefix_gtf.py \
+-g /path/to/input_gtf.gtf # Input GTF
+-t transcript_id # OR gene_id
+-p tr # Prefix to be added
+
+```
+
+Notes: 
+- The first two attributes of the GTF file must be transcript_id and gene_id, in any order.
+- The default -t (id type) is transcript_id.
+
+**Examples:** [Sample Input](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/dmel-all-r6.17.gtf)
+
+
+```
+python add_prefix_gtf.py \
+    -g 
+```
+
+```
+python id_ujc.py \
+    -i /path/to/input_isoseq3.gtf \           # Input GTF file
+    -t isoseq3 \                              # Prefix to use for transcript_id values for the representative UJC transcript models
+    -o /path/to/output_directory \            # Output directory
+    -p outputPrefix_isoseq3                   # Output file prefix
+```
+
 ## correct_gffcompare_GTF_gene_id.py
 
 ## subset_gtf.py
@@ -53,7 +86,15 @@ TranD installation is required to use each of these utilities. For information o
 ## make_union_key_file.py
 
 ## id_ERG.py
+**Overview:** A utility designed to add a 
 
+**Typical Usage:**
+
+**Additional Arguments:**
+
+**Examples:**
+
+**Known Error Triggers:**
 ## make_transcript_map.py
 
 ## plot_extra_min_pair_upset.py
