@@ -87,28 +87,43 @@ python Trand/utilities/add_prefix_gtf.py \
 **Overview:** A utility designed to add organize transcripts found within a **TranD pairwise transcript distance** output file into Exon Region Groups (ERGs). ERGs are groups of transcripts that share 100% of their exon regions. The output is the following 3-4 files:
 
 - A csv unique on transcript_id, with the following columns:
+
 ```
-gene_id, ERG, number of exon regions, a flag for non-overlap, and (if it occurs) transcripts in its group that it does not overlap with.
+gene_id, ERG number, number of exon regions, a flag for non-overlap, and (if it occurs) transcripts in its group that it does not overlap with.
 ```
-Non-overlap is possible if, for example: transcript A overlaps with B and B overlaps with C, but A does not overlap with C. The three transcripts will still be in the same group, despite this non-overlap
+(Non-overlap is possible if, for example: transcript A overlaps with B and B overlaps with C, but A does not overlap with C. The three transcripts will still be in the same group due to mutual overlap with B, despite non-overlap.)
 
-- A csv unique on ERG, with the following columns: number, size (number of transcripts), gene_id, a list of the transcripts in the group, a flag for non-overlap, a flag for intron retention (IR) within the group, the number of transcripts with IR, the proportion of transcripts with IR, the number of exon regions, and the min, max, mean and median number/proportion of nucleotides different between the transcripts in the group.
 
-- A csv unique on genes, listing: the number ERGs per gene, and even more columns I forgot
+- A csv unique on ERG, with the following columns: 
+```
+number, size (number of transcripts), gene_id, a list of the transcripts in the group, a flag for non-overlap, a flag for intron retention (IR) within the group, the number of transcripts with IR, the proportion of transcripts with IR, the number of exon regions, and the min, max, mean and median number/proportion of nucleotides different between the transcripts in the group
+```
 
-Note on using this utility for 2 GTF output: 
-- The ERG file will contain which GTF the group belongs to (1 = GTF1, 2 = GTF2, 3 = GTF3)
-- Add more here
+- A csv unique on gene_id, with the following columns:
+```
+number of ERGs per gene and the min, max, mean, and median for: the number of exon regions and the size of the ERGs that belong to the gene
+```
+
+- An **optional** GTF file with representative transcripts for each ERG. Each exon in the representative GTF file represents the earliest start and the latest end of the exon region by comparing all transcripts within the group.
+
+**Note on using this utility for 2 GTF output:**
+- The ERG file also contains a column ("contains_which_gtf") that describes which GTF the group belongs to (1 = GTF1, 2 = GTF2, 3 = Both).
+- Transcripts in the first column of the input csv belong to GTF1, transcripts in the second column belong to GTF2.
+
 **Typical Usage:**
 
 ```
-python
+python id_ERG.py \
+-i /path/to/input.csv \       # TranD output, pairwise transcript distance
+-ir Y \                       # OR N, to exclude transcripts from ERGs based on IR
+-o /path/to/outputdirectory   # output directory, must already exist
 ```
 Notes:
 - Notably, allows for inclusion or exclusion of transcripts in ERGs on the basis of intron retention.
-- 
 
 **Additional Arguments:**
+- Adding ``` -g ``` will cause the output of the optional representative GTF
+- It is recommended to use ``` -p (prefix) ``` to add a prefix for the output files, otherwise the utility will default to the original file name when writing files.
 
 **Examples:**
 [Sample Input]() |
@@ -120,6 +135,7 @@ python
 ```
 
 **Known Error Triggers:**
+- The output directory must exist before trying to output to it using the utility.
 
 ## make_transcript_map.py
 
