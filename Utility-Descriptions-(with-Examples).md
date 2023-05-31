@@ -116,7 +116,7 @@ number of ERGs per gene and the min, max, mean, and median for: the number of ex
 python id_ERG.py \
      -i /path/to/input.csv \       # TranD output, pairwise transcript distance
      -ir Y \                       # OR N, to exclude transcripts from ERGs based on IR
-     -o /path/to/outputdirectory   # output directory, must already exist
+     -o /path/to/outputdirectory   # Output directory, must already exist
 ```
 Notes:
 - Notably, allows for inclusion or exclusion of transcripts in ERGs on the basis of intron retention.
@@ -152,6 +152,65 @@ python Trand/utilities/id_ERG.py \
 ## plot_trand_from_output_files.py
 
 ## ignore_AS_type.py
+**Overview:** A utility designed to subset a TranD output upset plot using the **the pairwise transcript distance file** by ignoring specific types of alternative splicing from the plot. It is useful for analysis focusing on only a certain type of alternative splicing. All 'ignored' pairs will be counted under the first column (the pairs will be treated as though they have no alternative splicing). For pairs with multiple types of alternative splicing, an example:
+- Transcript pair A/B have alternate donor/acceptor (AD), intron retention (IR), and alternate exon (AE).
+- If IR is ignored, pair A/B will be counted under the AD+AE column. If both IR and AE are ignored, pair A/B will be counted under the AD column only. If all three are ignored, A/B is treated as though it has no alternative splicing (first column with no dots).
 
+**Typical Usage:**
+
+```
+python ignore_AS_type.py \
+     -i /path/to/input.csv \ # Trand output (pairwise transcript distance)
+     {ignoreoptions} \ # More details below
+     -o /path/to/output directory # Output directory, must already exist
+```
+
+**Additional Arguments:**
+- The ignore options for customizing the plot:
+- ``` -i3 ```:    ignore 3' variation
+- ``` -i5 ```:    ignore 5' variation
+- ``` -iAD ```:   ignore alternate donor/acceptor
+- ``` -iAE ```:   ignore alternate exon
+- ``` -iIR ```:   ignore intron retention
+- ``` -iNSNT ```: ignore no shared nucleotides
+
+- Optional: Add ```-x``` to set a prefix for the output files, defaults to the original file name. 
+
+Notes:
+- The utility also outputs a RTF file that acts as a legend.
+
+**Examples:**
+[Sample Input](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/dmel_pairwise_transcript_distance.csv) |
+[Sample Output](https://github.com/McIntyre-Lab/TranD/blob/main/utility_output/PLOTTING/IGNORE_AS)
+
+### Output generated using the following commands:
+**Unchanged Original Plot - custom_dmel617.png:**
+```
+python TranD/utilities/ignore_AS_type.py \
+     -i TranD/utility_input/dmel_pairwise_transcript_distance.csv \
+     -o /ufgi-vulcana/data/k.bankole/github/TranD/utility_output/PLOTTING/IGNORE_AS \
+     -x dmel617 
+```
+
+** IR ignored - custom_dmel617_ignore_Intron_Retention.png:**
+```
+python TranD/utilities/ignore_AS_type.py \
+     -i TranD/utility_input/dmel_pairwise_transcript_distance.csv \
+     -o /ufgi-vulcana/data/k.bankole/github/TranD/utility_output/PLOTTING/IGNORE_AS \
+     -x dmel617 \
+     -iIR
+```
+
+**3' and 5' variation ignored - custom_dmel617_ignore_3_var_ignore_5_var.png:**
+```
+python TranD/utilities/ignore_AS_type.py \
+     -i TranD/utility_input/dmel_pairwise_transcript_distance.csv \
+     -o /ufgi-vulcana/data/k.bankole/github/TranD/utility_output/PLOTTING/IGNORE_AS \
+     -x dmel617 
+     -i3 -i5
+```
+
+**Known Error Triggers:**
+- The output directory must exist before trying to output to it using the utility.
 
 
