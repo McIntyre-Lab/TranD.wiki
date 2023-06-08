@@ -71,11 +71,62 @@ python Trand/utilities/add_prefix_gtf.py \
 
 ## correct_gffcompare_GTF_gene_id.py
 
+**Overview:** A utility designed to add a 
+
+**Typical Usage:**
+
+```
+python
+```
+Notes:
+- a
+- a
+
+**Additional Arguments:**
+
+**Examples:**
+[Sample Input]() |
+[Sample Output]()
+
+Sample output generated using the following command: 
+```
+python
+```
+
+**Known Error Triggers:**
+- the trans-spliced input thing
+- missing gene_ids in the cmp
+
+
+
 ## subset_gtf.py
 
 ## subset_trand_pairwise_transcript_distance.py 
 
 ## id_ujc.py
+**Overview:** A utility designed to identify the UJCs within a GTF file and output a transcript-focused file detailing which transcript 'belongs' to which UJC 
+
+**Typical Usage:**
+
+```
+python
+```
+Notes:
+- a
+- a
+
+**Additional Arguments:**
+
+**Examples:**
+[Sample Input]() |
+[Sample Output]()
+
+Sample output generated using the following command: 
+```
+python
+```
+
+**Known Error Triggers:**
 
 ## count_ujc.py
 
@@ -192,7 +243,7 @@ python TranD/utilities/ignore_AS_type.py \
      -x dmel617 
 ```
 
-** IR ignored - custom_dmel617_ignore_Intron_Retention.png:**
+**IR ignored - custom_dmel617_ignore_Intron_Retention.png:**
 ```
 python TranD/utilities/ignore_AS_type.py \
      -i TranD/utility_input/dmel_pairwise_transcript_distance.csv \
@@ -206,7 +257,7 @@ python TranD/utilities/ignore_AS_type.py \
 python TranD/utilities/ignore_AS_type.py \
      -i TranD/utility_input/dmel_pairwise_transcript_distance.csv \
      -o /ufgi-vulcana/data/k.bankole/github/TranD/utility_output/PLOTTING/IGNORE_AS \
-     -x dmel617 
+     -x dmel617 \
      -i3 -i5
 ```
 
