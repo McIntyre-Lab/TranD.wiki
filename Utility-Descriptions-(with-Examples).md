@@ -131,6 +131,7 @@ python id_ujc.py \
 
 **Additional Arguments:**
 - Adding `-s` will skip the output of the representative GTF file.
+- Use `-x (prefix)` to add a prefix to each ujc_id, useful when doing analysis for 2 GTFs.
 
 **Examples:**
 [Sample Input]() |
