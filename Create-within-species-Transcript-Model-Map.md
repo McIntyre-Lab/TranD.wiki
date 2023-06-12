@@ -32,7 +32,7 @@ The following example code can be run within the TranD conda environment. Instru
 
 ## 1. Identify UJC for first set of transcript models
 
-To identify unique junction chains (UJC), use the TranD utility [id_ujc_07avn.py](https://github.com/McIntyre-Lab/TranD/blob/ujc_util/utilities/id_ujc_07avn.py):
+To identify unique junction chains (UJC), use the TranD utility [id_ujc.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/id_ujc.py):
 
 ```
 python id_ujc_07avn.py \
