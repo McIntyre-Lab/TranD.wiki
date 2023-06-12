@@ -26,6 +26,8 @@ More detailed [documentation](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf
 
 For more information on how to run TranD, see the [User Guide](https://github.com/McIntyre-Lab/TranD/wiki/User-Guide).
 
+For more information on how to run the various utilities used below, see the [Utility Descriptions](https://github.com/McIntyre-Lab/TranD/wiki/Utility-Descriptions-(with-Examples)).
+
 The following example code can be run within the TranD conda environment. Instructions on how to create/activate this environment are [here](https://github.com/McIntyre-Lab/TranD/wiki/User-Guide#installation).
 
 # Create Union Annotation
@@ -35,32 +37,32 @@ The following example code can be run within the TranD conda environment. Instru
 To identify unique junction chains (UJC), use the TranD utility [id_ujc.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/id_ujc.py):
 
 ```
-python id_ujc_07avn.py \
-    -i /path/to/input_flair.gtf \    # Input GTF file
-    -t flair \                       # Prefix to use for transcript_id values for the representative UJC transcript models
+python id_ujc.py \
+    -g /path/to/input_flair.gtf \    # Input GTF file
+    -x flair \                       # Prefix to use for transcript_id values for the representative UJC transcript models
     -o /path/to/output_directory \   # Output directory
     -p outputPrefix_flair            # Output file prefix
 ```
 
-Note that the -t argument can be changed to any desired prefix for ujc_id transcript model names. In this example, we use "flair" so all UJC will be names will be "flair_[gene_id]_#". The -p argument sets the prefix of the two output files that will be written to the directory provided in the -o argument.
+Note that the -x argument can be changed to any desired prefix for ujc_id transcript model names. In this example, we use "flair" so all UJC names will be "flair_[representative transcript]". The -p argument sets the prefix of the two output files that will be written to the directory provided in the -o argument.
 
 The output of this step will be:
-1. A GTF file of representative UJC transcript models (/path/to/output_directory/)
-2. A UJC key file of original FLAIR transcript model id values matched to the associated UJC id value (/path/to/output_directory/)
+1. A GTF file of representative UJC transcript models (/path/to/output_directory/outputPrefix_flair_UJC.gtf)
+2. A UJC key file of original FLAIR transcript model id values matched to the associated UJC id value (/path/to/output_directory/outputPrefix_flair_UJC_ID.csv)
 
 ## 2. Identify UJC for second set of transcript models
 
-To identify unique junction chains (UJC), use the TranD utility [id_ujc.py](https://github.com/McIntyre-Lab/TranD/blob/ujc_util/utilities/id_ujc_07avn.py):
+To identify unique junction chains (UJC), use the TranD utility [id_ujc.py](https://github.com/McIntyre-Lab/TranD/blob/ujc_util/utilities/id_ujc.py):
 
 ```
 python id_ujc.py \
-    -i /path/to/input_isoseq3.gtf \           # Input GTF file
-    -t isoseq3 \                              # Prefix to use for transcript_id values for the representative UJC transcript models
+    -g /path/to/input_isoseq3.gtf \           # Input GTF file
+    -x isoseq3 \                              # Prefix to use for transcript_id values for the representative UJC transcript models
     -o /path/to/output_directory \            # Output directory
     -p outputPrefix_isoseq3                   # Output file prefix
 ```
 
-Note that the -t argument can be changed to any desired prefix for ujc_id transcript model names. This transcript model prefix MUST be different from the prefix used in the first step so that transcript models can be distinguished between the two annotations. In this example, we use "isoseq3" so all UJC will be names will be "isoseq3_[gene_id]_#". The -p argument sets the prefix of the two output files that will be written to the directory provided in the -o argument.
+Note that the -t argument can be changed to any desired prefix for ujc_id transcript model names. This transcript model prefix MUST be different from the prefix used in the first step so that transcript models can be distinguished between the two annotations. In this example, we use "isoseq3" so all UJC names will be "isoseq3_[representative transcript]". The -p argument sets the prefix of the two output files that will be written to the directory provided in the -o argument.
 
 The output of this step will be:
 1. A GTF file of representative UJC transcript models (/path/to/output_directory/outputPrefix_isoseq3_UJC.gtf)
@@ -68,7 +70,7 @@ The output of this step will be:
 
 ## 3. Make union annotation
 
-To identify unique junction chains (UJC) across the annotations, concatenate the UJC GTF files from each annoation, then use the TranD utility [id_ujc.py](https://github.com/McIntyre-Lab/TranD/blob/ujc_util/utilities/id_ujc_07avn.py):
+To identify unique junction chains (UJC) across the annotations, concatenate the UJC GTF files from each annoation, then use the TranD utility [id_ujc.py](https://github.com/McIntyre-Lab/TranD/blob/ujc_util/utilities/id_ujc.py):
 
 ```
 cat /path/to/output_directory/outputPrefix_flair_UJC.gtf \
@@ -76,8 +78,8 @@ cat /path/to/output_directory/outputPrefix_flair_UJC.gtf \
     > /path/to/output_directory/outputPrefix_flair_iso_ujc_cat.gtf
 
 python id_ujc.py \
-    -i /path/to/output_directory/outputPrefix_flair_iso_ujc_cat.gtf \
-    -t tr \
+    -g /path/to/output_directory/outputPrefix_flair_iso_ujc_cat.gtf \
+    -x tr \
     -o /path/to/output_directory \
     -p flair_iso_union
 ```
