@@ -104,18 +104,33 @@ python
 ## subset_trand_pairwise_transcript_distance.py 
 
 ## id_ujc.py
-**Overview:** A utility designed to identify the UJCs within a GTF file and output a transcript-focused file detailing which transcript 'belongs' to which UJC 
+**Overview:** A utility designed to identify the UJCs within a **GTF file** and output a csv file with the following columns:
+
+`gene_id, transcript_id, ujc_id, junction_string`
+
+which lists the transcripts, which UJC they 'belong' to, and the chain of junctions within the transcript. 
+
+The format for the junction string is a list of junctions separated by '|', with the format of each junction looking like:
+
+`seqname:start:end:strand`
+
+where the start of the junction is the end of the last exon before it, and the end of the junction is the start of the next exon after it.
+
+All transcripts with the same junction chain will be grouped under one representative transcript from the group. This is the ujc_id.
+
+The utility also outputs a GTF file where each UJC is represented by a transcript.
 
 **Typical Usage:**
 
 ```
-python
+python id_ujc.py \
+-g /path/to/input.gtf \         # A GTF file for identifying UJCs
+-p prefix \                     # Prefix for output files (required)
+-o /path/to/outputdirectory \   # Output directory, must already exist
 ```
-Notes:
-- a
-- a
 
 **Additional Arguments:**
+- Adding `-s` will skip the output of the representative GTF file.
 
 **Examples:**
 [Sample Input]() |
