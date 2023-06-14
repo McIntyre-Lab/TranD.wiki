@@ -156,19 +156,19 @@ python
 - A csv unique on transcript_id, with the following columns:
 
 ```
-gene_id, ERG number, number of exon regions, a flag for non-overlap, and (if it occurs) transcripts in its group that it does not overlap with.
+gene_id, ERG_id, number of exon regions, a flag for non-overlap, and (if it occurs) transcripts in its group that it does not overlap with.
 ```
 (Non-overlap is possible if, for example: transcript A overlaps with B and B overlaps with C, but A does not overlap with C. The three transcripts will still be in the same group due to mutual overlap with B, despite non-overlap.)
 
 
 - A csv unique on ERG, with the following columns: 
 ```
-number, size (number of transcripts), gene_id, a list of the transcripts in the group, a flag for non-overlap, a flag for intron retention (IR) within the group, the number of transcripts with IR, the proportion of transcripts with IR, the number of exon regions, and the min, max, mean and median number/proportion of nucleotides different between the transcripts in the group
+ERG_id, size (number of transcripts), gene_id, a list of the transcripts in the group, a flag for non-overlap, a flag for intron retention (IR) within the group, the number of transcripts with IR, the proportion of transcripts with IR, the number of exon regions, and the min, max, mean and median number/proportion of nucleotides different between the transcripts in the group
 ```
 
 - A csv unique on gene_id, with the following columns:
 ```
-number of ERGs per gene and the min, max, mean, and median for: the number of exon regions and the size of the ERGs that belong to the gene
+number of ERGs per gene and the min, max, mean, and median for: the number of exon regions, the size of the ERGs that belong to the gene
 ```
 
 - An **optional** GTF file with representative transcripts for each ERG. Each exon in the representative GTF file represents the earliest start and the latest end of the exon region by comparing all transcripts within the group.
