@@ -3,8 +3,6 @@
 ## Table of Contents
 * [Installation](#installation)
 * [TranD Overview](#trand-overview)
-* [Transcriptome Consolidation](#transcriptome-consolidation)
-  * [Example command line usage: Consolidate GTF and calculate complexity measures only (do not generate events)](#example-command-line-usage-consolidate-gtf-and-calculate-complexity-measures-only-do-not-generate-events)
 * [Single Transcriptome Evaluation](#single-transcriptome-evaluation) (TranD 1 GTF)
   * [Pairwise Mode](#pairwise-mode)
     * [Example command line usage](#wxample-command-line-usage)
