@@ -57,37 +57,31 @@ python correct_gffcompare_GTF_gene_id_05avn.py \
 ```
 NOTE: The -k argument used here ensures that if there is a RefSeq gene with no exon overlap to an Ensembl gene, the RefSeq gene retains the RefSeq gene_id value (without the -k option, all gene_id values are replaced with either a reference gene_id or a gffcompare XLOC identifier)
 
-# Splice junction consolidation of each annotation
-Annotations may contain transcripts with identical splice junction chains, these are consolidated within each reference first.
-
-NOTE: To make a union reference the individual splice junction consolidations MUST have unique --consolPrefix strings (see example below).
+# Identify unique junction chains within each annotation
+Annotations may contain transcripts with identical splice junction chains, these are identified within each reference first.
+To identify unique junction chains (UJC), use the TranD utility [id_ujc.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/id_ujc.py):
 ```
-## Consolidate RefSeq
-    trand \
-	${OUTD}/hg38_refseq_2_ensembl_corrected_associated_gene.gtf \
-        -e gene \
-        -l ${OUTD}/TranD_consol_gene_hg38_refseq_2_ensembl.log \
-        -d \
-	-k \
-	--consolidate \
-        --consolPrefix rs \
-        -o ${OUTD}/TranD_consol_gene_hg38_refseq_2_ensembl \
-        -f \
-	-n $SLURM_CPUS_ON_NODE
+## ID UJC in Refseq
+python id_ujc.py \
+    -g /path/to/hg38_refseq_2_ensembl_corrected_associated_gene.gtf \    # Input GTF file
+    -x ensembl \                                                         # Prefix to use for transcript_id values for the representative UJC transcript models
+    -o /path/to/output_directory \                                       # Output directory
+    -p ensembl                                                         # Output file prefix
 
-## Consolidate Ensembl
-    trand \
-	${OUTD}/hg38_ensembl_xrpt_exon.gtf \
-        -e gene \
-        -l ${OUTD}/TranD_consol_gene_hg38_ensembl.log \
-        -d \
-	-k \
-	--consolidate \
-        --consolPrefix ens \
-        -o ${OUTD}/TranD_consol_gene_hg38_ensembl \
-        -f \
-        -n $SLURM_CPUS_ON_NODE
+## ID UJC in Ensemble
+python id_ujc.py \
+    -g /path/to/hg38_refseq_2_ensembl_corrected_associated_gene.gtf \    # Input GTF file
+    -x refseq \                                                         # Prefix to use for transcript_id values for the representative UJC transcript models
+    -o /path/to/output_directory \                                       # Output directory
+    -p refseq
+
 ```
+Note that the -x argument can be changed to any desired prefix for ujc_id transcript model names. In this example, we use either 'refseq' or 'ensembl' so all UJC names will be "refseq_[representative transcript]", for example. The -p argument sets the prefix of the two output files that will be written to the directory provided in the -o argument.
+
+The output of this step will be:
+
+1. A GTF file of representative UJC transcript models (/path/to/output_directory/ensembl_UJC.gtf)
+2. A UJC key file of original ensembl transcript model id values matched to the associated UJC id value (/path/to/output_directory/ensembl_UJC_ID.csv)
 
 # Union reference
 To make a union reference containing all unique splice junction chains across the two annotations, unique splice junctions of each are concatenated together and consolidated with TranD:
