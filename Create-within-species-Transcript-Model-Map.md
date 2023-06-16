@@ -135,7 +135,7 @@ python id_ERG.py \
 
 # Make Transcript Model Map File
 
-To make the transcript model map file, we use the TranD utility [make_transcript_map.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/make_transcript_map_02avn.py):
+To make the transcript model map file, we use the TranD utility [make_transcript_map.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/make_transcript_map.py):
 
 ```
 python $PROJ/scripts/make_transcript_map.py \
