@@ -25,12 +25,12 @@ python reformat_FB_orthologs.py \
 
 Transcript sequences are extracted to be mapped to the reference genome of each species.
 
-The single trans-spliced gene in D. melanogaster (mod(mdf4) - FBgn0002781) is first removed from the reference GTF annotation file using the TranD utility [subset_gtf_simple_03avn.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/subset_gtf_simple_03avn.py):
+The single trans-spliced gene in D. melanogaster (mod(mdf4) - FBgn0002781) is first removed from the reference GTF annotation file using the TranD utility [subset_gtf.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/subset_gtf.py):
 
 ```
 cat "FBgn0002781" > exclude_gene.txt
 
-python subset_gtf_simple_03avn.py \
+python subset_gtf.py \
     -g dmel-all-r6.17.gtf \
     -t gene_id \
     -e exclude_gene.txt \
@@ -113,24 +113,24 @@ gffcompare -r dmel-all-r6.17.gtf -o sim2mel sim2mel_minimap2.gtf
 gffcompare -r dsim-all-r2.02.gtf -o sim2sim sim2sim_minimap2.gtf
 ```
 
-To update the GTF files with the corrected associated gene_id values, use the TranD utility [correct_gffcompare_GTF_gene_id_05avn.py](https://github.com/McIntyre-Lab/TranD/utilities/correct_gffcompare_GTF_gene_id_05avn.py):
+To update the GTF files with the corrected associated gene_id values, use the TranD utility [correct_gffcompare_GTF_gene_id.py](https://github.com/McIntyre-Lab/TranD/utilities/correct_gffcompare_GTF_gene_id.py):
 ```
-python correct_gffcompare_GTF_gene_id_05avn.py \
+python correct_gffcompare_GTF_gene_id.py \
     -a mel2mel.annotated.gtf \
     -g mel2mel_minimap2.gtf \
     -o mel2mel_corrected_associated_gene.gtf
 
-python correct_gffcompare_GTF_gene_id_05avn.py \
+python correct_gffcompare_GTF_gene_id.py \
     -a mel2sim.annotated.gtf \
     -g mel2sim_minimap2.gtf \
     -o mel2sim_corrected_associated_gene.gtf
 
-python correct_gffcompare_GTF_gene_id_05avn.py \
+python correct_gffcompare_GTF_gene_id.py \
     -a sim2mel.annotated.gtf \
     -g sim2mel_minimap2.gtf \
     -o sim2mel_corrected_associated_gene.gtf
 
-python correct_gffcompare_GTF_gene_id_05avn.py \
+python correct_gffcompare_GTF_gene_id.py \
     -a sim2sim.annotated.gtf \
     -g sim2sim_minimap2.gtf \
     -o sim2sim_corrected_associated_gene.gtf
@@ -157,16 +157,11 @@ python add_prefix_gtf.py \
 cat dmel-all-r6.17.gtf ${TD_OUT}/mel2mel_map_prefix.gtf \
     > ${TD_OUT}/mel2mel_ref_map.gtf
 
-trand \
-    ${TD_OUT}/mel2mel_ref_map.gtf \
-    -c \
-    --consolidate \
-    --consolPrefix mel \
-    -o ${TD_OUT} \
-    -l ${TD_OUT}/TranD_mel2mel_consol_annot_map.log \
-    -x mel_ref_map \
-    -f \
-    -n ${N_CPU}
+python id_ujc.py \
+    --gtf mel2mel_ref_map.gtf \
+    --transcript-prefix mel \
+    --skip-gtf
+    -o ${TD_OUT}
 ```
 
 Combine mapped reference genes and annotated orthologous gene information. Identify genes that do not reciprocally map back to the annotation in either species to (optionally) remove from further comparisons.
@@ -348,14 +343,14 @@ python make_transcript_ortholog_file_02avn.py \
 We generated a reciprocal minimum transcript comparison file found [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/mel_mFB617_sim_sFB202_recip_min_transcript_file.csv) that classifies transcript pairs as putative transcript orthologs (TO), exon region overlaps (ERO), reciprocal minimum pairs (RMP), or no reciprocal minimum (NRM) in the other species. [See below](https://github.com/McIntyre-Lab/TranD/wiki/Drosophila-Species-Comparison-D.-melanogaster-vs.-D.-simulans#definitions-of-transcript-pair-classifications) for definitions of each classification.
 
 ## Definitions of transcript pair classifications
-TO are defined by the following (on both sets of coordinates):
+Transcript Orthologs (TO) are defined by the following (on both sets of coordinates):
 - are reciprocal minimums
 - do not contain an IR event relative to the other
 - have all overlapping exon regions
 - a total of ≤ 15 nt difference between the pair across all alternative donors/acceptors
 
-ERO are defined similarly as TO but contain > 15 nt difference across all alternative donors/acceptors.
+Exon Region Overlaps (ERO) are defined similarly as TO but contain > 15 nt difference across all alternative donors/acceptors.
 
-RMP are defined similarly as ERO but with IR or some sort of exon difference between the reciprocal minimum pairs.
+Reciprocal Minimum Pairs (RMP) are defined similarly as ERO but with IR or some sort of exon difference between the reciprocal minimum pairs.
 
-NRM are defined as having no reciprocal minimum on either set of coordinates.
+No Reciprocal Minimum (NRM) are defined as having no reciprocal minimum on either set of coordinates.
