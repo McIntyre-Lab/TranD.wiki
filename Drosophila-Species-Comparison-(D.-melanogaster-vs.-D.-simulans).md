@@ -164,7 +164,7 @@ python id_ujc.py \
     -o ${TD_OUT}
 ```
 
-Combine mapped reference genes and annotated orthologous gene information. Identify genes that do not reciprocally map back to the annotation in either species to (optionally) remove from further comparisons.
+Combine mapped reference genes and annotated orthologous gene information. Identify genes that do not reciprocally map back to the annotation in either species to (optionally) remove from further comparisons using the [id_ujc.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/id_ujc.py) utility.
 
 NOTE: In the D. melanogaster vs. D. simulans comparison, we have retained all transcripts, but noted where there are differences in the mapping location compared to the respective annotation GTF.
 
@@ -187,12 +187,11 @@ python make_mapped_ref_ortho_gene_list_03avn.py \
 
 Subset mapped GTF for transcripts that map back properly (OPTIONAL):
 
+Subset GTF using sing the TranD utility [subset_gtf.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/subset_gtf.py) for genes that "pass" in mapping and comparison to the annotation. Passing genes have all transcripts map back to the same reference junctions (FSM).
+
 ```
 for NAME in mel sim; do
-    ## Subset GTF using sing the TranD utility [subset_gtf_simple_03avn.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/subset_gtf_simple_03avn.py)
-    ## for genes that "pass" in mapping and comparison to the annotation
-    ## Passing genes have all transcripts map back to the same reference junctions (FSM)
-    python subset_gtf_simple_03avn.py \
+    python subset_gtf.py \
         -g !{OUTD}/${NAME}2${REF}_corrected_associated_gene.gtf \
         -t gene_id \
         -i !{SUBSET_GENE} \
@@ -202,7 +201,7 @@ done
 
 # Union reference
 
-To make a union reference containing all unique splice junction chains across the two species, the mapped GTF of species each are concatenated together and consolidated with TranD on D. melanogaster coordinates and on D. simulans coordinates:
+To make a union reference containing all unique splice junction chains across the two species, the mapped GTF of species each are concatenated together and consolidated using the [id_ujc.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/id_ujc.py) utility on D. melanogaster coordinates and on D. simulans coordinates:
 
 The example below shows for just the D. melanogaster genome coordinates and the same process would be used for the D. simulans genome.
 
@@ -221,20 +220,14 @@ python add_prefix_gtf.py \
 
 cat mel_subset_mapped_ref_prefix.gtf sim_subset_mapped_ref_prefix.gtf \
     > combine2mel_corrected_associated_gene.gtf
+
 mkdir -p TranD_consol_union_2_mel
 
-trand \
-    combine2mel_corrected_associated_gene.gtf \
-    -c \
-    -k \
-    -e gene \
-    --consolidate \
-    --consolPrefix tr \
-    -x union2mel \
-    -l TranD_consol_union_2_mel/TranD_consol_union_2_mel.log \
+python id_ujc.py \
+    -g combine2mel_corrected_associated_gene.gtf \
+    -x tr \
     -o TranD_consol_union_2_mel \
-    -f \
-    -n ${N_CPU}
+    --prefix union2mel 
 ```
 
 Get counts of the number of genes/transcripts in one or both species
