@@ -145,7 +145,7 @@ for SPECIES in mel sim; do
     cat ${IND}/${SPECIES}_*_2_${MAP}_minimap2.gtf \
         | awk '{print $10}' | sed s/'\"'/''/g | sed s/';'/''/g \
         > ${ROZ}/${SPECIES}_2_${MAP}_reads.txt
-    python subset_gtf_simple_03avn.py \
+    python subset_gtf.py \
         -g ${OUTD}/combined_2_${MAP}_corrected_associated_gene.gtf \
         -t transcript_id \
         -i ${ROZ}/${SPECIES}_2_${MAP}_reads.txt \
