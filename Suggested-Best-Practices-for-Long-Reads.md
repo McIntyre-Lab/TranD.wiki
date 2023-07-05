@@ -265,16 +265,16 @@ To compare splice junction chains across transcripts with TranD or other tools, 
 gffcompare -r reference_annotation.gtf -o /path/to/output_prefix combined_mapped.gtf
 ```
 
-To update the GTF files with the corrected associated gene_id values, use the TranD utility [correct_gffcompare_GTF_gene_id_05avn.py](https://github.com/McIntyre-Lab/TranD/utilities/correct_gffcompare_GTF_gene_id_05avn.py):
+To update the GTF files with the corrected associated gene_id values, use the TranD utility [correct_gffcompare_GTF_gene_id.py](https://github.com/McIntyre-Lab/TranD/utilities/correct_gffcompare_GTF_gene_id.py):
 
 ```
-python correct_gffcompare_GTF_gene_id_05avn.py \
+python correct_gffcompare_GTF_gene_id.py \
     -a /path/to/output_prefix.annotated.gtf \
     -g combined_mapped.gtf \
     -o combined_corrected_associated_gene.gtf
 ```
 
-Split back out the combined samples by species using the TranD utility [subset_gtf_simple_03avn.py](https://github.com/McIntyre-Lab/TranD/utilities/subset_gtf_simple_03avn.py):
+Split back out the combined samples by species using the TranD utility [subset_gtf.py](https://github.com/McIntyre-Lab/TranD/utilities/subset_gtf.py):
 
 First make a list of the transcript_id (or read_id) values for each sample:
 ```
@@ -283,7 +283,7 @@ cat sample_minimap2_mapped.gtf | awk '{print $10}' | sed s/'\"'/''/g \
 ```
 Then subset:
 ```
-python subset_gtf_simple_03avn.py \
+python subset_gtf.py \
     -g combined_corrected_associated_gene.gtf \
     -t transcript_id \
     -i sample_read_id.txt \
@@ -317,7 +317,7 @@ awk -F "," -v flagcol=${flagCOL} -v xcrptcol=${xcrptCOL} 'NR!=1 && $(flagcol)==0
     > sample_baseline_selection_keep.txt
 
 ## Get GTF of read that pass selection parameters
-python ${SCRIPTS}/subset_gtf_simple_03avn.py \
+python ${SCRIPTS}/subset_gtf.py \
     -g sample_corrected_associated_gene.gtf \
     -t transcript_id \
     -i sample_baseline_selection_keep.txt \
