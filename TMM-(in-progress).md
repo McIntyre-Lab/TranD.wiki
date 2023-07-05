@@ -56,7 +56,8 @@ python id_ujc.py \
      -o TranD/TMM_output/
      -p mel2mel
 ```
-
+[Example Output]()
+`
 ## 2. Identify UJC for second set of transcript models
 
 To identify unique junction chains (UJC), use the TranD utility [id_ujc.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/id_ujc.py):
