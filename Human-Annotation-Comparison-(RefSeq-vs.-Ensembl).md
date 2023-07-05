@@ -47,9 +47,9 @@ awk '$3=="transcript"||$3=="exon"' ensembl_Homo_sapiens.GRCh38.104.chr_patch_hap
 ## Run gffcompare on refseq GTF using ensembl GTF file for annotation
 gffcompare -r ${OUTD}/hg38_ensembl_xrpt_exon.gtf -o ${OUTD}/hg38_refseq_2_ensembl ${ROZ}/${RSGTF}
 ```
-To update the GTF files with the corrected associated gene_id values, use the TranD utility [correct_gffcompare_GTF_gene_id_05avn.py](https://github.com/McIntyre-Lab/TranD/utilities/correct_gffcompare_GTF_gene_id_05avn.py):
+To update the GTF files with the corrected associated gene_id values, use the TranD utility [correct_gffcompare_GTF_gene_id.py](https://github.com/McIntyre-Lab/TranD/utilities/correct_gffcompare_GTF_gene_id.py):
 ```
-python correct_gffcompare_GTF_gene_id_05avn.py \
+python correct_gffcompare_GTF_gene_id.py \
     -a ${OUTD}/hg38_refseq_2_ensembl.annotated.gtf \
     -k \
     -g ${ROZ}/${RSGTF} \
@@ -84,26 +84,21 @@ The output of this step will be:
 2. A UJC key file of original ensembl transcript model id values matched to the associated UJC id value (/path/to/output_directory/ensembl_UJC_ID.csv)
 
 # Union reference
-To make a union reference containing all unique splice junction chains across the two annotations, unique splice junctions of each are concatenated together and consolidated with TranD:
+To make a union reference containing all unique splice junction chains across the two annotations, unique splice junctions of each are concatenated together and consolidated using the [id_ujc.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/id_ujc.py) utility:
 ```
 cat ${OUTD}/TranD_consol_gene_hg38_ensembl/consolidated_transcriptome.gtf \
     ${OUTD}/TranD_consol_gene_hg38_refseq_2_ensembl/consolidated_transcriptome.gtf \
     > ${OUTD}/cat_prefix_consolidated.gtf
 
-    trand \
-        ${OUTD}/cat_prefix_consolidated.gtf \
-        -c \
-        -l ${OUTD}/TranD_consol_ensembl_refseq_union.log \
-        -k \
-        -v \
-        --consolidate \
-        --consolPrefix tr \
-        -o ${OUTD}/TranD_ensembl_refseq_union \
-        -x ensembl_refseq_union \
-        -f \
-        -n $SLURM_CPUS_ON_NODE
+    python id_ujc.py \
+        --gtf ${OUTD}/cat_prefix_consolidated.gtf \
+        --transcript-prefix tr \
+        -o ${OUTD}/TranD_ensembl_refseq_union
+        --prefix ensembl_refseq_union
 ```
-The GTF of the union reference is ${OUTD}/TranD_ensembl_refseq_union/ensembl_refseq_union_consolidated_transcriptome.gtf in the example given and can be downloaded from [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/human_hg38_refseq_vs_ensembl/union_reference/consolidated_transcriptome.gtf).
+The GTF of the union reference is ${OUTD}/TranD_ensembl_refseq_union/ensembl_refseq_union_UJC.gtf in the example given and can be downloaded from nowhere, yet. 
+
+[marking this link as an old file](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/human_hg38_refseq_vs_ensembl/union_reference/consolidated_transcriptome.gtf).
 
 # TranD 2 GTF comparison of annotations
 To compare the unique splice junction chains across the two annotations TranD 2 GTF pairwise is used.
