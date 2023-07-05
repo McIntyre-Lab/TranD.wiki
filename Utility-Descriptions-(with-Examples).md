@@ -62,7 +62,7 @@ Notes:
 Sample output generated using the following command:
 
 ```
-python Trand/utilities/add_prefix_gtf.py \
+python TranD/utilities/add_prefix_gtf.py \
      -g TranD/utility_input/dmel-all-r6.17.gtf \
      -t transcript_id \
      -p pre \
@@ -125,8 +125,9 @@ The utility also outputs a GTF file where each UJC is represented by a transcrip
 ```
 python id_ujc.py \
 -g /path/to/input.gtf \         # A GTF file for identifying UJCs
--p prefix \                     # Prefix for output files (required)
+-x prefix \                     # Prefix for transcripts
 -o /path/to/outputdirectory \   # Output directory, must already exist
+-p filePrefix                   # A prefix for the output file, requierd
 ```
 
 **Additional Arguments:**
@@ -134,15 +135,20 @@ python id_ujc.py \
 - Use `-x (prefix)` to add a prefix to each ujc_id, useful when doing analysis for 2 GTFs.
 
 **Examples:**
-[Sample Input]() |
-[Sample Output]()
+[Sample Input](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/dmel-all-r6.17.gtf) |
+[Sample Output](https://github.com/McIntyre-Lab/TranD/blob/main/utility_output/UJC_OUTPUT/ID_UJC)
 
 Sample output generated using the following command: 
 ```
-python
+python TranD/utilities/id_ujc.py \
+-g TranD/utility_input/dmel-all-r6.17.gtf
+-x tr
+-o TranD/utility_output/UJC_OUTPUT/ID_UJC/
+-p sample
 ```
 
 **Known Error Triggers:**
+* None Currently Known
 
 ## count_ujc.py
 
