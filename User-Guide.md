@@ -170,7 +170,7 @@ $ trand GTF.gtf --ea gene --keepir --outdir /path/to/output
 ##### Input:
 Inputs are the same as [above](#input)
 ##### Output:
-1. Complexity (and consolidation if --consolidate used) output files described [above](#output)
+1. Complexity output files described [above](#output)
 2. A CSV file of exon regions (event_analysis_er.csv)
 3. A CSV file of exon fragments (event_analysis_ef.csv)
 4. A CSV file of transcript_id values (ir_transcripts.csv) for transcripts with intron retention events when compared to all other transcripts of the gene (NOTE: this file is empty if --keepir is not used)
