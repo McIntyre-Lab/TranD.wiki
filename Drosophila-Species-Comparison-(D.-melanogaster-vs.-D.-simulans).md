@@ -162,6 +162,7 @@ python id_ujc.py \
     --transcript-prefix mel \
     --skip-gtf
     -o ${TD_OUT}
+    -p mel2mel_ref
 ```
 
 Combine mapped reference genes and annotated orthologous gene information. Identify genes that do not reciprocally map back to the annotation in either species to (optionally) remove from further comparisons using the [id_ujc.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/id_ujc.py) utility.
@@ -254,30 +255,18 @@ The example below is for the D. melanogaster genome coordinates, and the same pr
 
 ```
 ## Consolidate mel transcriptome
-trand \
-    mel2mel_corrected_associated_gene.gtf \
-    -c \
-    -k \
-    -e gene \
-    --consolidate \
-    --consolPrefix mel_UJC \
+python id_ujc.py \
+    -g mel2mel_corrected_associated_gene.gtf \
     -x mel_UJC \
     -o TranD_consolidate_mapped_mel_2_mel \
-    -n ${N_CPU} \
-    -f
+    -p mel
 
 ## Consolidate sim transcriptome
-trand \
-    sim2sim_corrected_associated_gene.gtf \
-    -c \
-    -k \
-    -e gene \
-    --consolidate \
-    --consolPrefix sim_UJC \
+python id_ujc.py \
+    -g sim2sim_corrected_associated_gene.gtf \
     -x sim_UJC \
     -o TranD_consolidate_mapped_sim_2_mel \
-    -n ${N_CPU} \
-    -f
+    -p sim
 
 ## TranD 2 GTF of consolidated mel vs sim
 trand \
