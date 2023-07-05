@@ -129,16 +129,16 @@ To compare splice junction chains across transcripts with TranD, genes with over
 gffcompare -r ${GTF} -o ${OUTD}/combined_2_${MAP} ${ROZ}/combined_2_${MAP}_minimap2.gtf
 ```
 
-To update the GTF files with the corrected associated gene_id values, use the TranD utility [correct_gffcompare_GTF_gene_id_05avn.py](https://github.com/McIntyre-Lab/TranD/utilities/correct_gffcompare_GTF_gene_id_05avn.py):
+To update the GTF files with the corrected associated gene_id values, use the TranD utility [correct_gffcompare_GTF_gene_id.py](https://github.com/McIntyre-Lab/TranD/utilities/correct_gffcompare_GTF_gene_id.py):
 
 ```
-python correct_gffcompare_GTF_gene_id_05avn.py \
+python correct_gffcompare_GTF_gene_id.py \
     -a ${OUTD}/combined_2_${MAP}.annotated.gtf \
     -g ${ROZ}/combined_2_${MAP}_minimap2.gtf \
     -o ${OUTD}/combined_2_${MAP}_corrected_associated_gene.gtf
 ```
 
-Split back out the combined samples by species using the TranD utility [subset_gtf_simple_03avn.py](https://github.com/McIntyre-Lab/TranD/utilities/subset_gtf_simple_03avn.py):
+Split back out the combined samples by species using the TranD utility [subset_gtf.py](https://github.com/McIntyre-Lab/TranD/utilities/subset_gtf.py):
 
 ```
 for SPECIES in mel sim; do
@@ -180,7 +180,7 @@ awk -F "," -v flagcol=${flagCOL} -v xcrptcol=${xcrptCOL} 'NR!=1 && $(flagcol)==0
     > ${OUTD}/${SPECIES}_2_${MAP}_baseline_selection_keep.txt
 
 ## Get GTF of read that pass selection parameters
-python ${SCRIPTS}/subset_gtf_simple_03avn.py \
+python ${SCRIPTS}/subset_gtf.py \
     -g ${IND}/${SPECIES}_2_${MAP}_corrected_associated_gene.gtf \
     -t transcript_id \
     -i ${OUTD}/${SPECIES}_2_${MAP}_baseline_selection_keep.txt \
