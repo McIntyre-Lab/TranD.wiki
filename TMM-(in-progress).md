@@ -55,6 +55,7 @@ python id_ujc.py \
      -g TranD/TMM_input/mel2mel.gtf \
      -o TranD/TMM_output/
      -p mel2mel
+```
 
 ## 2. Identify UJC for second set of transcript models
 
@@ -80,5 +81,6 @@ python id_ujc.py \
      -g TranD/TMM_input/sim2mel.gtf \
      -o TranD/TMM_output/
      -p sim2mel
+```
 
 [Example Output]()
