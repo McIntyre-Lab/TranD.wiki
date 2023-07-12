@@ -274,5 +274,56 @@ python id_ERG.py \
 **Example Output:** [2GTF](https://github.com/McIntyre-Lab/TranD/tree/main/TMM_output/ERG_output/2GTF), [GTF1 Only](https://github.com/McIntyre-Lab/TranD/tree/main/TMM_output/ERG_output/GTF1_only)
 
 ## 2. Creating the Union ERG Files
+The only thing left to do is concatenate the output made using the 2GTF PD files and the output made using the "GTF Only" PD files to create the **Union ERG Files**:
 
+```
+# GTF
+cat path/to/ERG/output/2GTF/mel_ref_erg_gtf.gtf \
+    path/to/ERG/output/GTF1_only/only_mel_erg_gtf.gtf \
+    path/to/ERG/output/GTF2_only/only_sim_erg_gtf.gtf \
+    > path/to/ERG/output/union/mel_ref_union_erg_gtf.gtf
 
+# XSCRIPT
+cat path/to/ERG/output/2GTF/2GTF/mel_ref_xscript_output.csv \
+    <(tail +2 path/to/ERG/output/2GTF/GTF1_only/only_mel_xscript_output.csv) \
+    <(tail +2 path/to/ERG/output/2GTF/GTF2_only/only_sim_xscript_output.csv) \
+    > path/to/ERG/output/union/mel_ref_union_xscript_output.csv
+
+# GENE
+cat path/to/ERG/output/2GTF/2GTF/mel_ref_gene_output.csv \
+    <(tail +2 path/to/ERG/output/2GTF/GTF1_only/only_mel_gene_output.csv) \
+    <(tail +2 path/to/ERG/output/2GTF/GTF2_only/only_sim_gene_output.csv) \
+    > path/to/ERG/output/union/mel_ref_union_gene_output.csv
+
+# ERG
+cat path/to/ERG/output/2GTF/2GTF/mel_ref_erg_output.csv \
+    <(tail +2 path/to/ERG/output/2GTF/GTF1_only/only_mel_erg_output.csv) \
+    <(tail +2 path/to/ERG/output/2GTF/GTF2_only/only_sim_erg_output.csv) \
+    > path/to/ERG/output/union/mel_ref_union_erg_output.csv
+```
+
+This will finalize the last piece of the transcript model map.
+
+**Example:**
+```
+# GTF
+cat TranD/TMM_output/ERG_output/2GTF/mel_ref_erg_gtf.gtf \
+    TranD/TMM_output/ERG_output/GTF1_only/only_mel_erg_gtf.gtf \
+    > TranD/TMM_output/ERG_output/union/mel_ref_union_erg_gtf.gtf
+
+# XSCRIPT
+cat /TranD/TMM_output/ERG_output/2GTF/mel_ref_xscript_output.csv \
+     <(tail +2 /TranD/TMM_output/ERG_output/GTF1_only/only_mel_xscript_output.csv) \
+     > /TranD/TMM_output/ERG_output/union/mel_ref_union_xscript_output.csv
+
+# GENE
+cat /TranD/TMM_output/ERG_output/2GTF/mel_ref_gene_output.csv \
+     <(tail +2 /TranD/TMM_output/ERG_output/GTF1_only/only_mel_gene_output.csv) \
+     > /TranD/TMM_output/ERG_output/union/mel_ref_union_gene_output.csv
+
+# ERG
+cat /TranD/TMM_output/ERG_output/2GTF/mel_ref_erg_output.csv \
+     <(tail +2 ./TranD/TMM_output/ERG_output/GTF1_only/only_mel_erg_output.csv) \
+     > /TranD/TMM_output/ERG_output/union/mel_ref_union_erg_output.csv
+```
+[**Example Output**](https://github.com/McIntyre-Lab/TranD/tree/main/TMM_output/ERG_output/union)
