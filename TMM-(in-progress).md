@@ -9,7 +9,7 @@ Below is a description of the pipeline used to create a Transcript Model Map wit
 
 ***
 
-As an example, we will create a Transcript Model Map for _Drosophila melanogaster_ (mel) transcript models and _Drosophila simulans_ (sim) transcript models, which have been mapped onto mel data. Each GTF has been subset down to only 20ish genes. The example input files that are used at the beginning of the process can be found [here](https://github.com/McIntyre-Lab/TranD/tree/main/TMM_input). 
+As an example, we will create a Transcript Model Map for _Drosophila melanogaster_ (mel) transcript models and _Drosophila simulans_ (sim) transcript models, which have been mapped to the mel genome. Note that all example data consists of approximately 25 genes. The example input files that are used at the beginning of the process can be found [here](https://github.com/McIntyre-Lab/TranD/tree/main/TMM_input). 
 
 The process for creating these two GTF files can be found [here](https://google.com) (currently in progress).
 
