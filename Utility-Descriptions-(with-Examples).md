@@ -26,6 +26,7 @@ TranD installation is required to use each of these utilities. For information o
 - [Subset TranD Pairwise Transcript Distance File](#subset_trand_pairwise_transcript_distancepy)
 - [Identify Exon Region Groups (ERGs)](#id_ergpy)
 - [Make Transcript Map](#make_transcript_mappy)
+- [Generate Pair Classification File](#pair_classification.py)
 
 ***
 
@@ -219,6 +220,8 @@ python Trand/utilities/id_ERG.py \
 - The output directory must exist before trying to output to it using the utility.
 
 ## make_transcript_map.py
+
+## pair_classification.py
 
 ## plot_extra_min_pair_upset.py
 
