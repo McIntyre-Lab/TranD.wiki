@@ -195,7 +195,7 @@ python id_ERG.py \
 Notes:
 - Notably, allows for inclusion or exclusion of transcripts in ERGs on the basis of intron retention:
 - If `-ir` is `Y`, transcripts with intron retention events will be included in groups
-- If `ir` is `N`, they (specifically, transcripts with the intron not retained) will be excluded from groups on that basis
+- If `ir` is `N`, they (specifically, transcripts with the intron retained) will be excluded from groups on that basis
 
 **Additional Arguments:**
 - Adding ``` -g ``` will cause the output of the optional representative GTF
