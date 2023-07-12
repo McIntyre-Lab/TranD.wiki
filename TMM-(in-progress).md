@@ -202,7 +202,7 @@ trand \
     -f \
     -n 8      # Number of CPUs
 
-The only key output from this is the PD file: [**Example Output**]().
+The only key output from this is the PD file: [**Example Output**](https://github.com/McIntyre-Lab/TranD/blob/main/TMM_output/TranD_GTF1_only_output/pairwise_transcript_distance.csv).
 
 
 # Create the Union ERG Files
@@ -271,7 +271,7 @@ python id_ERG.py \
     -ir Y \
     -w 1
 ```
-**Example Output:** [2GTF]() [GTF1 Only]()
+**Example Output:** [2GTF](https://github.com/McIntyre-Lab/TranD/tree/main/TMM_output/ERG_output/2GTF), [GTF1 Only](https://github.com/McIntyre-Lab/TranD/tree/main/TMM_output/ERG_output/GTF1_only)
 
 ## 2. Creating the Union ERG Files
 
