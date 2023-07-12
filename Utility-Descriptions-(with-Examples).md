@@ -193,11 +193,14 @@ python id_ERG.py \
      -o /path/to/outputdirectory   # Output directory, must already exist
 ```
 Notes:
-- Notably, allows for inclusion or exclusion of transcripts in ERGs on the basis of intron retention.
+- Notably, allows for inclusion or exclusion of transcripts in ERGs on the basis of intron retention:
+- If `-ir` is `Y`, transcripts with intron retention events will be included in groups
+- If `ir` is `N`, they (specifically, transcripts with the intron not retained) will be excluded from groups on that basis
 
 **Additional Arguments:**
 - Adding ``` -g ``` will cause the output of the optional representative GTF
 - It is recommended to use ``` -p (prefix) ``` to add a prefix for the output files, otherwise the utility will default to the original file name when writing files.
+- For 1GTF data, add -w to add the which_gtf column. This is useful if merging the ERG data with other 2GTF output (as seen in [Transcript Model Maps](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map).
 
 **Examples:**
 This example is a 1GTF file, however the utility can be used for both 1GTF and 2GTF TranD output.
