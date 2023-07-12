@@ -35,6 +35,8 @@ Below is a flowchart that indicates the overall process of the pipeline, and how
 
 ## 1. Identify UJC for first set of transcript models
 
+As noted in the [Utility Descriptions](https://github.com/McIntyre-Lab/TranD/wiki/Utility-Descriptions-(with-Examples)#id_ujcpy), all transcripts with the same junction chain will be grouped under one representative transcript from the group. This is the ujc_id.
+
 To identify unique junction chains (UJC), use the TranD utility [id_ujc.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/id_ujc.py):
 
 ```
@@ -55,12 +57,11 @@ Example:
 ```
 python id_ujc.py \
      -g TranD/TMM_input/mel2mel.gtf \
-     -o TranD/TMM_output/ \
+     -o TranD/TMM_output/union_annotation \
      -p mel2mel
 ```
 [Example Output]()
 
-(Note: The output folder has been organized to make it easier to see which step outputs which files. If following the example above all output will be together in the same folder.)
 
 ## 2. Identify UJC for second set of transcript models
 
@@ -84,7 +85,7 @@ Example:
 ```
 python id_ujc.py \
      -g TranD/TMM_input/sim2mel.gtf \
-     -o TranD/TMM_output/ \
+     -o TranD/TMM_output/union_annotation \
      -p sim2mel
 ```
 
@@ -92,20 +93,69 @@ python id_ujc.py \
 
 ## 3. Make union annotation
 
-To identify unique junction chains (UJC) across the annotations, concatenate the UJC GTF files from each annoation, then use the TranD utility [id_ujc.py](https://github.com/McIntyre-Lab/TranD/blob/ujc_util/utilities/id_ujc.py):
+To identify unique junction chains (UJC) across the annotations, concatenate the UJC GTF files from each annoation, creating the **Union Annotation**. Then use the TranD utility [id_ujc.py](https://github.com/McIntyre-Lab/TranD/blob/ujc_util/utilities/id_ujc.py) on it:
 
 ```
-cat /path/to/output_directory/outputPrefix_flair_UJC.gtf \
-    /path/to/output_directory/outputPrefix_isoseq3_UJC.gtf \
-    > /path/to/output_directory/outputPrefix_flair_iso_ujc_cat.gtf
+cat /path/to/output_directory/mel2mel_UJC.gtf \
+    /path/to/output_directory/sim2mel_UJC.gtf \
+    > /path/to/output_directory/mel2mel_sim2mel_UJC.gtf
 
 python id_ujc.py \
-    -g /path/to/output_directory/outputPrefix_flair_iso_ujc_cat.gtf \
-    -x tr \
+    -g /path/to/output_directory/mel2mel_sim2mel_UJC.gtf \
     -o /path/to/output_directory \
-    -p flair_iso_union
+    -p mel2mel_sim2mel_union
 ```
-Note that the UJC transcript model prefix used here is a general "tr" which will be used in the names of the union annotation UJC transcript models.
 
-The output of this step will be a GTF file of representative UJC transcript models and a UJC key file of FLAIR UJC and IsoSeq3 cluster UJC transcript model id values matched to the associated union UJC id value.
+The output of this step will be a GTF file of representative UJC transcript models and a UJC key file of mel2mel UJC and sim2mel UJC transcript model id values matched to the associated union UJC id value.
+
+Example: 
+```
+cat TranD/TMM_output/union_annotation/mel2mel_UJC.gtf \
+    TranD/TMM_output/union_annotation/sim2mel_UJC.gtf \
+    > TranD/TMM_output/union_annotation/mel2mel_sim2mel_UJC.gtf
+
+python id_ujc.py \
+    -g TranD/TMM_output/union_annotation/mel2mel_sim2mel_UJC.gtf \
+    -o TranD/TMM_output/union_annotation \
+    -p mel2mel_sim2mel_union
+```
+
+[Example Output]()
+
+# Run TranD 2GTF pairwise
+
+Using the representative UJC transcript models of each annotation (not the union annotation), get the pairwise distance metrics between all transcript pairs across the annotations.
+
+```
+trand \
+    /path/to/output_directory/mel2mel_UJC.gtf \
+    /path/to/output_directory/sim2mel_UJC.gtf \
+    -o /path/to/output_directory/TranD_2GTF_output \
+    -1 mel2mel \
+    -2 sim2mel \
+    -e pairwise \
+    -p both \
+    -f \
+    -n 48      # Number of CPUs
+```
+
+TranD 2 GTF pairwise is parallelized by pair, so increasing the cpu number used (-n) can lower runtime.
+
+Example:
+```
+trand \
+    /Trand/TMM_output/union_annotation/mel2mel_UJC.gtf \
+    /Trand/TMM_output/union_annotation/sim2mel_UJC.gtf \
+    -o /path/to/output_directory/TranD_2GTF_output \
+    -1 mel2mel \
+    -2 sim2mel \
+    -e pairwise \
+    -p both \
+    -f \
+    -n 48      # Number of CPUs
+```
+
+[Example Output]()
+
+The files output by TranD that are used in later steps are: the pairwise distance file (PD) and the file listing genes that only appear in GTF 1 or GTF 2.
 
