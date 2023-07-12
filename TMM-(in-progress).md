@@ -31,7 +31,7 @@ Below is a flowchart that indicates the overall process of the pipeline, and how
 - [Create the Union ERG Files](#Create-the-Union-ERG-Files)
     - [Run id_ERG](#1-run-id_erg-on-all-1-3-pd-files-created-during-this-process)
     - [Creating the Union ERG Files](#2-Creating-the-Union-ERG-Files)
-
+- [Example Whole Map](#Example-Transcript-Model-Map)
 
 # Create Union Annotation
 
@@ -163,13 +163,41 @@ trand \
 
 [**Example Output**](https://github.com/McIntyre-Lab/TranD/tree/main/TMM_output/TranD_2GTF_output)
 
-The files output by TranD that are used in later steps are: the minimum pairwise distance file (PD) and the file listing genes that only appear in GTF 1 or GTF 2. These have been copied to a [different folder in the example output](https://github.com/McIntyre-Lab/TranD/tree/main/TMM_output/key_TranD_files) for ease of use.
+The files output by TranD that are used in later steps are: the minimum pairwise distance (PD) file and the file listing genes that only appear in GTF 1 or GTF 2. These have been copied to a [different folder in the example output](https://github.com/McIntyre-Lab/TranD/tree/main/TMM_output/key_TranD_files) for ease of use.
 
 # Generate the Pair Classification File
 
-Use the [pair_classification.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/pair_classification.py) utility on the pairwise distance file. This file
+Input the PD file into the [pair_classification.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/pair_classification.py) utility. This analyzes the pairs of transcripts in the PD file and classifies them into 3-4 possible groups:
 
-In progress...
+- FSM: The transcripts are a complete match.
+- ERS_wIR: The two transcripts are in the same exon region group (all of their exon regions overlap). There is an intron retention event within at least one transcript.
+- ERS_noIR: The two transcripts are in the same exon region group and there is no intron retention.
+    - Large: There is a nucleotide number difference between the two transcripts greater than the number entered (less similar).
+    - Small: There is a nucleotide number difference between the two transcripts less than the number entered (more similar).
+- NRM: The transcript pair is a non-reciprocal match.
+
+The utility can be run as follows:
+```
+python pair_classification.py \
+    -d /path/to/TranD/output/mel2mel_vs_sim2mel_minimum_pairwise_distance.csv \ # Input PD file
+    -s 15 \                                                                     # The nucleotide threshold
+    -o /path/to/output_directory/mel2mel_sim2mel_pair_classification.csv        # Path to output file.
+```
+
+The threshold (`-s`) is not required but allows for the distinction between a small and large transcript distance, as noted above. This threshold can be calculated by multiplying the number of nucleotides per codon (3) by the average number of exons per gene of the species. For _Drosophila melanogaster_ this number is 5. Meaning the `-s` is 3*5, 15.
+
+Please note that the output must be a path to a file, not a directory.
+
+Example:
+```
+python pair_classification.py \
+    -d /TranD/TMM_output/TranD_2GTF_output/mel2mel_vs_sim2mel_minimum_pairwise_transcript_distance.csv \ 
+    -s 15 \
+    -o /TranD/TMM_output/mel2mel_sim2mel_pair_classification.csv
+```
+
+[**Example Output**](https://github.com/McIntyre-Lab/TranD/blob/main/TMM_output/mel2mel_sim2mel_pair_classification.csv)
+
 
 # Run TranD 1GTF on Missing Genes
 
@@ -327,3 +355,6 @@ cat /TranD/TMM_output/ERG_output/2GTF/mel_ref_erg_output.csv \
      > /TranD/TMM_output/ERG_output/union/mel_ref_union_erg_output.csv
 ```
 [**Example Output**](https://github.com/McIntyre-Lab/TranD/tree/main/TMM_output/ERG_output/union)
+
+# Example Transcript Model Map
+The entire example Transcript Model Map created using the above process can be found [here](https://github.com/McIntyre-Lab/TranD/tree/main/TMM_output/Transcript_Model_Map). 
