@@ -31,7 +31,7 @@ Below is a flowchart that indicates the overall process of the pipeline, and how
 - [Create the Union ERG Files](#Create-the-Union-ERG-Files)
     - [Run id_ERG](#1-run-id_erg-on-all-1-3-pd-files-created-during-this-process)
     - [Creating the Union ERG Files](#2-Creating-the-Union-ERG-Files)
-- [Example Whole Map](#Example-Transcript-Model-Map)
+- [Example Transcript Model Map](#Example-Transcript-Model-Map)
 
 # Create Union Annotation
 
@@ -184,7 +184,7 @@ python pair_classification.py \
     -o /path/to/output_directory/mel2mel_sim2mel_pair_classification.csv        # Path to output file.
 ```
 
-The threshold (`-s`) is not required but allows for the distinction between a small and large transcript distance, as noted above. This threshold can be calculated by multiplying the number of nucleotides per codon (3) by the average number of exons per gene of the species. For _Drosophila melanogaster_ this number is 5. Meaning the `-s` is 3*5, 15.
+The threshold (`-s`) is not required but allows for the distinction between a small and large transcript distance, as noted above. This threshold can be calculated by multiplying the number of nucleotides per codon (3) by the average number of exons per gene of the species. The mean number of exons per gene can be found in TranD output in the file `prefix_transcriptome_complexity_counts.csv` as `mean_exonPerGene` for both GTFs. For _Drosophila melanogaster_ this number is 5. Meaning the `-s` is 3*5, 15.
 
 Please note that the output must be a path to a file, not a directory.
 
