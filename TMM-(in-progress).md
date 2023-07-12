@@ -2,14 +2,14 @@ Below is a description of the pipeline used to create a Transcript Model Map wit
 
 ***
 
-**We define the Transcript Model Map as a set of 3 files:**
+**We define the Transcript Model Map as a set of 3 things:**
 1) **Union annotation GTF File** - with one transcript model representing each unique junction chain (UJC) in the union of the two annotations
-2) **Union Exon Region Group (ERG) GTF File** - with one transcript model representing each unique ERG, or set of overlapping exons, in the union of the annotations
+2) **Union Exon Region Group (ERG) Files** - including 3 key files for the GTF unique on gene, transcript, and ERG. Also, a GTF with one transcript model representing each unique ERG, or set of overlapping exons, in the union of the annotations.
 3) **Pair Classification File** - associates and describes connected transcript models across the two annotations, with flags describing and classifying their relationship.
 
 ***
 
-As an example, we will create a Transcript Model Map for _Drosophila melanogaster_ (mel) transcript models and _Drosophila simulans_ (sim) transcript models, which have been mapped onto mel data. The example input files that are used at the beginning of the process can be found [here](https://github.com/McIntyre-Lab/TranD/tree/main/TMM_input). 
+As an example, we will create a Transcript Model Map for _Drosophila melanogaster_ (mel) transcript models and _Drosophila simulans_ (sim) transcript models, which have been mapped onto mel data. Each GTF has been subset down to only 20ish genes. The example input files that are used at the beginning of the process can be found [here](https://github.com/McIntyre-Lab/TranD/tree/main/TMM_input). 
 
 The process for creating these two GTF files can be found [here](https://google.com) (currently in progress).
 
@@ -22,13 +22,16 @@ Below is a flowchart that indicates the overall process of the pipeline, and how
 
 # **Table of Contents**
 - [Create Union Annotation](#Create-Union-Annotation)
-    - [1. Identify UJC for first set of transcript models](1.-Identify-UJC-for-first-set-of-transcript-models)
-    - [2. Identify UJC for second set of transcript models](2.-Identify-UJC-for-second-set-of-transcript-models)
-    - [3. Make union annotation](3.-Make-union-annotation)
+    - [1. Identify UJC for first set of transcript models](#1-identify-ujc-for-first-set-of-transcript-models)
+    - [2. Identify UJC for second set of transcript models](#2-Identify-UJC-for-second-set-of-transcript-models)
+    - [3. Make union annotation](#3-Make-union-annotation)
 - [Run TranD 2GTF pairwise](#Run-TranD-2GTF-pairwise)
-- [Run Pair Classification] (#Run-Pair-Classification)
-- [Make Exon Region Groups (ERG)](#Make-Exon-Region-Groups-(ERG))
-- [Make Transcript Model Map File](#Make-Transcript-Model-Map-File)
+- [Generate the Pair Classification File](#Generate-the-Pair-Classification-File)
+- [Run TranD 1GTF on Missing Genes](#Run-TranD-1GTF-on-Missing-Genes)
+- [Create the Union ERG Files](#Create-the-Union-ERG-Files)
+    - [Run id_ERG](#1-run-id_erg-on-all-1-3-pd-files-created-during-this-process)
+    - [Creating the Union ERG Files](#2-Creating-the-Union-ERG-Files)
+
 
 # Create Union Annotation
 
@@ -147,9 +150,9 @@ TranD 2 GTF pairwise is parallelized by pair, so increasing the cpu number used 
 **Example:**
 ```
 trand \
-    /Trand/TMM_output/union_annotation/mel2mel_UJC.gtf \
-    /Trand/TMM_output/union_annotation/sim2mel_UJC.gtf \
-    -o /Trand/TMM_output/TranD_2GTF_output \
+    /TranD/TMM_output/union_annotation/mel2mel_UJC.gtf \
+    /TranD/TMM_output/union_annotation/sim2mel_UJC.gtf \
+    -o /TranD/TMM_output/TranD_2GTF_output \
     -1 mel2mel \
     -2 sim2mel \
     -e pairwise \
@@ -160,9 +163,116 @@ trand \
 
 [**Example Output**](https://github.com/McIntyre-Lab/TranD/tree/main/TMM_output/TranD_2GTF_output)
 
-The files output by TranD that are used in later steps are: the minimum pairwise distance file (PD) and the file listing genes that only appear in GTF 1 or GTF 2. These have been copied to a [different folder in the example output](https://github.com/McIntyre-Lab/TranD/tree/main/TMM_output/key_TranD_files) for file literacy.
+The files output by TranD that are used in later steps are: the minimum pairwise distance file (PD) and the file listing genes that only appear in GTF 1 or GTF 2. These have been copied to a [different folder in the example output](https://github.com/McIntyre-Lab/TranD/tree/main/TMM_output/key_TranD_files) for ease of use.
 
 # Generate the Pair Classification File
 
-Using the [pair_classification.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/pair_classification.py) utility
+Use the [pair_classification.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/pair_classification.py) utility on the pairwise distance file. This file
+
+In progress...
+
+# Run TranD 1GTF on Missing Genes
+
+Genes that only appear in one GTF input into TranD will not be included in the PD file. In order to create a whole map, it is necessary to include these genes, which can be found in the TranD output as `prefix_gtf1_only.gtf` and `prefix_gtf2_only.gtf`. To include them, all that is necessary is to run TranD on these GTF files separately.
+
+```
+trand \
+    /path/to/TranD/output/mel2mel_vs_sim2mel_gtf1_only.gtf \
+    -o /path/to/output_directory/TranD_GTF1_only_output \
+    -e pairwise \
+    -f \
+    -n 48      # Number of CPUs
+
+trand \
+    /path/to/TranD/output/mel2mel_vs_sim2mel_gtf2_only.gtf \
+    -o /path/to/output_directory/TranD_GTF2_only_output \
+    -e pairwise \
+    -f \
+    -n 48      # Number of CPUs
+```
+
+**Example:**
+
+In the example, only GTF1 had genes not included in the PD file. Make sure to run TranD for both gtf_only files (if they are not empty).
+
+trand \
+    /TranD/TMM_output/TranD_2GTF_output/mel2mel_vs_sim2mel_gtf1_only.gtf \
+    -o /TranD/TMM_output/TranD_GTF1_only_output \
+    -e pairwise \
+    -f \
+    -n 8      # Number of CPUs
+
+The only key output from this is the PD file: [**Example Output**]().
+
+
+# Create the Union ERG Files
+
+## 1. Run id_ERG on all 1-3 PD files created during this process.
+
+Identify ERG, or groups of transcripts with overlapping exon regions, across the two annotations using the TranD utility [id_ERG.py](https://github.com/McIntyre-Lab/TranD/blob/utilities/id_ERG.py):
+
+```
+python id_ERG.py \
+    -i /path/to/TranD/output/mel2mel_vs_sim2mel_minimum_pairwise_transcript_distance.csv \ ## TranD 2GTF pairwise distance output
+    -g \                          ## Argument to output the GTF of representative ERG transcript models
+    -p mel_ref \                  ## Prefix for output files
+    -o /path/to/output_directory  ## Path to output directory
+    -ir Y                         ## Whether or not IR will exclude a transcript 
+```
+
+It is recommended to keep the intron retention (`-ir`) command as `Y` but this may change depending on usage. For more information about id_ERG and `-ir` check the [Utility Descriptions](https://github.com/McIntyre-Lab/TranD/wiki/Utility-Descriptions-(with-Examples)#id_ergpy).
+
+Also, identify ERG for both gtf_only PDs created (if necessary):
+
+```
+python id_ERG.py \
+    -i /path/to/TranD_GTF1_only/output/pairwise_transcript_distance.csv \ ## TranD 1GTF pairwise distance output
+    -g \                          ## Argument to output the GTF of representative ERG transcript models
+    -p only_mel \                 ## Prefix for output files
+    -o /path/to/output_directory \  ## Path to output directory
+    -ir Y \
+    -w 1
+
+python id_ERG.py \
+    -i /path/to/TranD_GTF2_only/output/pairwise_transcript_distance.csv \ ## TranD 1GTF pairwise distance output
+    -g \                          ## Argument to output the GTF of representative ERG transcript models
+    -p only_sim \                 ## Prefix for output files
+    -o /path/to/output_directory \  ## Path to output directory
+    -ir Y \
+    -w 2
+```
+
+Note that the prefixes for the output match the order of the GTFs as input into TranD initially. mel2mel is GTF1 and sim2mel is GTF2. It is recommended to sort the order of the two GTFs alphabetically, to create a consistent order for them (inputs, files, etc.). When running 1GTF TranD output in id_ERG to create a Transcript Model Map, make sure to use `-w #`. Use `-w 1` if using GTF1 only data and `-w 2` if using GTF2 only data. This creates the 'which_gtf' column which does not normally exist when using 1 GTF output; it is very useful to have this column when merging the ERG files together (more on this later).
+
+These three commands will lead to the output of 4 files per PD file. They are as follows:
+- prefix_xscript_output.csv, an ERG key file that is unique on transcript.
+- prefix_gene_output.csv, an ERG key file that is unique on gene.
+- prefix_erg_output.csv, an ERG key file that is unique on ERG.
+- prefix_erg_gtf.gtf, a GTF with one transcript model representing each unique ERG.
+
+**Example:**
+Again, the example does not have any GTF2_only genes, so there are only two commands run:
+
+```
+# 2GTF
+python id_ERG.py \
+    -i /TranD/TMM_output/key_TranD_files/mel2mel_vs_sim2mel_minimum_pairwise_transcript_distance.csv \ 
+    -g \
+    -p mel_ref \
+    -o TranD/TMM_output/ERG_output/2GTF \
+    -ir Y 
+
+#GTF1 only
+python id_ERG.py \
+    -i /TranD/TMM_output/TranD_GTF1_only_output/pairwise_transcript_distance.csv \ 
+    -g \                         
+    -p only_mel \                
+    -o TranD/TMM_output/ERG_output/GTF1_only \
+    -ir Y \
+    -w 1
+```
+**Example Output:** [2GTF]() [GTF1 Only]()
+
+## 2. Creating the Union ERG Files
+
 
