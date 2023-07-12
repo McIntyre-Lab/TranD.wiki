@@ -9,13 +9,11 @@ Below is a description of the pipeline used to create a Transcript Model Map wit
 
 ***
 
-As an example, we will create a Transcript Model Map for _Drosophila melanogaster_ (mel) transcript models and _Drosophila simulans_ (sim) transcript models, which have been mapped onto mel data. The example input referenced throughout the process can be found [here](). 
+As an example, we will create a Transcript Model Map for _Drosophila melanogaster_ (mel) transcript models and _Drosophila simulans_ (sim) transcript models, which have been mapped onto mel data. The example input files that are used at the beginning of the process can be found [here](https://github.com/McIntyre-Lab/TranD/tree/main/TMM_input). 
 
 The process for creating these two GTF files can be found [here](https://google.com) (currently in progress).
 
 Note: mel2mel refers to the GTF with _D. melanogaster_ transcripts mapped onto _D. melanogaster_ transcripts. sim2mel to the GTF with _D. simulans_ transcripts mapped onto _D. melanogaster_ transcripts.
-
-Note: could still use flair/isoseq as an example?
 
 Below is a flowchart that indicates the overall process of the pipeline, and how each piece of the Transcript Model Map is created:
 
@@ -53,7 +51,7 @@ The output of this step will be:
 1. A GTF file of representative UJC transcript models (/path/to/output_directory/mel2mel_UJC.gtf)
 2. A UJC key file of original mel2mel transcript model id values matched to the associated UJC id value (/path/to/output_directory/mel2mel_UJC_ID.csv)
 
-Example:
+**Example:**
 
 ```
 python id_ujc.py \
@@ -61,12 +59,12 @@ python id_ujc.py \
      -o TranD/TMM_output/union_annotation \
      -p mel2mel
 ```
-[Example Output]()
+**Example Output:** [GTF](https://github.com/McIntyre-Lab/TranD/blob/main/TMM_output/union_annotation/mel2mel_UJC_ID.csv) and [CSV](https://github.com/McIntyre-Lab/TranD/blob/main/TMM_output/union_annotation/mel2mel_UJC_ID.csv).
 
 
 ## 2. Identify UJC for second set of transcript models
 
-To identify unique junction chains (UJC), use the TranD utility [id_ujc.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/id_ujc.py):
+Repeat the above steps for the second set of transcript models.
 
 ```
 python id_ujc.py \
@@ -77,11 +75,11 @@ python id_ujc.py \
 
 The -p argument sets the prefix of the two output files that will be written to the directory provided in the -o argument.
 
-The output of this step will be:
+The output of this step will again be:
 1. A GTF file of representative UJC transcript models (/path/to/output_directory/sim2mel_UJC.gtf)
 2. A UJC key file of original mel2mel transcript model id values matched to the associated UJC id value (/path/to/output_directory/sim2mel_UJC_ID.csv)
 
-Example:
+**Example:**
 
 ```
 python id_ujc.py \
@@ -90,7 +88,7 @@ python id_ujc.py \
      -p sim2mel
 ```
 
-[Example Output]()
+**Example Output:** [GTF](https://github.com/McIntyre-Lab/TranD/blob/main/TMM_output/union_annotation/sim2mel_UJC_ID.csv) and [CSV](https://github.com/McIntyre-Lab/TranD/blob/main/TMM_output/union_annotation/sim2mel_UJC_ID.csv).
 
 ## 3. Make union annotation
 
@@ -109,7 +107,7 @@ python id_ujc.py \
 
 The output of this step will be a GTF file of representative UJC transcript models and a UJC key file of mel2mel UJC and sim2mel UJC transcript model id values matched to the associated union UJC id value.
 
-Example: 
+**Example:** 
 ```
 cat TranD/TMM_output/union_annotation/mel2mel_UJC.gtf \
     TranD/TMM_output/union_annotation/sim2mel_UJC.gtf \
@@ -121,7 +119,11 @@ python id_ujc.py \
     -p mel2mel_sim2mel_union
 ```
 
-[Example Output]()
+**Example Output:** 
+[Concatenated GTF](https://github.com/McIntyre-Lab/TranD/blob/main/TMM_output/union_annotation/mel2mel_sim2mel_UJC.gtf)
+
+**After running id_ujc on the above file:**
+[GTF](https://github.com/McIntyre-Lab/TranD/blob/main/TMM_output/union_annotation/mel2mel_sim2mel_union_UJC.gtf) and [CSV](https://github.com/McIntyre-Lab/TranD/blob/main/TMM_output/union_annotation/mel2mel_sim2mel_union_UJC_ID.csv).
 
 # Run TranD 2GTF pairwise
 
@@ -142,7 +144,7 @@ trand \
 
 TranD 2 GTF pairwise is parallelized by pair, so increasing the cpu number used (-n) can lower runtime.
 
-Example:
+**Example:**
 ```
 trand \
     /Trand/TMM_output/union_annotation/mel2mel_UJC.gtf \
@@ -156,11 +158,11 @@ trand \
     -n 8
 ```
 
-[Example Output]()
+[**Example Output**](https://github.com/McIntyre-Lab/TranD/tree/main/TMM_output/TranD_2GTF_output)
 
-The files output by TranD that are used in later steps are: the minimum pairwise distance file (PD) and the file listing genes that only appear in GTF 1 or GTF 2. These have been copied to a (different folder in the example output)[] for file literacy.
+The files output by TranD that are used in later steps are: the minimum pairwise distance file (PD) and the file listing genes that only appear in GTF 1 or GTF 2. These have been copied to a [different folder in the example output](https://github.com/McIntyre-Lab/TranD/tree/main/TMM_output/key_TranD_files) for file literacy.
 
 # Generate the Pair Classification File
 
-Using the [pair_classification.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/pair_classification.py) utility.
+Using the [pair_classification.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/pair_classification.py) utility
 
