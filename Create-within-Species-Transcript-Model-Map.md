@@ -182,67 +182,47 @@ Identify ERGs, or groups of transcripts with overlapping exon regions, across th
 python id_ERG.py \
     -i /path/to/TranD/output/mel2mel_vs_sim2mel_minimum_pairwise_transcript_distance.csv \ ## TranD 2GTF pairwise distance output
     -g \                          ## Argument to output the GTF of representative ERG transcript models
-    -p mel_ref \                  ## Prefix for output files
+    -p mel2mel_vs_sim2mel \                  ## Prefix for output files
     -o /path/to/output_directory  ## Path to output directory
-    -ir Y                         ## Whether or not IR will exclude a transcript 
+    -ir Y                         ## Y: IR transcripts are included in groups, N: they are excluded 
 ```
 
-It is recommended to keep the intron retention (`-ir`) command as `Y` but this may change depending on usage. For more information about id_ERG and `-ir` check the [Utility Descriptions](https://github.com/McIntyre-Lab/TranD/wiki/Utility-Descriptions-(with-Examples)#id_ergpy).
+We recommend to keep the intron retention (`-ir`) command as `Y` but this may change depending on usage. For more information about id_ERG and `-ir` check the [Utility Descriptions](https://github.com/McIntyre-Lab/TranD/wiki/Utility-Descriptions-(with-Examples)#id_ergpy).
 
-Also, identify ERG for both gtf_only PDs created (if necessary):
+(If necessary,) Identify ERGs in both 1GTF (unique genes) outputs: 
 
 ```
 python id_ERG.py \
     -i /path/to/TranD_GTF1_only/output/pairwise_transcript_distance.csv \ ## TranD 1GTF pairwise distance output
-    -g \                          ## Argument to output the GTF of representative ERG transcript models
-    -p only_mel \                 ## Prefix for output files
-    -o /path/to/output_directory \  ## Path to output directory
+    -g \                              ## Argument to output the GTF of representative ERG transcript models
+    -p mel2mel_vs_sim2mel_gtf1_only \ ## Prefix for output files
+    -o /path/to/output_directory \    ## Path to output directory
     -ir Y \
     -w 1
 
 python id_ERG.py \
     -i /path/to/TranD_GTF2_only/output/pairwise_transcript_distance.csv \ ## TranD 1GTF pairwise distance output
-    -g \                          ## Argument to output the GTF of representative ERG transcript models
-    -p only_sim \                 ## Prefix for output files
-    -o /path/to/output_directory \  ## Path to output directory
+    -g \                              ## Argument to output the GTF of representative ERG transcript models
+    -p mel2mel_vs_sim2mel_gtf2_only \ ## Prefix for output files
+    -o /path/to/output_directory \    ## Path to output directory
     -ir Y \
     -w 2
 ```
 
-Note that the prefixes for the output match the order of the GTFs as input into TranD initially. mel2mel is GTF1 and sim2mel is GTF2. It is recommended to sort the order of the two GTFs alphabetically, to create a consistent order for them (inputs, files, etc.). When running 1GTF TranD output in id_ERG to create a Transcript Model Map, make sure to use `-w #`. Use `-w 1` if using GTF1 only data and `-w 2` if using GTF2 only data. This creates the 'which_gtf' column which does not normally exist when using 1 GTF output; it is very useful to have this column when merging the ERG files together (more on this later).
+When running 1GTF TranD output in id_ERG to create a Transcript Model Map, make sure to use `-w #`. Use `-w 1` if using GTF1 only data and `-w 2` if using GTF2 only data. The distinction between GTF1 and GTF2 was made earlier when running TranD 2GTF. The `-w` command creates the 'which_gtf' column which does not normally exist when using 1 GTF output; it is very useful to have this column when merging the ERG files together (more on this later).
 
-These three commands will lead to the output of 4 files per PD file. They are as follows:
+The id_ERG utility will generate 4 files per PD file. They are as follows:
 - prefix_xscript_output.csv, an ERG key file that is unique on transcript.
 - prefix_gene_output.csv, an ERG key file that is unique on gene.
 - prefix_erg_output.csv, an ERG key file that is unique on ERG.
 - prefix_erg_gtf.gtf, a GTF with one transcript model representing each unique ERG.
 
-**Example:**
-Again, the example does not have any GTF2_only genes, so there are only two commands run:
-
-```
-# 2GTF
-python id_ERG.py \
-    -i /TranD/TMM_output/key_TranD_files/mel2mel_vs_sim2mel_minimum_pairwise_transcript_distance.csv \ 
-    -g \
-    -p mel_ref \
-    -o TranD/TMM_output/ERG_output/2GTF \
-    -ir Y 
-
-#GTF1 only
-python id_ERG.py \
-    -i /TranD/TMM_output/TranD_GTF1_only_output/pairwise_transcript_distance.csv \ 
-    -g \                         
-    -p only_mel \                
-    -o TranD/TMM_output/ERG_output/GTF1_only \
-    -ir Y \
-    -w 1
-```
 **Example Output:** [2GTF](https://github.com/McIntyre-Lab/TranD/tree/main/TMM_output/ERG_output/2GTF), [GTF1 Only](https://github.com/McIntyre-Lab/TranD/tree/main/TMM_output/ERG_output/GTF1_only)
 
-## 2. Concatenate ERG Output Files
-The only thing left to do is concatenate the output made using the 2GTF PD files and the output made using the "GTF Only" PD files to create the **Union ERG Files**:
+Again, the example output does not have any genes unique to GTF2.
 
+## 2. Concatenate ERG Output Files
+The only thing left to do is concatenate the output made using the 2GTF PD files and the output made using the "GTF Only" PD files to create the **Union ERG Files:**
 ```
 # GTF
 cat path/to/ERG/output/2GTF/mel_ref_erg_gtf.gtf \
@@ -251,48 +231,27 @@ cat path/to/ERG/output/2GTF/mel_ref_erg_gtf.gtf \
     > path/to/ERG/output/union/mel_ref_union_erg_gtf.gtf
 
 # XSCRIPT
-cat path/to/ERG/output/2GTF/2GTF/mel_ref_xscript_output.csv \
+cat path/to/ERG/output/2GTF/mel_ref_xscript_output.csv \
     <(tail +2 path/to/ERG/output/2GTF/GTF1_only/only_mel_xscript_output.csv) \
     <(tail +2 path/to/ERG/output/2GTF/GTF2_only/only_sim_xscript_output.csv) \
     > path/to/ERG/output/union/mel_ref_union_xscript_output.csv
 
 # GENE
-cat path/to/ERG/output/2GTF/2GTF/mel_ref_gene_output.csv \
+cat path/to/ERG/output/2GTF/mel_ref_gene_output.csv \
     <(tail +2 path/to/ERG/output/2GTF/GTF1_only/only_mel_gene_output.csv) \
     <(tail +2 path/to/ERG/output/2GTF/GTF2_only/only_sim_gene_output.csv) \
     > path/to/ERG/output/union/mel_ref_union_gene_output.csv
 
 # ERG
-cat path/to/ERG/output/2GTF/2GTF/mel_ref_erg_output.csv \
+cat path/to/ERG/output/2GTF/mel_ref_erg_output.csv \
     <(tail +2 path/to/ERG/output/2GTF/GTF1_only/only_mel_erg_output.csv) \
     <(tail +2 path/to/ERG/output/2GTF/GTF2_only/only_sim_erg_output.csv) \
     > path/to/ERG/output/union/mel_ref_union_erg_output.csv
 ```
+If there were no genes unique to GTF1 or GTF2, remove those lines when concatenating. If there were no unique genes for both GTF1 **and** GTF2, the Union ERG Files are the output generated when running id_ERG on the 2GTF PD file.
 
 This will finalize the last piece of the transcript model map.
 
-**Example:**
-```
-# GTF
-cat TranD/TMM_output/ERG_output/2GTF/mel_ref_erg_gtf.gtf \
-    TranD/TMM_output/ERG_output/GTF1_only/only_mel_erg_gtf.gtf \
-    > TranD/TMM_output/ERG_output/union/mel_ref_union_erg_gtf.gtf
-
-# XSCRIPT
-cat /TranD/TMM_output/ERG_output/2GTF/mel_ref_xscript_output.csv \
-     <(tail +2 /TranD/TMM_output/ERG_output/GTF1_only/only_mel_xscript_output.csv) \
-     > /TranD/TMM_output/ERG_output/union/mel_ref_union_xscript_output.csv
-
-# GENE
-cat /TranD/TMM_output/ERG_output/2GTF/mel_ref_gene_output.csv \
-     <(tail +2 /TranD/TMM_output/ERG_output/GTF1_only/only_mel_gene_output.csv) \
-     > /TranD/TMM_output/ERG_output/union/mel_ref_union_gene_output.csv
-
-# ERG
-cat /TranD/TMM_output/ERG_output/2GTF/mel_ref_erg_output.csv \
-     <(tail +2 ./TranD/TMM_output/ERG_output/GTF1_only/only_mel_erg_output.csv) \
-     > /TranD/TMM_output/ERG_output/union/mel_ref_union_erg_output.csv
-```
 [**Example Output**](https://github.com/McIntyre-Lab/TranD/tree/main/TMM_output/ERG_output/union)
 
 # Example Transcript Model Map
