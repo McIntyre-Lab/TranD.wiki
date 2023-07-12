@@ -28,6 +28,7 @@ Below is a flowchart that indicates the overall process of the pipeline, and how
     - [2. Identify UJC for second set of transcript models](2.-Identify-UJC-for-second-set-of-transcript-models)
     - [3. Make union annotation](3.-Make-union-annotation)
 - [Run TranD 2GTF pairwise](#Run-TranD-2GTF-pairwise)
+- [Run Pair Classification] (#Run-Pair-Classification)
 - [Make Exon Region Groups (ERG)](#Make-Exon-Region-Groups-(ERG))
 - [Make Transcript Model Map File](#Make-Transcript-Model-Map-File)
 
@@ -146,16 +147,20 @@ Example:
 trand \
     /Trand/TMM_output/union_annotation/mel2mel_UJC.gtf \
     /Trand/TMM_output/union_annotation/sim2mel_UJC.gtf \
-    -o /path/to/output_directory/TranD_2GTF_output \
+    -o /Trand/TMM_output/TranD_2GTF_output \
     -1 mel2mel \
     -2 sim2mel \
     -e pairwise \
     -p both \
     -f \
-    -n 48      # Number of CPUs
+    -n 8
 ```
 
 [Example Output]()
 
-The files output by TranD that are used in later steps are: the pairwise distance file (PD) and the file listing genes that only appear in GTF 1 or GTF 2.
+The files output by TranD that are used in later steps are: the minimum pairwise distance file (PD) and the file listing genes that only appear in GTF 1 or GTF 2. These have been copied to a (different folder in the example output)[] for file literacy.
+
+# Generate the Pair Classification File
+
+Using the [pair_classification.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/pair_classification.py) utility.
 
