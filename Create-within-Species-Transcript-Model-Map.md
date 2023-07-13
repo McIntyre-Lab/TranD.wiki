@@ -3,9 +3,9 @@ Below is a description of a pipeline used to create a Transcript Model Map withi
 ***
 
 **We define the Transcript Model Map as a set of 3 things:**
-1) **Union annotation GTF File** - with one transcript model representing each unique junction chain (UJC) in the union of the two annotations
-2) **Pair Classification File** - associates and describes connected transcript models across the two annotations, with flags describing and classifying their relationship.
-3) **Union Exon Region Group (ERG) Files** - including 3 key files for the GTF unique on gene, transcript, and ERG. Also, a GTF with one transcript model representing each unique ERG, or set of overlapping exons, in the union of the annotations.
+1) **Union Reference Files** - which is a GTF file with one transcript model representing each unique junction chain (UJC) in the union of the two original GTF files, and a CSV key file.
+2) **Pair Classification File** - associates and describes connected transcript models across the two GTF files, with flags describing and classifying their relationship.
+3) **Union Exon Region Group (ERG) Files** - including 3 key files for the GTF unique on gene, transcript, and ERG. Also, a GTF with one transcript model representing each unique ERG, or set of overlapping exons, in the union of the two GTF files.
 
 ***
 
@@ -19,10 +19,10 @@ Below is a flowchart that indicates the overall process of the pipeline, and how
 
 
 # **Table of Contents**
-- [Create Union Annotation](#Create-Union-Annotation)
+- [Create Union Reference](#Create-Union-Reference)
     - [1. Identify UJC for first set of transcript models](#1-identify-ujc-for-first-set-of-transcript-models)
     - [2. Identify UJC for second set of transcript models](#2-Identify-UJC-for-second-set-of-transcript-models)
-    - [3. Make union annotation](#3-Make-union-annotation)
+    - [3. Make union reference](#3-Make-union-reference)
 - [Generate Minimum Pairwise Distance Calculations](#generate-minimum-pairwise-distance-calculations)
 - [Generate the Pair Classification File](#Generate-the-Pair-Classification-File)
 - [Generate Pairwise Distance Calculations for Genes Unique to 1 GTF](#generate-pairwise-distance-calculations-for-genes-unique-to-1-gtf)
@@ -31,7 +31,7 @@ Below is a flowchart that indicates the overall process of the pipeline, and how
     - [Concatenate ERG Output Files](#2-concatenate-erg-output-files)
 - [Example Transcript Model Map](#Example-Transcript-Model-Map)
 
-# Create Union Annotation
+# Create Union Reference
 
 ## 1. Identify UJC for first set of transcript models
 
@@ -53,7 +53,7 @@ The output of this step will be:
 2. A UJC key file of original mel2mel transcript model id values matched to the associated UJC id value (/path/to/output_directory/mel2mel_UJC_ID.csv)
 
 
-**Example Output:** [GTF](https://github.com/McIntyre-Lab/TranD/blob/main/TMM_output/union_annotation/mel2mel_UJC_ID.csv) and [CSV](https://github.com/McIntyre-Lab/TranD/blob/main/TMM_output/union_annotation/mel2mel_UJC_ID.csv).
+**Example Output:** [GTF](https://github.com/McIntyre-Lab/TranD/blob/main/TMM_output/union_reference/mel2mel_UJC_ID.csv) and [CSV](https://github.com/McIntyre-Lab/TranD/blob/main/TMM_output/union_reference/mel2mel_UJC_ID.csv).
 
 
 ## 2. Identify UJC for second set of transcript models
@@ -73,11 +73,11 @@ The output of this step will again be:
 1. A GTF file of representative UJC transcript models (/path/to/output_directory/sim2mel_UJC.gtf)
 2. A UJC key file of original mel2mel transcript model id values matched to the associated UJC id value (/path/to/output_directory/sim2mel_UJC_ID.csv)
 
-**Example Output:** [GTF](https://github.com/McIntyre-Lab/TranD/blob/main/TMM_output/union_annotation/sim2mel_UJC_ID.csv) and [CSV](https://github.com/McIntyre-Lab/TranD/blob/main/TMM_output/union_annotation/sim2mel_UJC_ID.csv).
+**Example Output:** [GTF](https://github.com/McIntyre-Lab/TranD/blob/main/TMM_output/union_reference/sim2mel_UJC_ID.csv) and [CSV](https://github.com/McIntyre-Lab/TranD/blob/main/TMM_output/union_reference/sim2mel_UJC_ID.csv).
 
-## 3. Make union annotation
+## 3. Make union reference
 
-To identify unique junction chains (UJC) across the annotations, concatenate the UJC GTF files from each annoation, creating the **Union Annotation**. Then use the TranD utility [id_ujc.py](https://github.com/McIntyre-Lab/TranD/blob/ujc_util/utilities/id_ujc.py) on it:
+To identify unique junction chains (UJC) across the two GTF files, concatenate the UJC GTF files produced from the original two GTF files. Then use the TranD utility [id_ujc.py](https://github.com/McIntyre-Lab/TranD/blob/ujc_util/utilities/id_ujc.py) on it to create the **Union Reference Files**:
 
 ```
 cat /path/to/output_directory/mel2mel_UJC.gtf \
@@ -90,17 +90,17 @@ python id_ujc.py \
     -p mel2mel_sim2mel_union
 ```
 
-The output of this step will be a GTF file of representative UJC transcript models and a UJC key file of mel2mel UJC and sim2mel UJC transcript model id values matched to the associated union UJC id value.
+The output of this step will be the **Union Reference Files**: a GTF file of representative UJC transcript models and a UJC key file of mel2mel UJC and sim2mel UJC transcript model id values matched to the associated union UJC id value.
 
 **Example Output:** 
-[Concatenated GTF](https://github.com/McIntyre-Lab/TranD/blob/main/TMM_output/union_annotation/mel2mel_sim2mel_UJC.gtf)
+[Concatenated GTF](https://github.com/McIntyre-Lab/TranD/blob/main/TMM_output/union_reference/mel2mel_sim2mel_UJC.gtf)
 
-**After running id_ujc on the above file:**
-[GTF](https://github.com/McIntyre-Lab/TranD/blob/main/TMM_output/union_annotation/mel2mel_sim2mel_union_UJC.gtf) and [CSV](https://github.com/McIntyre-Lab/TranD/blob/main/TMM_output/union_annotation/mel2mel_sim2mel_union_UJC_ID.csv).
+**Union Reference:**
+[GTF](https://github.com/McIntyre-Lab/TranD/blob/main/TMM_output/union_reference/mel2mel_sim2mel_union_UJC.gtf) and [CSV](https://github.com/McIntyre-Lab/TranD/blob/main/TMM_output/union_reference/mel2mel_sim2mel_union_UJC_ID.csv).
 
 # Generate Minimum Pairwise Distance Calculations
 
-Using the representative UJC transcript models of each annotation (not the union annotation), get the pairwise distance metrics between all transcript pairs across the annotations.
+Using the representative UJC transcript model GTF files, get the pairwise distance metrics between all transcript pairs.
 
 ```
 trand \
@@ -176,7 +176,7 @@ The only key output from this is the PD file: [**Example Output**](https://githu
 
 ## 1. Run id_ERG on the PD file(s)
 
-Identify ERGs, or groups of transcripts with overlapping exon regions, across the two annotations using the TranD utility [id_ERG.py](https://github.com/McIntyre-Lab/TranD/blob/utilities/id_ERG.py):
+Identify ERGs, or groups of transcripts with overlapping exon regions, across the two GTF files using the TranD utility [id_ERG.py](https://github.com/McIntyre-Lab/TranD/blob/utilities/id_ERG.py):
 
 ```
 python id_ERG.py \
