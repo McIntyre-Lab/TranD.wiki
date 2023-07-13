@@ -64,7 +64,7 @@ It is possible to find transcripts with identical splice junction chains (UJCs) 
 
 Generating [TranD 2GTF Output](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map#generate-minimum-pairwise-distance-calculations) using the two GTF files allows for comparison of UJCs between the Refseq and Ensembl.
 
-Due to the significant size of human data, TranD on the full GTF files may a long time to run. To reduce the time to run the GTF files can be split by chromosome and run separately as array jobs on a cluster, as shown here: (NOTE: looping over the chromosomes on a single machine will not decrease runtime):
+Due to the significant size of human data, TranD on the full GTF files may a long time to run. To reduce the time to run the GTF files can be split by chromosome and run separately as array jobs on a cluster, as shown here (NOTE: looping over the chromosomes on a single machine will not decrease runtime):
 
 ```
 ## Subset input GTF files for chromosome
