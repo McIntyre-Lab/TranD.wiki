@@ -181,10 +181,10 @@ Identify ERGs, or groups of transcripts with overlapping exon regions, across th
 ```
 python id_ERG.py \
     -i /path/to/TranD/output/mel2mel_vs_sim2mel_minimum_pairwise_transcript_distance.csv \ ## TranD 2GTF pairwise distance output
-    -g \                          ## Argument to output the GTF of representative ERG transcript models
-    -p mel2mel_vs_sim2mel \                  ## Prefix for output files
-    -o /path/to/output_directory  ## Path to output directory
-    -ir Y                         ## Y: IR transcripts are included in groups, N: they are excluded 
+    -g \                           ## Argument to output the GTF of representative ERG transcript models
+    -p mel2mel_vs_sim2mel \        ## Prefix for output files
+    -o /path/to/output_directory \ ## Path to output directory
+    -ir Y                          ## Y: IR transcripts are included in groups, N: they are excluded 
 ```
 
 We recommend to keep the intron retention (`-ir`) command as `Y` but this may change depending on usage. For more information about id_ERG and `-ir` check the [Utility Descriptions](https://github.com/McIntyre-Lab/TranD/wiki/Utility-Descriptions-(with-Examples)#id_ergpy).
