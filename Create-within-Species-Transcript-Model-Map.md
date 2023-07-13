@@ -4,8 +4,8 @@ Below is a description of a pipeline used to create a Transcript Model Map withi
 
 **We define the Transcript Model Map as a set of 3 things:**
 1) **Union annotation GTF File** - with one transcript model representing each unique junction chain (UJC) in the union of the two annotations
-2) **Union Exon Region Group (ERG) Files** - including 3 key files for the GTF unique on gene, transcript, and ERG. Also, a GTF with one transcript model representing each unique ERG, or set of overlapping exons, in the union of the annotations.
-3) **Pair Classification File** - associates and describes connected transcript models across the two annotations, with flags describing and classifying their relationship.
+2) **Pair Classification File** - associates and describes connected transcript models across the two annotations, with flags describing and classifying their relationship.
+3) **Union Exon Region Group (ERG) Files** - including 3 key files for the GTF unique on gene, transcript, and ERG. Also, a GTF with one transcript model representing each unique ERG, or set of overlapping exons, in the union of the annotations.
 
 ***
 
