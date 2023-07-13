@@ -189,7 +189,7 @@ python id_ERG.py \
 
 We recommend to keep the intron retention (`-ir`) command as `Y` but this may change depending on usage. For more information about id_ERG and `-ir` check the [Utility Descriptions](https://github.com/McIntyre-Lab/TranD/wiki/Utility-Descriptions-(with-Examples)#id_ergpy).
 
-(If necessary,) Identify ERGs in both 1GTF (unique genes) outputs: 
+If necessary, identify ERGs in both 1GTF (unique genes) outputs: 
 
 ```
 python id_ERG.py \
