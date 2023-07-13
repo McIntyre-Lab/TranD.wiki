@@ -297,8 +297,9 @@ Notes:
 [Sample Input](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/dmel_pairwise_transcript_distance.csv) |
 [Sample Output](https://github.com/McIntyre-Lab/TranD/blob/main/utility_output/PLOTTING/IGNORE_AS)
 
-### Output generated using the following commands:
-**Unchanged Original Plot - custom_dmel617.png:**
+**Output generated using the following commands:**
+
+- **Unchanged Original Plot - custom_dmel617.png:**
 ```
 python TranD/utilities/ignore_AS_type.py \
      -i TranD/utility_input/dmel_pairwise_transcript_distance.csv \
@@ -306,7 +307,7 @@ python TranD/utilities/ignore_AS_type.py \
      -x dmel617 
 ```
 
-**IR ignored - custom_dmel617_ignore_Intron_Retention.png:**
+- **IR ignored - custom_dmel617_ignore_Intron_Retention.png:**
 ```
 python TranD/utilities/ignore_AS_type.py \
      -i TranD/utility_input/dmel_pairwise_transcript_distance.csv \
@@ -315,7 +316,7 @@ python TranD/utilities/ignore_AS_type.py \
      -iIR
 ```
 
-**3' and 5' variation ignored - custom_dmel617_ignore_3_var_ignore_5_var.png:**
+- **3' and 5' variation ignored - custom_dmel617_ignore_3_var_ignore_5_var.png:**
 ```
 python TranD/utilities/ignore_AS_type.py \
      -i TranD/utility_input/dmel_pairwise_transcript_distance.csv \
