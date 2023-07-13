@@ -17,7 +17,6 @@ TranD installation is required to use each of these utilities. For information o
 - [Identify UJCs](#id_ujcpy)
 - [Count UJCs](#count_ujcpy)
 - [Identify **and** Count UJCs](#count_readspy)
-- [Make Union Key File](#make_union_key_file)
 
 ***
 
@@ -25,7 +24,6 @@ TranD installation is required to use each of these utilities. For information o
 
 - [Subset TranD Pairwise Transcript Distance File](#subset_trand_pairwise_transcript_distancepy)
 - [Identify Exon Region Groups (ERGs)](#id_ergpy)
-- [Make Transcript Map](#make_transcript_mappy)
 - [Generate Pair Classification File](#pair_classification.py)
 
 ***
@@ -70,6 +68,9 @@ python TranD/utilities/add_prefix_gtf.py \
      -o TranD/utility_output/GTF_ALTERATION/add_prefix_example.gtf 
 ```
 
+**Known Error Triggers:**
+* None Currently Known
+
 ## correct_gffcompare_GTF_gene_id.py
 
 **Overview:** A utility designed to add a 
@@ -97,8 +98,6 @@ python
 **Known Error Triggers:**
 - the trans-spliced input thing
 - missing gene_ids in the cmp
-
-
 
 ## subset_gtf.py
 
@@ -155,8 +154,6 @@ python TranD/utilities/id_ujc.py \
 
 ## count_reads.py 
 
-## make_union_key_file.py
-
 ## id_ERG.py
 **Overview:** A utility designed to add organize transcripts found within a **TranD pairwise transcript distance** output file into Exon Region Groups (ERGs). ERGs are groups of transcripts that share 100% of their exon regions. The output is the following 3-4 files:
 
@@ -200,7 +197,7 @@ Notes:
 **Additional Arguments:**
 - Adding ``` -g ``` will cause the output of the optional representative GTF
 - It is recommended to use ``` -p (prefix) ``` to add a prefix for the output files, otherwise the utility will default to the original file name when writing files.
-- For 1GTF data, add -w to add the which_gtf column. This is useful if merging the ERG data with other 2GTF output (as seen in [Transcript Model Maps](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map).
+- For 1GTF data, add -w to add the which_gtf column. This is useful if merging the ERG data with other 2GTF output (as seen in [Transcript Model Maps](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map)).
 
 **Examples:**
 This example is a 1GTF file, however the utility can be used for both 1GTF and 2GTF TranD output.
@@ -222,9 +219,47 @@ python Trand/utilities/id_ERG.py \
 **Known Error Triggers:**
 - The output directory must exist before trying to output to it using the utility.
 
-## make_transcript_map.py
-
 ## pair_classification.py
+**Overview:** A utility designed to analyze the pairs of transcripts in a **minimum pairwise distance file** generated from TranD **2GTF** output and classifies them into 3-4 possible groups:
+
+- FSM: The transcripts are a complete match.
+- ERS_wIR: The two transcripts are in the same exon region group (all of their exon regions overlap). There is an intron retention event within at least one transcript.
+- ERS_noIR: The two transcripts are in the same exon region group and there is no intron retention.
+    - Large: There is a nucleotide number difference between the two transcripts greater than the threshold entered (less similar).
+    - Small: There is a nucleotide number difference between the two transcripts less than the threshold entered (more similar).
+- NRM: The transcript pair is a non-reciprocal match.
+
+It is a key utility for creating a [Transcript Model Map](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map).
+
+**Typical Usage:**
+
+```
+python pair_classification.py \
+    -d /path/to/input.csv \     # TranD 2GTF output, minimum pairwise transcript distance
+    -s 15 \                     # Nucleotide threshold
+    -o /path/to/output/file.csv # Output file
+```
+Notes:
+- The threshold `-s` is not required but allows for the distinction between a large and small transcript distance on the basis of number of nucleotides different between the two transcripts.
+    - We recommend calculating it by multiplying the # nucleotides per codon (3) * the average number of exons per gene for that species/
+    - The mean number of exons per gene can be found in TranD output in the file `prefix_transcriptome_complexity_counts.csv` under the column `mean_exonPerGene`.
+- Note that `-o` must refer to an output **file**, rather than a directory.
+
+**Examples:**
+[Sample Input](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/flair_vs_isoseq.csv) |
+[Sample Output](https://github.com/McIntyre-Lab/TranD/blob/main/utility_output/PAIR_CLASSIFICATION)
+
+Sample output generated using the following command:
+ 
+```
+python pair_classification.py \
+    -d TranD/utility_input/flair_vs_isoseq.csv \
+    -s 15 \
+    -o TranD/utility_output/PAIR_CLASSIFICATION/sample_pair_classification.csv
+```
+
+**Known Error Triggers:**
+* None Currently Known
 
 ## plot_extra_min_pair_upset.py
 
