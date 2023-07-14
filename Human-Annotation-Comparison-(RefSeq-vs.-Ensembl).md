@@ -57,62 +57,6 @@ python correct_gffcompare_GTF_gene_id.py \
 ```
 NOTE: The -k argument used here ensures that if there is a RefSeq gene with no exon overlap to an Ensembl gene, the RefSeq gene retains the RefSeq gene_id value (without the -k option, all gene_id values are replaced with either a reference gene_id or a gffcompare XLOC identifier)
 
-# In Progress
-From here, further analysis can be done following the first two steps of creating a [Transcript Model Map](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map) using the Ensembl and RefSeq GTFs as GTF1 and GTF2. 
-
-It is possible to find transcripts with identical splice junction chains (UJCs) in each reference, and then in both references by creating the [Union Reference](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map#Create-Union-Reference).
-
-Generating [TranD 2GTF Output](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map#generate-minimum-pairwise-distance-calculations) using the two UJC GTF files created in that process allows for comparison of UJCs between the Refseq and Ensembl.
-
-Due to the significant size of human data, TranD on the full GTF files may a long time to run. To reduce the time to run the GTF files can be split by chromosome and run separately as array jobs on a cluster, as shown here (NOTE: looping over the chromosomes on a single machine will not decrease runtime):
-
-```
-## Subset input GTF files for chromosome
-awk -v chrom=${CHROM} '$1==chrom' \
-    ${OUTD}/TranD_consol_gene_hg38_refseq_2_ensembl/consolidated_transcriptome.gtf \
-    > ${ROZ}/hg38_refseq_2_ensembl.gtf
-awk -v chrom=${CHROM} '$1==chrom' \
-    ${OUTD}/TranD_consol_gene_hg38_ensembl/consolidated_transcriptome.gtf \
-    > ${ROZ}/hg38_ensembl.gtf
-
-    trand \
-        ${ROZ}/hg38_refseq_2_ensembl.gtf \
-        ${ROZ}/hg38_ensembl.gtf \
-        -e pairwise \
-        -1 hg38_refseq_2_ensembl \
-        -2 hg38_ensembl \
-        -p all \
-        -l ${OUTD}/chrom_${CHROM}/TranD_consol_hg38_refseq_2_ensembl_vs_ensembl_${CHROM}.log \
-        -d \
-        -o ${OUTD}/chrom_${CHROM} \
-        -n $SLURM_CPUS_ON_NODE \
-        -f
-```
-
-Once all chromosomes of interest have completed TranD 2 GTF, the outputs can be combined and all data replotted to get the summarizing TranD figures across all chromosomes using the TranD plotting utility [plot_trand_from_output_files.py](https://github.com/McIntyre-Lab/TranD/utilities/plot_trand_from_output_files.py):
-```
-## Concatenate all pairwise transcript distance output
-awk 'FNR==1 && NR!=1{next;}{print}' \
-    ${OUTD}/chrom_*/*_pairwise_transcript_distance.csv \
-    > ${OUTD}/all_chrom_pairwise_transcript_distance.csv
-
-## Concatenate all gtf1_only.gtf and gtf2_only.gtf files
-cat ${OUTD}/chrom_*/*_gtf1_only.gtf \
-    > ${OUTD}/all_chrom_gtf1_only.gtf
-cat ${OUTD}/chrom_*/*_gtf2_only.gtf \
-    > ${OUTD}/all_chrom_gtf2_only.gtf
-
-## Plot
-python plot_trand_from_output_files.py \
-    -p2 ${OUTD}/all_chrom_pairwise_transcript_distance.csv \
-    -n1 hg38_refseq_2_ensembl \
-    -n2 hg38_ensembl \
-    -g1 ${OUTD}/all_chrom_gtf1_only.gtf \
-    -g2 ${OUTD}/all_chrom_gtf2_only.gtf \
-    -f \
-    -o ${OUTD}
-```
-
 # Identify unique junction chains within each annotation
 Annotations may contain transcripts with identical splice junction chains, these are identified within each reference first.
 To identify unique junction chains (UJC), use the TranD utility [id_ujc.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/id_ujc.py):
