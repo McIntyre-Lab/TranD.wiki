@@ -62,6 +62,10 @@ From here, further analysis can be done following the first two steps of creatin
 
 It is possible to find transcripts with identical splice junction chains (UJCs) in each reference, and then in both references by creating the [Union Reference](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map#Create-Union-Reference).
 
+An example union reference can be downloaded [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/human_hg38_refseq_vs_ensembl/union_reference/consolidated_transcriptome.gtf). (Note for me: This is an old file created using consolidation).
+
+***
+
 Generating [TranD 2GTF Output](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map#generate-minimum-pairwise-distance-calculations) using the two UJC GTF files created in that process allows for comparison of UJCs between the Refseq and Ensembl.
 
 Due to the significant size of human data, TranD on the full GTF files may a long time to run. To reduce the time to run the GTF files can be split by chromosome and run separately as array jobs on a cluster, as shown here (NOTE: looping over the chromosomes on a single machine will not decrease runtime):
