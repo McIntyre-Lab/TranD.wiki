@@ -280,12 +280,13 @@ Notes:
 
 **Additional Arguments:**
 - `-n1 name1` and `-n2 name2` appends the name entered to `transcript_1` and `transcript_2` values, respectively.
+    - NOTE: if these commands are used, assure they match any suffix attached to the transcripts in the PD file. If not, the output of this utility will be empty.
 
 **Examples:**
 
 Sample Input: [PD File](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/dmel_pairwise_transcript_distance.csv) | [Include List 1](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/subset_pd_include_list1.txt) | [Include List 2](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/subset_pd_include_list2.txt)
 
-[Sample Output](https://github.com/McIntyre-Lab/TranD/blob/main/utility_output/GTF_Alteration/subset_pd_example.gtf)
+[Sample Output](https://github.com/McIntyre-Lab/TranD/blob/main/utility_output/GTF_Alteration/subset_pd_example.csv)
 
 Sample output generated using the following command: 
 ```
