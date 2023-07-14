@@ -7,7 +7,7 @@ TranD installation is required to use each of these utilities. For information o
 **GTF Alteration**
 
 - [Add Prefix to GTF](#add_prefix_gtfpy)
-- [Correct gene_id in GffCompare GTF](#correct_gffcompare_gtf_gene_idpy)
+- [Correct gene_id in GFFcompare GTF](#correct_gffcompare_gtf_gene_idpy)
 - [Subset GTF](#subset_gtfpy)
 
 ***
@@ -38,7 +38,6 @@ TranD installation is required to use each of these utilities. For information o
 ## add_prefix_gtf.py
 
 **Overview:** A utility designed to add a prefix to either the gene_ids or transcript_ids of a GTF file.
-
 
 **Typical Usage:**
 
@@ -73,7 +72,7 @@ python TranD/utilities/add_prefix_gtf.py \
 
 ## correct_gffcompare_GTF_gene_id.py
 
-**Overview:** A utility designed to add a 
+**Overview:** A utility designed to add correct the gene_id values of the GTF-like output from GFFcompare. This utility assures that the gene_id values are correctly associated with their transcripts.
 
 **Typical Usage:**
 
@@ -81,7 +80,6 @@ python TranD/utilities/add_prefix_gtf.py \
 python
 ```
 Notes:
-- a
 - a
 
 **Additional Arguments:**
@@ -100,6 +98,44 @@ python
 - missing gene_ids in the cmp
 
 ## subset_gtf.py
+**Overview:** A utility designed to subset a **GTF file** based on a list of: transcript_ids (default), gene_ids, or chromosomes.
+
+**Typical Usage:**
+
+```
+python subset_gtf.py \
+    -g /path/to/input_gtf.gtf \        # Input GTF 
+    -t listType \                      # What type of feature is in the list 
+    -i /path/to/include_list.txt \     # List of features to include
+    -o /path/to/output_gtf.gtf         # Path to output file
+```
+
+Notes:
+- The options for `-t` are:
+    - `transcript_id` (default)
+    - `gene_id`
+    - `chr`
+- Note that `-o` must refer to an output **file**, rather than a directory.
+
+**Additional Arguments:**
+- `-e` is used instead of `-i` if excluding those in the list from the subset GTF. Either `-e` or `-i` must be used, but not both.
+
+**Examples:*
+Sample Input: [GTF](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/dmel-all-r6.17.gtf) | [Include List](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/subset_include_list.txt)
+
+[Sample Output]()
+
+Sample output generated using the following command: 
+```
+python TranD/utilities/subset_gtf.py \
+    -g TranD/utility_input/dmel-all-r6.17.gtf \
+    -t gene_id \
+    -i TranD/utility_input/subset_include_list.txt \
+    -o TranD/utility_output/subset_gtf_example.gtf
+```
+
+**Known Error Triggers:**
+* None Currently Known
 
 ## subset_trand_pairwise_transcript_distance.py 
 
