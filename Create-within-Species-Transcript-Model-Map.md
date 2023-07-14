@@ -125,7 +125,7 @@ The files output by TranD that are used in later steps are: the minimum pairwise
 
 # Generate the Pair Classification File
 
-Input the PD file into the [pair_classification.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/pair_classification.py) utility. This analyzes the pairs of transcripts in the PD file and classifies them into 3-4 possible groups:
+Input the PD file into the [pair_classification.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/pair_classification.py) utility. This analyzes the pairs of transcripts in the PD file and classifies them into 4-5 possible groups:
 
 - FSM: The transcripts are a complete match.
 - ERS_wIR: The two transcripts are in the same exon region group (all of their exon regions overlap). There is an intron retention event within at least one transcript.
