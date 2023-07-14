@@ -51,7 +51,7 @@ python add_prefix_gtf.py \
 
 Notes: 
 - The first two attributes of the GTF file must be transcript_id and gene_id, in any order.
-- The default -t (id type) is transcript_id.
+- The default `-t` (id type) is transcript_id.
 
 **Examples:**
 [Sample Input](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/dmel-all-r6.17.gtf) | 
@@ -123,7 +123,7 @@ Notes:
 **Examples:*
 Sample Input: [GTF](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/dmel-all-r6.17.gtf) | [Include List](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/subset_include_list.txt)
 
-[Sample Output]()
+[Sample Output](https://github.com/McIntyre-Lab/TranD/blob/main/utility_output/GTF_Alteration/subset_gtf_example.gtf)
 
 Sample output generated using the following command: 
 ```
