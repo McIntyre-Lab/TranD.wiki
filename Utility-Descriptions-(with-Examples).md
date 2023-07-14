@@ -37,7 +37,7 @@ TranD installation is required to use each of these utilities. For information o
 
 ## add_prefix_gtf.py
 
-**Overview:** A utility designed to add a prefix to either the gene_ids or transcript_ids of a GTF file.
+**Overview:** A utility designed to add a prefix to either the gene_ids or transcript_ids of a **GTF file**.
 
 **Typical Usage:**
 
@@ -72,7 +72,7 @@ python TranD/utilities/add_prefix_gtf.py \
 
 ## correct_gffcompare_GTF_gene_id.py
 
-**Overview:** A utility designed to add correct the gene_id values of the GTF-like output from GFFcompare. This utility assures that the gene_id values are correctly associated with their transcripts.
+**Overview:** A utility designed to add correct the gene_id values of the **GTF-like output from GFFcompare**. This utility assures that the gene_id values are correctly associated with their transcripts.
 
 **Typical Usage:**
 
@@ -105,8 +105,8 @@ python
 ```
 python subset_gtf.py \
     -g /path/to/input_gtf.gtf \        # Input GTF 
-    -t listType \                      # What type of feature is in the list 
-    -i /path/to/include_list.txt \     # List of features to include
+    -t listType \                      # What is in the list 
+    -i /path/to/include_list.txt \     # List of transcripts/genes/chromosomes to include
     -o /path/to/output_gtf.gtf         # Path to output file
 ```
 
@@ -121,6 +121,7 @@ Notes:
 - `-e` is used instead of `-i` if excluding those in the list from the subset GTF. Either `-e` or `-i` must be used, but not both.
 
 **Examples:**
+
 Sample Input: [GTF](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/dmel-all-r6.17.gtf) | [Include List](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/subset_include_list.txt)
 
 [Sample Output](https://github.com/McIntyre-Lab/TranD/blob/main/utility_output/GTF_Alteration/subset_gtf_example.gtf)
@@ -146,7 +147,7 @@ python TranD/utilities/subset_gtf.py \
 
 which lists the transcripts, which UJC they 'belong' to, and the chain of junctions within the transcript. 
 
-The format for the junction string is a list of junctions separated by '|', with the format of each junction looking like:
+The format for the junction string is a list of junctions separated by '|', and the junctions have the following format:
 
 `seqname:start:end:strand`
 
@@ -184,7 +185,7 @@ python TranD/utilities/id_ujc.py \
 ```
 
 **Known Error Triggers:**
-* None Currently Known
+- The output directory must exist before trying to output to it using the utility.
 
 ## count_ujc.py
 **Overview:** A utility designed to count the transcripts grouped under a UJC found within a **GTF file** and outputs a summary file with following columns: 
@@ -220,7 +221,7 @@ python TranD/utilities/count_ujc.py \
 ```
 
 **Known Error Triggers:**
-* None Currently Known
+- The output directory must exist before trying to output to it using the utility.
 
 ## count_reads.py 
 **Overview:** A utility designed to analyze a **GTF file** by identifying the UJCs **and** counting the transcripts per UJC. The output files are the (separate) output of both [id_ujc](#id_ujcpy) and [count_ujc](#count_ujcpy).
@@ -255,7 +256,7 @@ python TranD/utilities/count_reads.py \
 ```
 
 **Known Error Triggers:**
-* None Currently Known
+- The output directory must exist before trying to output to it using the utility.
 
 ## id_ERG.py
 **Overview:** A utility designed to add organize transcripts found within a **TranD pairwise transcript distance** output file into Exon Region Groups (ERGs). ERGs are groups of transcripts that share 100% of their exon regions. The output is the following 3-4 files:
@@ -265,7 +266,7 @@ python TranD/utilities/count_reads.py \
 ```
 gene_id, ERG_id, number of exon regions, a flag for non-overlap, and (if it occurs) transcripts in its group that it does not overlap with.
 ```
-(Non-overlap is possible if, for example: transcript A overlaps with B and B overlaps with C, but A does not overlap with C. The three transcripts will still be in the same group due to mutual overlap with B, despite non-overlap.)
+(Non-overlap is possible if, for example: transcript A overlaps with B and B overlaps with C, but A does not overlap with C. The three transcripts will still be in the same group due to mutual overlap with B.)
 
 
 - A csv unique on ERG, with the following columns: 
@@ -300,7 +301,7 @@ Notes:
 **Additional Arguments:**
 - Adding ``` -g ``` will cause the output of the optional representative GTF
 - It is recommended to use ``` -p (prefix) ``` to add a prefix for the output files, otherwise the utility will default to the original file name when writing files.
-- For 1GTF data, add -w to add the which_gtf column. This is useful if merging the ERG data with other 2GTF output (as seen in [Transcript Model Maps](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map)).
+- For 1GTF data, add `-w` to add the which_gtf column to the xscript output. This is useful if merging the ERG data with other 2GTF output (as seen in [Transcript Model Maps](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map)).
 
 **Examples:**
 This example is a 1GTF file, however the utility can be used for both 1GTF and 2GTF TranD output.
@@ -323,7 +324,7 @@ python Trand/utilities/id_ERG.py \
 - The output directory must exist before trying to output to it using the utility.
 
 ## pair_classification.py
-**Overview:** A utility designed to analyze the pairs of transcripts in a **minimum pairwise distance file** generated from TranD **2GTF** output and classifies them into 3-4 possible groups:
+**Overview:** A utility designed to analyze the pairs of transcripts in a **minimum pairwise distance file** generated from TranD **2GTF** output and classifies them into 4-5 possible groups:
 
 - FSM: The transcripts are a complete match.
 - ERS_wIR: The two transcripts are in the same exon region group (all of their exon regions overlap). There is an intron retention event within at least one transcript.
@@ -344,7 +345,7 @@ python pair_classification.py \
 ```
 Notes:
 - The threshold `-s` is not required but allows for the distinction between a large and small transcript distance on the basis of number of nucleotides different between the two transcripts.
-    - We recommend calculating it by multiplying the # nucleotides per codon (3) * the average number of exons per gene for that species/
+    - We recommend calculating it by multiplying the # nucleotides per codon (3) * the average number of exons per gene for that species
     - The mean number of exons per gene can be found in TranD output in the file `prefix_transcriptome_complexity_counts.csv` under the column `mean_exonPerGene`.
 - Note that `-o` must refer to an output **file**, rather than a directory.
 
