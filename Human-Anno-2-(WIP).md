@@ -116,3 +116,5 @@ python plot_trand_from_output_files.py \
     -f \
     -o ${OUTD}
 ```
+
+TranD 2 GTF output for RefSeq vs. Ensembl can be found [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/human_hg38_refseq_vs_ensembl/).
