@@ -131,7 +131,7 @@ python TranD/utilities/subset_gtf.py \
     -g TranD/utility_input/dmel-all-r6.17.gtf \
     -t gene_id \
     -i TranD/utility_input/subset_include_list.txt \
-    -o TranD/utility_output/subset_gtf_example.gtf
+    -o TranD/utility_output/GTF_ALTERATION/subset_gtf_example.gtf
 ```
 
 **Known Error Triggers:**
