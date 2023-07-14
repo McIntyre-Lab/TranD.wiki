@@ -106,7 +106,7 @@ python
 python subset_gtf.py \
     -g /path/to/input_gtf.gtf \        # Input GTF 
     -t listType \                      # What is in the list 
-    -i /path/to/include_list.txt \     # List of transcripts/genes/chromosomes to include
+    -i /path/to/include_list.txt \     # List of transcripts/genes/chromosomes to include (or exclude if using -e)
     -o /path/to/output_gtf.gtf         # Path to output file
 ```
 
@@ -115,6 +115,7 @@ Notes:
     - `transcript_id` (default)
     - `gene_id`
     - `chr`
+- No header on the include/exclude list.
 - Note that `-o` must refer to an output **file**, rather than a directory.
 
 **Additional Arguments:**
@@ -122,7 +123,7 @@ Notes:
 
 **Examples:**
 
-Sample Input: [GTF](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/dmel-all-r6.17.gtf) | [Include List](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/subset_include_list.txt)
+Sample Input: [GTF](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/dmel-all-r6.17.gtf) | [Include List](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/subset_gtf_include_list.txt)
 
 [Sample Output](https://github.com/McIntyre-Lab/TranD/blob/main/utility_output/GTF_Alteration/subset_gtf_example.gtf)
 
@@ -131,14 +132,12 @@ Sample output generated using the following command:
 python TranD/utilities/subset_gtf.py \
     -g TranD/utility_input/dmel-all-r6.17.gtf \
     -t gene_id \
-    -i TranD/utility_input/subset_include_list.txt \
+    -i TranD/utility_input/subset_gtf_include_list.txt \
     -o TranD/utility_output/GTF_ALTERATION/subset_gtf_example.gtf
 ```
 
 **Known Error Triggers:**
 * None Currently Known
-
-## subset_trand_pairwise_transcript_distance.py 
 
 ## id_ujc.py
 **Overview:** A "unique junction chain" (UJC) is the series of junctions within a transcript. Some transcripts may have identical UJCs and be grouped together under a "ujc_id". This utility is designed to identify the UJCs within a **GTF file** and output a csv file with the following columns:
@@ -257,6 +256,49 @@ python TranD/utilities/count_reads.py \
 
 **Known Error Triggers:**
 - The output directory must exist before trying to output to it using the utility.
+
+## subset_trand_pairwise_transcript_distance.py 
+**Overview:** A utility designed to subset a **TranD Pairwise Distance File** based on a list of: transcript_ids or gene_ids (default).
+
+**Typical Usage:**
+
+```
+python subset_trand_pairwise_transcript_distance.py \
+    -p /path/to/input_pd.csv \         # Input Pairwise Distance File 
+    -t listType \                      # What is in the list 
+    -i /path/to/include_list.txt \     # List of transcripts/genes/chromosomes to include or exclude if using -e
+    -o /path/to/output_pd.csv          # Path to output file
+```
+
+Notes:
+- The options for `-t` are:
+    - `transcript_id`
+    - `gene_id` (default)
+- If transcripts are selected: if one list is provided, the utility checks for transcripts in both `transcript_1` and `transcript_2`. If two lists are provided (use `-i`/`-e` twice), the first list will be used for `transcript_1` and the second will be used `transcript_2`.
+    - `-e` and `-i` cannot be used together.
+- Note that `-o` must refer to an output **file**, rather than a directory.
+
+**Additional Arguments:**
+- `-n1 name1` and `-n2 name2` appends the name entered to `transcript_1` and `transcript_2` values, respectively.
+
+**Examples:**
+
+Sample Input: [PD File](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/dmel_pairwise_transcript_distance.csv) | [Include List 1](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/subset_pd_include_list1.txt) | [Include List 2](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/subset_pd_include_list2.txt)
+
+[Sample Output](https://github.com/McIntyre-Lab/TranD/blob/main/utility_output/GTF_Alteration/subset_pd_example.gtf)
+
+Sample output generated using the following command: 
+```
+python TranD/utilities/subset_trand_pairwise_transcript_distance.py \
+    -p TranD/utility_input/dmel_pairwise_transcript_distance.csv \
+    -t transcript_id \
+    -i TranD/utility_input/subset_pd_include_list1.txt \
+    -i TranD/utility_input/subset_pd_include_list2.txt \
+    -o TranD/utility_output/GTF_ALTERATION/subset_pd_example.csv
+```
+
+**Known Error Triggers:**
+* None Currently Known
 
 ## id_ERG.py
 **Overview:** A utility designed to add organize transcripts found within a **TranD pairwise transcript distance** output file into Exon Region Groups (ERGs). ERGs are groups of transcripts that share 100% of their exon regions. The output is the following 3-4 files:
