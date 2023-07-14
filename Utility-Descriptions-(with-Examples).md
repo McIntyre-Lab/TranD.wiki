@@ -44,10 +44,10 @@ TranD installation is required to use each of these utilities. For information o
 
 ```
 python add_prefix_gtf.py \
-     -g /path/to/input_gtf.gtf \        # Input GTF 
-     -t transcript_id \                 # OR gene_id 
-     -p tr \                            # Prefix to be added 
-     -o /path/to/output_gtf.gtf         # Name and path of desired output file
+    -g /path/to/input_gtf.gtf \        # Input GTF 
+    -t transcript_id \                 # OR gene_id 
+    -p tr \                            # Prefix to be added 
+    -o /path/to/output_gtf.gtf         # Name and path of desired output file
 ```
 
 Notes: 
@@ -62,10 +62,10 @@ Sample output generated using the following command:
 
 ```
 python TranD/utilities/add_prefix_gtf.py \
-     -g TranD/utility_input/dmel-all-r6.17.gtf \
-     -t transcript_id \
-     -p pre \
-     -o TranD/utility_output/GTF_ALTERATION/add_prefix_example.gtf 
+    -g TranD/utility_input/dmel-all-r6.17.gtf \
+    -t transcript_id \
+    -p pre \
+    -o TranD/utility_output/GTF_ALTERATION/add_prefix_example.gtf 
 ```
 
 **Known Error Triggers:**
@@ -104,7 +104,7 @@ python
 ## subset_trand_pairwise_transcript_distance.py 
 
 ## id_ujc.py
-**Overview:** A utility designed to identify the UJCs within a **GTF file** and output a csv file with the following columns:
+**Overview:** A "unique junction chain" (UJC) is the series of junctions within a transcript. Some transcripts may have identical UJCs and be grouped together under a "ujc_id". This utility is designed to identify the UJCs within a **GTF file** and output a csv file with the following columns:
 
 `gene_id, transcript_id, ujc_id, junction_string`
 
@@ -116,23 +116,23 @@ The format for the junction string is a list of junctions separated by '|', with
 
 where the start of the junction is the end of the last exon before it, and the end of the junction is the start of the next exon after it.
 
-All transcripts with the same junction chain will be grouped under one representative transcript from the group. This is the ujc_id.
+All transcripts with the same junction chain will be grouped under one representative transcript from the group, which is the ujc_id.
 
-The utility also outputs a GTF file where each UJC is represented by a transcript.
+The utility also outputs a GTF file where each UJC is represented as a transcript.
 
 **Typical Usage:**
 
 ```
 python id_ujc.py \
--g /path/to/input.gtf \         # A GTF file for identifying UJCs
--x prefix \                     # Prefix for transcripts
--o /path/to/outputdirectory \   # Output directory, must already exist
--p filePrefix                   # A prefix for the output file, requierd
+    -g /path/to/input.gtf \         # A GTF file for identifying UJCs
+    -x prefix \                     # Prefix for transcripts
+    -o /path/to/outputdirectory \   # Output directory, must already exist
+    -p filePrefix                   # A prefix for the output file, required
 ```
 
 **Additional Arguments:**
 - Adding `-s` will skip the output of the representative GTF file.
-- Use `-x (prefix)` to add a prefix to each ujc_id, useful when doing analysis for 2 GTFs.
+- Use `-x (prefix)` to add a prefix to each ujc_id.
 
 **Examples:**
 [Sample Input](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/dmel-all-r6.17.gtf) |
@@ -141,18 +141,85 @@ python id_ujc.py \
 Sample output generated using the following command: 
 ```
 python TranD/utilities/id_ujc.py \
--g TranD/utility_input/dmel-all-r6.17.gtf
--x tr
--o TranD/utility_output/UJC_OUTPUT/ID_UJC/
--p sample
+    -g TranD/utility_input/dmel-all-r6.17.gtf \
+    -x tr \
+    -o TranD/utility_output/UJC_OUTPUT/ID_UJC/ \
+    -p sample
 ```
 
 **Known Error Triggers:**
 * None Currently Known
 
 ## count_ujc.py
+**Overview:** A utility designed to count the transcripts grouped under a UJC found within a **GTF file** and outputs a summary file with following columns: 
+
+`gene_id, ujc_id, num_xscripts, junction_string`
+
+The format and methodology for the output is the same as the [id_ujc](#id_ujcpy) utility, with slightly different information. There is no GTF output when using this utility.
+
+**Typical Usage:**
+
+```
+python count_ujc.py \
+    -g /path/to/input.gtf \         # A GTF file for counting UJCs
+    -x prefix \                     # Prefix for transcripts
+    -o /path/to/outputdirectory \   # Output directory, must already exist
+    -p filePrefix                   # A prefix for the output file, required
+```
+
+**Additional Arguments:**
+- Use `-x (prefix)` to add a prefix to each ujc_id.
+
+**Examples:**
+[Sample Input](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/dmel-all-r6.17.gtf) |
+[Sample Output](https://github.com/McIntyre-Lab/TranD/blob/main/utility_output/UJC_OUTPUT/COUNT_UJC)
+
+Sample output generated using the following command: 
+```
+python TranD/utilities/count_ujc.py \
+    -g TranD/utility_input/dmel-all-r6.17.gtf \
+    -x tr \
+    -o TranD/utility_output/UJC_OUTPUT/COUNT_UJC/ \
+    -p sample
+```
+
+**Known Error Triggers:**
+* None Currently Known
 
 ## count_reads.py 
+**Overview:** A utility designed to analyze a **GTF file** by identifying the UJCs **and** counting the transcripts per UJC. The output files are the (separate) output of both [id_ujc](#id_ujcpy) and [count_ujc](#count_ujcpy).
+
+The utility also outputs a GTF file where each UJC is represented as a transcript.
+
+**Typical Usage:**
+
+```
+python count_reads.py \
+    -g /path/to/input.gtf \         # A GTF file for identifying UJCs
+    -x prefix \                     # Prefix for transcripts
+    -o /path/to/outputdirectory \   # Output directory, must already exist
+    -p filePrefix                   # A prefix for the output file, required
+```
+
+**Additional Arguments:**
+- Adding `-s` will skip the output of the representative GTF file.
+- Use `-x (prefix)` to add a prefix to each ujc_id.
+
+**Examples:**
+[Sample Input](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/dmel-all-r6.17.gtf) |
+[Sample Output](https://github.com/McIntyre-Lab/TranD/blob/main/utility_output/UJC_OUTPUT/COUNT_READS)
+
+Sample output generated using the following command: 
+```
+python TranD/utilities/count_reads.py \
+    -g TranD/utility_input/dmel-all-r6.17.gtf \
+    -x tr \
+    -o TranD/utility_output/UJC_OUTPUT/COUNT_READS/ \
+    -p sample
+```
+
+**Known Error Triggers:**
+* None Currently Known
 
 ## id_ERG.py
 **Overview:** A utility designed to add organize transcripts found within a **TranD pairwise transcript distance** output file into Exon Region Groups (ERGs). ERGs are groups of transcripts that share 100% of their exon regions. The output is the following 3-4 files:
@@ -185,9 +252,9 @@ number of ERGs per gene and the min, max, mean, and median for: the number of ex
 
 ```
 python id_ERG.py \
-     -i /path/to/input.csv \       # TranD output, pairwise transcript distance
-     -ir Y \                       # OR N, to exclude transcripts from ERGs based on IR
-     -o /path/to/outputdirectory   # Output directory, must already exist
+    -i /path/to/input.csv \       # TranD output, pairwise transcript distance
+    -ir Y \                       # OR N, to exclude transcripts from ERGs based on IR
+    -o /path/to/outputdirectory   # Output directory, must already exist
 ```
 Notes:
 - Notably, allows for inclusion or exclusion of transcripts in ERGs on the basis of intron retention:
@@ -209,11 +276,11 @@ Sample output generated using the following command:
 
 ```
 python Trand/utilities/id_ERG.py \
-     -i TranD/utility_input/dmel_pairwise_transcript_distance.csv \
-     -ir Y \
-     -p dmel617 \
-     -g \
-     -o TranD/utility_output/ID_ERG/
+    -i TranD/utility_input/dmel_pairwise_transcript_distance.csv \
+    -ir Y \
+    -p dmel617 \
+    -g \
+    -o TranD/utility_output/ID_ERG/
 ```
 
 **Known Error Triggers:**
@@ -252,7 +319,7 @@ Notes:
 Sample output generated using the following command:
  
 ```
-python pair_classification.py \
+python TranD/utilities/pair_classification.py \
     -d TranD/utility_input/flair_vs_isoseq.csv \
     -s 15 \
     -o TranD/utility_output/PAIR_CLASSIFICATION/sample_pair_classification.csv
@@ -274,9 +341,9 @@ python pair_classification.py \
 
 ```
 python ignore_AS_type.py \
-     -i /path/to/input.csv \ # Trand output (pairwise transcript distance)
-     {ignoreoptions} \ # More details below
-     -o /path/to/output directory # Output directory, must already exist
+    -i /path/to/input.csv \      # Trand output (pairwise transcript distance)
+    {ignoreoptions} \            # More details below
+    -o /path/to/output directory # Output directory, must already exist
 ```
 
 **Additional Arguments:**
@@ -302,27 +369,27 @@ Notes:
 - **Unchanged Original Plot - custom_dmel617.png:**
 ```
 python TranD/utilities/ignore_AS_type.py \
-     -i TranD/utility_input/dmel_pairwise_transcript_distance.csv \
-     -o /ufgi-vulcana/data/k.bankole/github/TranD/utility_output/PLOTTING/IGNORE_AS \
-     -x dmel617 
+    -i TranD/utility_input/dmel_pairwise_transcript_distance.csv \
+    -o /ufgi-vulcana/data/k.bankole/github/TranD/utility_output/PLOTTING/IGNORE_AS \
+    -x dmel617 
 ```
 
 - **IR ignored - custom_dmel617_ignore_Intron_Retention.png:**
 ```
 python TranD/utilities/ignore_AS_type.py \
-     -i TranD/utility_input/dmel_pairwise_transcript_distance.csv \
-     -o /ufgi-vulcana/data/k.bankole/github/TranD/utility_output/PLOTTING/IGNORE_AS \
-     -x dmel617 \
-     -iIR
+    -i TranD/utility_input/dmel_pairwise_transcript_distance.csv \
+    -o /ufgi-vulcana/data/k.bankole/github/TranD/utility_output/PLOTTING/IGNORE_AS \
+    -x dmel617 \
+    -iIR
 ```
 
 - **3' and 5' variation ignored - custom_dmel617_ignore_3_var_ignore_5_var.png:**
 ```
 python TranD/utilities/ignore_AS_type.py \
-     -i TranD/utility_input/dmel_pairwise_transcript_distance.csv \
-     -o /ufgi-vulcana/data/k.bankole/github/TranD/utility_output/PLOTTING/IGNORE_AS \
-     -x dmel617 \
-     -i3 -i5
+    -i TranD/utility_input/dmel_pairwise_transcript_distance.csv \
+    -o /ufgi-vulcana/data/k.bankole/github/TranD/utility_output/PLOTTING/IGNORE_AS \
+    -x dmel617 \
+    -i3 -i5
 ```
 
 **Known Error Triggers:**
