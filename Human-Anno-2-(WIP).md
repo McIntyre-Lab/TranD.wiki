@@ -57,7 +57,7 @@ python correct_gffcompare_GTF_gene_id.py \
 ```
 NOTE: The -k argument used here ensures that if there is a RefSeq gene with no exon overlap to an Ensembl gene, the RefSeq gene retains the RefSeq gene_id value (without the -k option, all gene_id values are replaced with either a reference gene_id or a gffcompare XLOC identifier)
 
-#Generating Union Reference and TranD Comparison
+# Generating Union Reference and TranD Comparison
 From here, further analysis can be done following the first two steps of creating a [Transcript Model Map](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map) using the Ensembl and RefSeq GTFs as GTF1 and GTF2. 
 
 It is possible to find transcripts with identical splice junction chains (UJCs) in each reference, and then in both references by creating the [Union Reference](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map#Create-Union-Reference).
