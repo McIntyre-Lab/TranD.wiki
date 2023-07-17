@@ -457,7 +457,8 @@ Sample output generated using the following command:
 python TranD/utilities/plot_trand_from_output_files.py \
     -p1 TranD/utility_input/dmel_pairwise_transcript_distance.csv \
     -x sample \
-    -o TranD/utility_output/PLOTTING/PLOT_TRAND
+    -o TranD/utility_output/PLOTTING/PLOT_TRAND \
+    -f
 ```
 
 **Known Error Triggers:**
