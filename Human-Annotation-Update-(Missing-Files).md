@@ -6,6 +6,7 @@ For more information on how to run TranD, see the [User Guide](https://github.co
 
 # Convert chromosome IDs
 Convert chromosome ID of RefSeq (formated NC_###.#) to Ensembl chromsome ID (formated 1, 2, 3, etc.) using [cthreepo](https://github.com/vkkodali/cthreepo).
+
 ### Clone and install [cthreepo](https://github.com/vkkodali/cthreepo)
 ```
 $ git clone https://github.com/vkkodali/cthreepo.git
@@ -22,8 +23,13 @@ $ python setup.py install
 ### Convert chromosome IDs with [cthreepo](https://github.com/vkkodali/cthreepo)
 For RefSeq to Ensembl chromosome IDs:
 ```
-cthreepo -i <(zcat < GCF_000001405.39_GRCh38.p13_genomic.gtf.gz) -if rs -it ens -f gtf \
-    -m GCF_000001405.39_GRCh38.p13_assembly_report.txt -o refseq_GCF_000001405.39_GRCh38.p13_genomic_converted_ens.gtf
+cthreepo 
+--infile <(zcat < GCF_000001405.39_GRCh38.p13_genomic.gtf.gz) \
+--id_from rs \
+--id_to ens \
+--format gtf \
+--mapfile GCF_000001405.39_GRCh38.p13_assembly_report.txt \
+--outfile refseq_GCF_000001405.39_GRCh38.p13_genomic_converted_ens.gtf
 ```
 For Ensembl scaffolds to be consistent with the converted RefSeq chromosome IDs:
 ```
