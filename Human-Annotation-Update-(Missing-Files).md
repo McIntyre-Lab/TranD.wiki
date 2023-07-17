@@ -33,8 +33,13 @@ cthreepo
 ```
 For Ensembl scaffolds to be consistent with the converted RefSeq chromosome IDs:
 ```
-cthreepo -i <(zcat < Homo_sapiens.GRCh38.104.chr_patch_hapl_scaff.gtf.gz) -if ens -it ens -f gtf \
-    -m GCF_000001405.39_GRCh38.p13_assembly_report.txt -o ensembl_Homo_sapiens.GRCh38.104.chr_patch_hapl_scaff_converted_ens.gtf
+cthreepo 
+--infile <(zcat < Homo_sapiens.GRCh38.104.chr_patch_hapl_scaff.gtf.gz) \
+--id-from ens \
+--id-to ens \
+--format gtf \
+--mapfile GCF_000001405.39_GRCh38.p13_assembly_report.txt \
+--outfile ensembl_Homo_sapiens.GRCh38.104.chr_patch_hapl_scaff_converted_ens.gtf
 ```
 
 # Get common associated gene_id values
