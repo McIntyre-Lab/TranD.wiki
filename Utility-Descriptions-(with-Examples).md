@@ -72,31 +72,6 @@ python TranD/utilities/add_prefix_gtf.py \
 
 ## correct_gffcompare_GTF_gene_id.py
 
-**Overview:** A utility designed to add correct the gene_id values of the **GTF-like output from GFFcompare**. This utility assures that the gene_id values are correctly associated with their transcripts.
-
-**Typical Usage:**
-
-```
-python
-```
-Notes:
-- a
-
-**Additional Arguments:**
-
-**Examples:**
-[Sample Input]() |
-[Sample Output]()
-
-Sample output generated using the following command: 
-```
-python
-```
-
-**Known Error Triggers:**
-- the trans-spliced input thing
-- missing gene_ids in the cmp
-
 ## subset_gtf.py
 **Overview:** A utility designed to subset a **GTF file** based on a list of: transcript_ids (default), gene_ids, or chromosomes.
 
