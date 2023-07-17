@@ -369,7 +369,7 @@ Notes:
 
 **Examples:**
 [Sample Input](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/flair_vs_isoseq.csv) |
-[Sample Output](https://github.com/McIntyre-Lab/TranD/blob/main/utility_output/PAIR_CLASSIFICATION)
+[Sample Output](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/flair_vs_isoseq.csv)
 
 Sample output generated using the following command:
  
@@ -384,6 +384,36 @@ python TranD/utilities/pair_classification.py \
 * None Currently Known
 
 ## plot_extra_min_pair_upset.py
+**Overview:** A utility designed to plot two minimum distance UpSet plots for extras in dataset 1 and 2.
+
+**Typical Usage:**
+
+```
+python plot_extra_min_pair_upset.py
+    -i path/to/minimum_pairwise_distance.csv # Input must be a minimum pairwise distance file created from TranD 2GTF output
+    -1 name                                  # name of dataset/GTF 1
+    -2 name                                  # name of dataset/GTF 2
+    -o path/output/directory                 # Path to desired output directory
+```
+
+Notes:
+- The name of each dataset must match the suffix added to the column headers of the PD file.
+
+**Examples:**
+[Sample Input](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/flair_vs_isoseq.csv) |
+[Sample Output](https://github.com/McIntyre-Lab/TranD/blob/main/utility_output/PLOTTING/PLOT_MIN)
+
+Sample output generated using the following command: 
+```
+python TranD/utilities/plot_extra_min_pair_upset.py \
+    -i TranD/utility_input/flair_vs_isoseq.csv \
+    -1 sim_FLAIR \
+    -2 sim_isoseq3cluster \
+    -o TranD/utility_output/PLOTTING/PLOT_MIN
+```
+
+**Known Error Triggers:**
+* None Currently Known
 
 ## plot_trand_from_output_files.py
 **Overview:** A utility designed to add create plots from TranD output. This utility is useful if plots were skipped when creating original TranD output to save time. Takes in all types of TranD output (1 GTF gene, 1 GTF pairwise, 2 GTF pairwise) and creates the plots that would have been created during original TranD output.
