@@ -64,16 +64,16 @@ To identify unique junction chains (UJC), use the TranD utility [id_ujc.py](http
 ## ID UJC in Refseq
 python id_ujc.py \
     -g /path/to/hg38_refseq_2_ensembl_corrected_associated_gene.gtf \    # Input GTF file
-    -x ensembl \                                                         # Prefix to use for transcript_id values for the representative UJC transcript models
+    -x rs \                                                          # Prefix to use for transcript_id values for the representative UJC transcript models
     -o /path/to/output_directory \                                       # Output directory
-    -p ensembl                                                         # Output file prefix
+    -p rs                                                            # Output file prefix
 
 ## ID UJC in Ensemble
 python id_ujc.py \
-    -g /path/to/hg38_refseq_2_ensembl_corrected_associated_gene.gtf \    # Input GTF file
-    -x refseq \                                                         # Prefix to use for transcript_id values for the representative UJC transcript models
+    -g /path/to/hg38_ensembl_xrpt_exon.gtf \    # Input GTF file
+    -x ens \                                                         # Prefix to use for transcript_id values for the representative UJC transcript models
     -o /path/to/output_directory \                                       # Output directory
-    -p refseq
+    -p ens
 
 ```
 Note that the -x argument can be changed to any desired prefix for ujc_id transcript model names. In this example, we use either 'refseq' or 'ensembl' so all UJC names will be "refseq_[representative transcript]", for example. The -p argument sets the prefix of the two output files that will be written to the directory provided in the -o argument.
