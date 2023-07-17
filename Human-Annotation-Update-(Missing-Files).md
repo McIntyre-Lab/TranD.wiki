@@ -35,8 +35,8 @@ For Ensembl scaffolds to be consistent with the converted RefSeq chromosome IDs:
 ```
 cthreepo \
 --infile <(zcat < Homo_sapiens.GRCh38.104.chr_patch_hapl_scaff.gtf.gz) \
---id-from ens \
---id-to ens \
+--id_from ens \
+--id_to ens \
 --format gtf \
 --mapfile GCF_000001405.39_GRCh38.p13_assembly_report.txt \
 --outfile ensembl_Homo_sapiens.GRCh38.104.chr_patch_hapl_scaff_converted_ens.gtf
