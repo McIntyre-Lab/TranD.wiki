@@ -416,7 +416,7 @@ python TranD/utilities/plot_extra_min_pair_upset.py \
 * None Currently Known
 
 ## plot_trand_from_output_files.py
-**Overview:** A utility designed to add create plots from TranD output. This utility is useful if plots were skipped when creating original TranD output to save time. Takes in all types of TranD output (1 GTF gene, 1 GTF pairwise, 2 GTF pairwise) and creates the plots that would have been created during original TranD output.
+**Overview:** A utility designed to add create plots from TranD output. This utility is useful if plots were skipped when generating the output with TranD. Takes in all types of TranD output (1 GTF gene, 1 GTF pairwise, 2 GTF pairwise) and creates the plots that would have been created during original TranD output.
 
 **Specific Arguments:**
 - For plotting from 1 GTF **gene** output, the following arguments are required:
