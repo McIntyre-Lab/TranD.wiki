@@ -426,7 +426,7 @@ python TranD/utilities/pair_classification.py \
     - **Optional** `-t`: a density threshold
         - This will result in the output of an additional plot combining alternative splicing and nucleotide variability. This KDE density threshold will be used as the maximum of the Y-axis for the gene density plot.
 
-- For plotting from 1 GTF **pairwise** output, the following arguments are required:
+- For plotting from 2 GTF **pairwise** output, the following arguments are required:
     - `-p2`: the location of the `pairwise_transcript_distance.csv` file or `minimum_pairwise_transcript_distance.csv` file
     - `-n1`: the name for the first dataset/GTF
     - `-n2`: the name for the second dataset/GTF
