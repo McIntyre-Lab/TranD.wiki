@@ -23,7 +23,7 @@ $ python setup.py install
 ### Convert chromosome IDs with [cthreepo](https://github.com/vkkodali/cthreepo)
 For RefSeq to Ensembl chromosome IDs:
 ```
-cthreepo 
+cthreepo \
 --infile <(zcat < GCF_000001405.39_GRCh38.p13_genomic.gtf.gz) \
 --id_from rs \
 --id_to ens \
@@ -33,7 +33,7 @@ cthreepo
 ```
 For Ensembl scaffolds to be consistent with the converted RefSeq chromosome IDs:
 ```
-cthreepo 
+cthreepo \
 --infile <(zcat < Homo_sapiens.GRCh38.104.chr_patch_hapl_scaff.gtf.gz) \
 --id-from ens \
 --id-to ens \
