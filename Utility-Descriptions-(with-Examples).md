@@ -411,6 +411,57 @@ python TranD/utilities/pair_classification.py \
 ## plot_extra_min_pair_upset.py
 
 ## plot_trand_from_output_files.py
+**Overview:** A utility designed to add create plots from TranD output. This utility is useful if plots were skipped when creating original TranD output to save time. Takes in all types of TranD output (1 GTF gene, 1 GTF pairwise, 2 GTF pairwise) and creates the plots that would have been created during original TranD output.
+
+**Specific Arguments:**
+- For plotting from 1 GTF **gene** output, the following arguments are required:
+    - `-er`: the location of the `event_analysis_er.csv` file
+    - `-ef`: the location of the `event_analysis_ef.csv` file
+            - Note: if one of the above arguments is used, the other must also be used
+    - `-ir`: the location of the `ir_transcripts.csv` file
+    - `-ue`: the location of the `uniq_exons_per_gene.csv` file
+
+- For plotting from 1 GTF **pairwise** output, the following arguments are required:
+    - `-p1`: the location of the `pairwise_transcript_distance.csv` file
+    - **Optional** `-t`: a density threshold
+        - This will result in the output of an additional plot combining alternative splicing and nucleotide variability. This KDE density threshold will be used as the maximum of the Y-axis for the gene density plot.
+
+- For plotting from 1 GTF **pairwise** output, the following arguments are required:
+    - `-p2`: the location of the `pairwise_transcript_distance.csv` file or `minimum_pairwise_transcript_distance.csv` file
+    - `-n1`: the name for the first dataset/GTF
+    - `-n2`: the name for the second dataset/GTF
+    - **Optional** `-g1`: the location of the `gtf1_only.gtf` file 
+    - **Optional** `-g2`: the location of the `gtf2_only.gtf` file
+        - These two arguments are not necessarily required. However, if not provided, the pie charts of gene counts will show 0 genes exclusive to one dataset.
+    - **Optional** `ns`: whether or not suffixes are included in the 2GTF data
+        - If there are no suffixes attached to the transcripts in the 2GTF data, include this argument
+
+**Typical Usage:**
+
+```
+python plot_trand_from_output_files.py \
+    -p1 /path/to/1GTF/pairwise_transcript_distance.csv # Path to 1GTF pairwise data
+    -x prefix \                                        # Output prefix for plots, required
+    -o /path/to/output_directory                       # Location of desired output directory
+```
+
+**Additional Arguments:**
+- `-f` is necessary if the desired output directory already exists. `--force` overwrites existing output directory and files within.
+
+**Examples:**
+[Sample Input](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/dmel_pairwise_transcript_distance.csv) |
+[Sample Output](https://github.com/McIntyre-Lab/TranD/blob/main/utility_output/PLOTTING/PLOT_TRAND)
+
+Sample output generated using the following command: 
+```
+python TranD/utilities/plot_trand_from_output_files.py \
+    -p1 TranD/utility_input/dmel_pairwise_transcript_distance.csv \
+    -x sample \
+    -o TranD/utility_output/PLOTTING/PLOT_TRAND
+```
+
+**Known Error Triggers:**
+* None Currently Known
 
 ## ignore_AS_type.py
 **Overview:** A utility designed to subset a TranD output upset plot using the **the pairwise transcript distance file** by ignoring specific types of alternative splicing from the plot. It is useful for analysis focusing on only a certain type of alternative splicing. All 'ignored' pairs will be counted under the first column (the pairs will be treated as though they have no alternative splicing). For pairs with multiple types of alternative splicing, an example:
@@ -450,7 +501,7 @@ Notes:
 ```
 python TranD/utilities/ignore_AS_type.py \
     -i TranD/utility_input/dmel_pairwise_transcript_distance.csv \
-    -o /ufgi-vulcana/data/k.bankole/github/TranD/utility_output/PLOTTING/IGNORE_AS \
+    -o TranD/utility_output/PLOTTING/IGNORE_AS \
     -x dmel617 
 ```
 
@@ -458,7 +509,7 @@ python TranD/utilities/ignore_AS_type.py \
 ```
 python TranD/utilities/ignore_AS_type.py \
     -i TranD/utility_input/dmel_pairwise_transcript_distance.csv \
-    -o /ufgi-vulcana/data/k.bankole/github/TranD/utility_output/PLOTTING/IGNORE_AS \
+    -o TranD/utility_output/PLOTTING/IGNORE_AS \
     -x dmel617 \
     -iIR
 ```
@@ -467,7 +518,7 @@ python TranD/utilities/ignore_AS_type.py \
 ```
 python TranD/utilities/ignore_AS_type.py \
     -i TranD/utility_input/dmel_pairwise_transcript_distance.csv \
-    -o /ufgi-vulcana/data/k.bankole/github/TranD/utility_output/PLOTTING/IGNORE_AS \
+    -o TranD/utility_output/PLOTTING/IGNORE_AS \
     -x dmel617 \
     -i3 -i5
 ```
