@@ -58,6 +58,9 @@ This data was computed from pairwise comparisons between genes in two GTF files.
 
 # Transcript Model Map
 
-* D. mel reference transcripts and D. sim reference transcripts to D. mel reference ([D. mel TMM] (https://data.rc.ufl.edu/pub/mcintyre/trand)/trand/mel_TMM))
-* D. mel reference transcripts and D. sim reference transcriptst to D. sim reference ([D. sim TMM](https://data.rc.ufl.edu/pub/mcintyre/trand)/trand/sim_TMM))
-* Union file linking D. mel reference to D. sim reference ([Dmel-Dsim Union] (https://data.rc.ufl.edu/pub/mcintyre/trand)/trand/dros_melRef_simRef_union_map.csv))
+* D. mel reference transcripts and D. sim reference transcripts to D. mel reference 
+([D. mel TMM](https://data.rc.ufl.edu/pub/mcintyre/trand)/trand/mel_TMM))
+* D. mel reference transcripts and D. sim reference transcriptst to D. sim reference 
+([D. sim TMM](https://data.rc.ufl.edu/pub/mcintyre/trand)/trand/sim_TMM))
+* Union file linking D. mel reference to D. sim reference 
+([Dmel-Dsim Union](https://data.rc.ufl.edu/pub/mcintyre/trand)/trand/dros_melRef_simRef_union_map.csv))
