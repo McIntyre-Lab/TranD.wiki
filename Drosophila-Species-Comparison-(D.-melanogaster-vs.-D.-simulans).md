@@ -173,8 +173,8 @@ The --gene2 and --gene2 arguments are the names used in the ortholog file for ge
 
 ```
 python make_mapped_ref_ortho_gene_list_03avn.py \
-    --species1 TranD_mel2mel_consol_ref_map/mel_ref_map_transcript_id_2_consolidation_id.csv \
-    --species2 TranD_sim2sim_consol_ref_map/sim_ref_map_transcript_id_2_consolidation_id.csv \
+    --species1 /TranD_mel2mel_consol_ref_map/mel_ref_map_transcript_id_2_consolidation_id.csv \
+    --species2 /TranD_sim2sim_consol_ref_map/sim_ref_map_transcript_id_2_consolidation_id.csv \
     -n1 mel \
     -n2 sim \
     --ortholog dmel_orthologs_dsim_fb_2017_04.csv \
@@ -235,7 +235,7 @@ Get counts of the number of genes/transcripts in one or both species
 
 ```
 python count_gene_xcrpt_in_union.py \
-    -i TranD_consol_union_2_mel/union2mel_transcript_id_2_consolidation_id.csv \
+    -i /TranD_consol_union_2_mel/union2mel_transcript_id_2_consolidation_id.csv \
     -n1 mel \
     -n2 sim \
     -g TranD_consol_union_2_mel/union2mel_gene_flags.csv \
@@ -270,8 +270,8 @@ python id_ujc.py \
 
 ## TranD 2 GTF of consolidated mel vs sim
 trand \
-    TranD_consolidate_mapped_mel_2_${SPECIES}/mel_UJC_consolidated_transcriptome.gtf \
-    TranD_consolidate_mapped_sim_2_${SPECIES}/sim_UJC_consolidated_transcriptome.gtf \
+    /TranD_consolidate_mapped_mel_2_${SPECIES}/mel_UJC_consolidated_transcriptome.gtf \
+    /TranD_consolidate_mapped_sim_2_${SPECIES}/sim_UJC_consolidated_transcriptome.gtf \
     -e pairwise \
     -k \
     -x mel_vs_sim \
@@ -287,7 +287,7 @@ trand \
 
 Merge UJC key files from individual species' consolidations with the union consolidation key file for each set of coordinates.
 
-NOTE: The -i option is the input directory that contains the following: TranD_consolidate_mapped_[species1]_2_[species1], TranD_consolidate_mapped_[species1]_2_[species2], TranD_consolidate_mapped_[species2]_2_[species2], TranD_consolidate_mapped_[species2]_2_[species1], TranD_consol_union_2_[species1], and TranD_consol_union_2_[species2] directories.
+NOTE: The -i option is the input directory that contains the following: TranD_consolidate_mapped_[species1]_2_[species1], /TranD_consolidate_mapped_[species1]_2_[species2], TranD_consolidate_mapped_[species2]_2_[species2], /TranD_consolidate_mapped_[species2]_2_[species1], TranD_consol_union_2_[species1], and TranD_consol_union_2_[species2] directories.
 
 ```
 python get_combined_union_consol_key_file_02avn.py \
