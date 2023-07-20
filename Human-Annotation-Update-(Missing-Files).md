@@ -10,7 +10,7 @@ Convert chromosome ID of RefSeq (formated NC_###.#) to Ensembl chromsome ID (for
 ### Clone and install [cthreepo](https://github.com/vkkodali/cthreepo)
 ```
 $ git clone https://github.com/vkkodali/cthreepo.git
-$ conda create cthreepo python=3.7
+$ conda create -n cthreepo python=3.7
 $ conda activate cthreepo
 $ cd cthreepo
 $ python setup.py install
