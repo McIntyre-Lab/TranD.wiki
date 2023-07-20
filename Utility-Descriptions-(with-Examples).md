@@ -60,8 +60,8 @@ Notes:
 Sample output generated using the following command:
 
 ```
-python TranD/utilities/add_prefix_gtf.py \
-    -g TranD/utility_input/dmel-all-r6.17.gtf \
+python /TranD/utilities/add_prefix_gtf.py \
+    -g /TranD/utility_input/dmel-all-r6.17.gtf \
     -t transcript_id \
     -p pre \
     -o TranD/utility_output/GTF_ALTERATION/add_prefix_example.gtf 
@@ -104,11 +104,11 @@ Notes:
 
 Sample output generated using the following command: 
 ```
-python TranD/utilities/subset_gtf.py \
-    -g TranD/utility_input/dmel-all-r6.17.gtf \
+python /TranD/utilities/subset_gtf.py \
+    -g /TranD/utility_input/dmel-all-r6.17.gtf \
     -t gene_id \
-    -i TranD/utility_input/subset_gtf_include_list.txt \
-    -o TranD/utility_output/GTF_ALTERATION/subset_gtf_example.gtf
+    -i /TranD/utility_input/subset_gtf_include_list.txt \
+    -o /TranD/utility_output/GTF_ALTERATION/subset_gtf_example.gtf
 ```
 
 **Known Error Triggers:**
@@ -151,10 +151,10 @@ python id_ujc.py \
 
 Sample output generated using the following command: 
 ```
-python TranD/utilities/id_ujc.py \
-    -g TranD/utility_input/dmel-all-r6.17.gtf \
+python /TranD/utilities/id_ujc.py \
+    -g /TranD/utility_input/dmel-all-r6.17.gtf \
     -x tr \
-    -o TranD/utility_output/UJC_OUTPUT/ID_UJC/ \
+    -o /TranD/utility_output/UJC_OUTPUT/ID_UJC/ \
     -p sample
 ```
 
@@ -187,10 +187,10 @@ python count_ujc.py \
 
 Sample output generated using the following command: 
 ```
-python TranD/utilities/count_ujc.py \
-    -g TranD/utility_input/dmel-all-r6.17.gtf \
+python /TranD/utilities/count_ujc.py \
+    -g /TranD/utility_input/dmel-all-r6.17.gtf \
     -x tr \
-    -o TranD/utility_output/UJC_OUTPUT/COUNT_UJC/ \
+    -o /TranD/utility_output/UJC_OUTPUT/COUNT_UJC/ \
     -p sample
 ```
 
@@ -222,10 +222,10 @@ python count_reads.py \
 
 Sample output generated using the following command: 
 ```
-python TranD/utilities/count_reads.py \
-    -g TranD/utility_input/dmel-all-r6.17.gtf \
+python /TranD/utilities/count_reads.py \
+    -g /TranD/utility_input/dmel-all-r6.17.gtf \
     -x tr \
-    -o TranD/utility_output/UJC_OUTPUT/COUNT_READS/ \
+    -o /TranD/utility_output/UJC_OUTPUT/COUNT_READS/ \
     -p sample
 ```
 
@@ -266,11 +266,11 @@ Sample Input: [PD File](https://github.com/McIntyre-Lab/TranD/blob/main/utility_
 Sample output generated using the following command: 
 ```
 python TranD/utilities/subset_trand_pairwise_transcript_distance.py \
-    -p TranD/utility_input/dmel_pairwise_transcript_distance.csv \
+    -p /TranD/utility_input/dmel_pairwise_transcript_distance.csv \
     -t transcript_id \
-    -i TranD/utility_input/subset_pd_include_list1.txt \
-    -i TranD/utility_input/subset_pd_include_list2.txt \
-    -o TranD/utility_output/GTF_ALTERATION/subset_pd_example.csv
+    -i /TranD/utility_input/subset_pd_include_list1.txt \
+    -i /TranD/utility_input/subset_pd_include_list2.txt \
+    -o /TranD/utility_output/GTF_ALTERATION/subset_pd_example.csv
 ```
 
 **Known Error Triggers:**
@@ -330,12 +330,12 @@ This example is a 1GTF file, however the utility can be used for both 1GTF and 2
 Sample output generated using the following command: 
 
 ```
-python Trand/utilities/id_ERG.py \
-    -i TranD/utility_input/dmel_pairwise_transcript_distance.csv \
+python id_ERG.py \
+    -i /TranD/utility_input/dmel_pairwise_transcript_distance.csv \
     -ir Y \
     -p dmel617 \
     -g \
-    -o TranD/utility_output/ID_ERG/
+    -o /TranD/utility_output/ID_ERG/
 ```
 
 **Known Error Triggers:**
@@ -371,11 +371,11 @@ Notes:
 [Sample Input](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/flair_vs_isoseq.csv) |
 [Sample Output](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/flair_vs_isoseq.csv)
 
-Sample output generated using the following command:
+Sample output is generated using the following command:
  
 ```
-python TranD/utilities/pair_classification.py \
-    -d TranD/utility_input/flair_vs_isoseq.csv \
+python pair_classification.py \
+    -d /TranD/utility_input/flair_vs_isoseq.csv \
     -s 15 \
     -o TranD/utility_output/PAIR_CLASSIFICATION/sample_pair_classification.csv
 ```
@@ -390,10 +390,10 @@ python TranD/utilities/pair_classification.py \
 
 ```
 python plot_extra_min_pair_upset.py
-    -i path/to/minimum_pairwise_distance.csv # Input must be a minimum pairwise distance file created from TranD 2GTF output
+    -i /path/to/minimum_pairwise_distance.csv # Input must be a minimum pairwise distance file created from TranD 2GTF output
     -1 name                                  # name of dataset/GTF 1
     -2 name                                  # name of dataset/GTF 2
-    -o path/output/directory                 # Path to desired output directory
+    -o /path/output/directory                 # Path to desired output directory
 ```
 
 Notes:
@@ -403,13 +403,13 @@ Notes:
 [Sample Input](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/flair_vs_isoseq.csv) |
 [Sample Output](https://github.com/McIntyre-Lab/TranD/blob/main/utility_output/PLOTTING/PLOT_MIN)
 
-Sample output generated using the following command: 
+Sample output is generated using the following command: 
 ```
-python TranD/utilities/plot_extra_min_pair_upset.py \
-    -i TranD/utility_input/flair_vs_isoseq.csv \
+python plot_extra_min_pair_upset.py \
+    -i /TranD/utility_input/flair_vs_isoseq.csv \
     -1 sim_FLAIR \
     -2 sim_isoseq3cluster \
-    -o TranD/utility_output/PLOTTING/PLOT_MIN
+    -o /TranD/utility_output/PLOTTING/PLOT_MIN
 ```
 
 **Known Error Triggers:**
@@ -459,10 +459,10 @@ python plot_trand_from_output_files.py \
 
 Sample output generated using the following command: 
 ```
-python TranD/utilities/plot_trand_from_output_files.py \
-    -p1 TranD/utility_input/dmel_pairwise_transcript_distance.csv \
+python plot_trand_from_output_files.py \
+    -p1 /TranD/utility_input/dmel_pairwise_transcript_distance.csv \
     -x sample \
-    -o TranD/utility_output/PLOTTING/PLOT_TRAND \
+    -o /TranD/utility_output/PLOTTING/PLOT_TRAND \
     -f
 ```
 
@@ -505,26 +505,26 @@ Notes:
 
 - **Unchanged Original Plot - custom_dmel617.png:**
 ```
-python TranD/utilities/ignore_AS_type.py \
-    -i TranD/utility_input/dmel_pairwise_transcript_distance.csv \
-    -o TranD/utility_output/PLOTTING/IGNORE_AS \
+python ignore_AS_type.py \
+    -i /TranD/utility_input/dmel_pairwise_transcript_distance.csv \
+    -o /TranD/utility_output/PLOTTING/IGNORE_AS \
     -x dmel617 
 ```
 
 - **IR ignored - custom_dmel617_ignore_Intron_Retention.png:**
 ```
-python TranD/utilities/ignore_AS_type.py \
-    -i TranD/utility_input/dmel_pairwise_transcript_distance.csv \
-    -o TranD/utility_output/PLOTTING/IGNORE_AS \
+python ignore_AS_type.py \
+    -i /TranD/utility_input/dmel_pairwise_transcript_distance.csv \
+    -o /TranD/utility_output/PLOTTING/IGNORE_AS \
     -x dmel617 \
     -iIR
 ```
 
 - **3' and 5' variation ignored - custom_dmel617_ignore_3_var_ignore_5_var.png:**
 ```
-python TranD/utilities/ignore_AS_type.py \
-    -i TranD/utility_input/dmel_pairwise_transcript_distance.csv \
-    -o TranD/utility_output/PLOTTING/IGNORE_AS \
+python ignore_AS_type.py \
+    -i /TranD/utility_input/dmel_pairwise_transcript_distance.csv \
+    -o /TranD/utility_output/PLOTTING/IGNORE_AS \
     -x dmel617 \
     -i3 -i5
 ```
