@@ -21,7 +21,7 @@ Create a new conda environment with python (>=3.7) and activate the environment.
 
 ```
 ## To place environment in your default conda environment location
-conda create TranD_env python=3.8
+conda create -n TranD_env python=3.8
 conda activate TranD_env
 
 ## To place environment in a specific location
