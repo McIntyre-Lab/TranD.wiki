@@ -225,25 +225,25 @@ Again, the example output does not have any genes unique to GTF2.
 The only thing left to do is concatenate the output made using the 2GTF PD files and the output made using the "GTF Only" PD files to create the **Union ERG Files:**
 ```
 # GTF
-cat path/to/ERG/output/2GTF/mel2mel_vs_sim2mel_erg_gtf.gtf \
-    path/to/ERG/output/GTF1_only/mel2mel_vs_sim2mel_gtf1_only_erg_gtf.gtf \
-    path/to/ERG/output/GTF2_only/mel2mel_vs_sim2mel_gtf2_only_erg_gtf.gtf \
+cat /path/to/ERG/output/2GTF/mel2mel_vs_sim2mel_erg_gtf.gtf \
+    /path/to/ERG/output/GTF1_only/mel2mel_vs_sim2mel_gtf1_only_erg_gtf.gtf \
+    /path/to/ERG/output/GTF2_only/mel2mel_vs_sim2mel_gtf2_only_erg_gtf.gtf \
     > path/to/ERG/output/union/mel2mel_vs_sim2mel_union_erg_gtf.gtf
 
 # XSCRIPT
-cat path/to/ERG/output/2GTF/mel2mel_vs_sim2mel_xscript_output.csv \
+cat /path/to/ERG/output/2GTF/mel2mel_vs_sim2mel_xscript_output.csv \
     <(tail +2 path/to/ERG/output/2GTF/GTF1_only/mel2mel_vs_sim2mel_gtf1_only_xscript_output.csv) \
     <(tail +2 path/to/ERG/output/2GTF/GTF2_only/mel2mel_vs_sim2mel_gtf2_only_xscript_output.csv) \
     > path/to/ERG/output/union/mel2mel_vs_sim2mel_union_xscript_output.csv
 
 # GENE
-cat path/to/ERG/output/2GTF/mel2mel_vs_sim2mel_gene_output.csv \
+cat /path/to/ERG/output/2GTF/mel2mel_vs_sim2mel_gene_output.csv \
     <(tail +2 path/to/ERG/output/2GTF/GTF1_only/mel2mel_vs_sim2mel_gtf1_only_gene_output.csv) \
     <(tail +2 path/to/ERG/output/2GTF/GTF2_only/mel2mel_vs_sim2mel_gtf2_only_gene_output.csv) \
     > path/to/ERG/output/union/mel2mel_vs_sim2mel_union_gene_output.csv
 
 # ERG
-cat path/to/ERG/output/2GTF/mel2mel_vs_sim2mel_erg_output.csv \
+cat /path/to/ERG/output/2GTF/mel2mel_vs_sim2mel_erg_output.csv \
     <(tail +2 path/to/ERG/output/2GTF/GTF1_only/mel2mel_vs_sim2mel_gtf1_only_erg_output.csv) \
     <(tail +2 path/to/ERG/output/2GTF/GTF2_only/mel2mel_vs_sim2mel_gtf2_only_erg_output.csv) \
     > path/to/ERG/output/union/mel2mel_vs_sim2mel_union_erg_output.csv
