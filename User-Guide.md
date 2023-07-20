@@ -1,4 +1,4 @@
-
+Note to self: TranD 1GTF does not include genes w 1 transcript.
 ***
 ## Table of Contents
 * [Installation](#installation)
