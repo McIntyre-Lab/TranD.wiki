@@ -264,7 +264,7 @@ trand \
 4. If intermediate files are output (no `-i`), CSV file of pairwise events generated for each pair is output (`event_analysis.csv`).
 
 #### Sample Usage:
-The sample input for 2 GTF analysis are the transcriptomes of _D. melanogaster_ ([GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/user_guide/input/mel2mel_coding_associated_gene.gtf)) and _D. simulans_ ([GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/user_guide/input/sim2mel_coding_associated_gene.gtf)), mapped onto the genome of _D. melanogaster_, and subset to only the coding genes. The process of creating these mapped GTFs is similar to the process found in the [_Drosophila_ Species Comparison](https://github.com/McIntyre-Lab/TranD/wiki/Drosophila-Species-Comparison-(D.-melanogaster-vs.-D.-simulans).
+The sample input for 2 GTF analysis are the transcriptomes of _D. melanogaster_ ([GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/user_guide/input/mel2mel_coding_associated_gene.gtf)) and _D. simulans_ ([GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/user_guide/input/sim2mel_coding_associated_gene.gtf)), mapped onto the genome of _D. melanogaster_, and subset to only the coding genes. The GTFs are referred to as mel2mel and sim2mel, respectively (based on the "mel" and "sim" species mapped to the "mel" genome). The process of creating these mapped GTFs is similar to the process found in the [_Drosophila_ Species Comparison](https://github.com/McIntyre-Lab/TranD/wiki/Drosophila-Species-Comparison-(D.-melanogaster-vs.-D.-simulans)).
 
 **2-GTF sample code:**
 ```
