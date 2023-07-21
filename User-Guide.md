@@ -10,7 +10,9 @@
     * [Typical command line usage](#typical-command-line-usage-1)
     * [Sample Usage](#sample-usage-1)
 * [Comparison of Two Transcriptomes](#comparison-of-two-transcriptomes) (TranD 2 GTF)
-  * [Example command line for comparing two transcriptomes](#example-command-line-for-comparing-two-transcriptomes)
+    * [Typical command line usage](#typical-command-line-usage-2)
+    * [Sample Usage](#sample-usage-2)
+* [Documentation and Script](#documentation-and-script)
 ***
 
 ## Installation
@@ -230,7 +232,7 @@ The sample output can be found [here](https://data.rc.ufl.edu/pub/mcintyre/trand
 ## Comparison of Two Transcriptomes
 Compare two transcriptomes that are from the same genomic coordinates (both sets of transcript coordinates map to the same genome). Transcriptomes must have shared gene_id values for transcripts to be compared within each shared gene. This mode of TranD is useful for comparing read methods or comparing species (if the species have been properly mapped to the same genome).
 
-#### Example command line for comparing two transcriptomes:
+#### Typical command line usage:
 ```
 trand \
     /path/to/reads.gtf \	# GTF of first transcriptome
@@ -260,3 +262,27 @@ trand \
 2. Box plots of complexity metrics (`[name]_complexity_plots.png`) and automatically generated figure legend (`[name]_complexity_plots.rtf`) for each transcriptome, where `[name]` represents the names given to each transcriptome (or “d1” and “d2” as default).
 3. Various plots described in TranD manuscript and automatically generated figure legends for each.
 4. If intermediate files are output (no `-i`), CSV file of pairwise events generated for each pair is output (`event_analysis.csv`).
+
+#### Sample Usage:
+The sample input for 2 GTF analysis are the transcriptomes of _D. melanogaster_ ([GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/user_guide/input/mel2mel_coding_associated_gene.gtf)) and _D. simulans_ ([GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/user_guide/input/sim2mel_coding_associated_gene.gtf)), mapped onto the genome of _D. melanogaster_, and subset to only the coding genes. The process of creating these mapped GTFs is similar to the process found in the [_Drosophila_ Species Comparison](https://github.com/McIntyre-Lab/TranD/wiki/Drosophila-Species-Comparison-(D.-melanogaster-vs.-D.-simulans).
+
+**2-GTF sample code:**
+```
+trand \
+    ./input/mel2mel_coding_associated_gene.gtf \
+    ./input/sim2mel_coding_associated_gene.gtf \
+    -o ./output/TranD_2GTF_Pairwise \
+    -1 mel2mel \
+    -2 sim2mel \
+    -p both \
+    -i \
+    -f \
+    -n 8
+```
+
+The sample output can be found [here](https://data.rc.ufl.edu/pub/mcintyre/trand/user_guide/output/TranD_2GTF_Pairwise).
+
+***
+#### Documentation and Script
+
+[Documentation](https://data.rc.ufl.edu/pub/mcintyre/trand/user_guide/documentation) and [Script](https://data.rc.ufl.edu/pub/mcintyre/trand/user_guide/scripts) used for generating all of the sample output are in the links provided.
