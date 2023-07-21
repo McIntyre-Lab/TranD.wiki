@@ -8,6 +8,7 @@
     * [Sample Usage](#sample-usage)
   * [Gene Mode](#gene-mode)
     * [Typical command line usage](#typical-command-line-usage-1)
+    * [Sample Usage](#sample-usage-1)
 * [Comparison of Two Transcriptomes](#comparison-of-two-transcriptomes) (TranD 2 GTF)
   * [Example command line for comparing two transcriptomes](#example-command-line-for-comparing-two-transcriptomes)
 ***
