@@ -16,7 +16,7 @@
 - For a detailed guide following the data analysis pipeline used for creating a Transcript Model Map.
 
 ### [Utility Descriptions](https://github.com/McIntyre-Lab/TranD/wiki/Utility-Descriptions-(with-Examples))
-- For a detailed explanation of each TranD utility: tools used in conjunction with TranD or that can further analyze TranD output.
+- For a detailed explanation of each TranD utility: tools used in conjunction with TranD and tools that can further analyze TranD output.
 
 ### [Suggested Best Practices for Long Reads](https://github.com/McIntyre-Lab/TranD/wiki/Suggested-Best-Practices-for-Long-Reads)
 
