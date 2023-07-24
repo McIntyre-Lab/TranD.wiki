@@ -89,7 +89,9 @@ NOTE: The -k argument used here ensures that if there is a RefSeq gene with no e
 # Create Transcript Model Map
 From here, further analysis can be done by following the steps of creating a [Transcript Model Map](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map) using the corrected Ensembl (hg38_ensembl_xrpt_exon.gtf) and RefSeq (hg38_refseq_2_ensembl_corrected_associated_gene.gtf) GTFs as GTF1 and GTF2.
 
-An example [Transcript Model]() Map for human data (with the two original input GTFs) can be found at the link provided.
+An example [Transcript Model Map]() for human data (with the two original input GTFs) can be found at the link provided.
+
+TranD 2 GTF output for RefSeq vs. Ensembl can be found [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/human_hg38_refseq_vs_ensembl/).
 
 ### Note on Generating TranD Output:
 
@@ -98,40 +100,45 @@ Due to the significant size of human data, using TranD on the full GTF files may
 ```
 ## Subset input GTF files for chromosome
 awk -v chrom=${CHROM} '$1==chrom' \
-    ${OUTD}/TranD_consol_gene_hg38_refseq_2_ensembl/consolidated_transcriptome.gtf \
-    > ${ROZ}/hg38_refseq_2_ensembl.gtf
+    /path/to/id_ujc/output/hg38_refseq_2_ensembl_UJC.gtf \
+    > /path/to/temp/refseq_${CHROM}.gtf
+
 awk -v chrom=${CHROM} '$1==chrom' \
-    ${OUTD}/TranD_consol_gene_hg38_ensembl/consolidated_transcriptome.gtf \
-    > ${ROZ}/hg38_ensembl.gtf
+    /path/to/id_UJC/output/hg38_ensembl_UJC.gtf \
+    > /path/to/temp/ensembl_${CHROM}.gtf
 
     trand \
-        ${ROZ}/hg38_refseq_2_ensembl.gtf \
-        ${ROZ}/hg38_ensembl.gtf \
+        /path/to/temp/refseq_${CHROM}.gtf \
+        /path/to/temp/ensembl_${CHROM}.gtf \
         -e pairwise \
         -1 hg38_refseq_2_ensembl \
         -2 hg38_ensembl \
-        -p all \
-        -l ${OUTD}/chrom_${CHROM}/TranD_consol_hg38_refseq_2_ensembl_vs_ensembl_${CHROM}.log \
-        -d \
-        -o ${OUTD}/chrom_${CHROM} \
-        -n $SLURM_CPUS_ON_NODE \
+        -p both \
+        -l /path/to/output/chrom_${CHROM}/TranD_2GTF_refseq_vs_ensembl_${CHROM}.log \
+        -o /path/to/TranD/output/chrom_${CHROM} \
+        -n $SLURM_CPUS_ON_NODE \                  # Number of CPUs
         -f
 ```
+Note: `${CHROM}` is a bash array that should be created to list all chromosomes of interests. Then this command should be looped through all desired chromosomes. 
 
-Once all chromosomes of interest have completed TranD 2 GTF, the outputs can be combined and all data replotted to get the summarizing TranD figures across all chromosomes using the TranD plotting utility [plot_trand_from_output_files.py](https://github.com/McIntyre-Lab/TranD/utilities/plot_trand_from_output_files.py):
+Once all chromosomes of interest have completed TranD 2 GTF, the outputs can be combined to continue with the TMM process. Additionally, all data replotted to get the summarizing TranD figures across all chromosomes using the TranD plotting utility [plot_trand_from_output_files.py](https://github.com/McIntyre-Lab/TranD/utilities/plot_trand_from_output_files.py):
 ```
 ## Concatenate all pairwise transcript distance output
 awk 'FNR==1 && NR!=1{next;}{print}' \
-    ${OUTD}/chrom_*/*_pairwise_transcript_distance.csv \
-    > ${OUTD}/all_chrom_pairwise_transcript_distance.csv
+    /path/to/TranD/output/chrom_*/*_pairwise_transcript_distance.csv \
+    > /path/to/TranD/output/all_chrom_pairwise_transcript_distance.csv
 
 ## Concatenate all gtf1_only.gtf and gtf2_only.gtf files
-cat ${OUTD}/chrom_*/*_gtf1_only.gtf \
-    > ${OUTD}/all_chrom_gtf1_only.gtf
-cat ${OUTD}/chrom_*/*_gtf2_only.gtf \
-    > ${OUTD}/all_chrom_gtf2_only.gtf
+cat /path/to/TranD/output/chrom_*/*_gtf1_only.gtf \
+    > /path/to/TranD/output/all_chrom_gtf1_only.gtf
 
-## Plot
+cat /path/to/TranD/output/chrom_*/*_gtf2_only.gtf \
+    > ${OUTD}/all_chrom_gtf2_only.gtf
+```
+From here, continue with pair classification and identifying ERGs as outlined in the [Transcript Model Map](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map) page.
+
+```
+## Plotting:
 python plot_trand_from_output_files.py \
     -p2 ${OUTD}/all_chrom_pairwise_transcript_distance.csv \
     -n1 hg38_refseq_2_ensembl \
@@ -142,7 +149,7 @@ python plot_trand_from_output_files.py \
     -o ${OUTD}
 ```
 
-TranD 2 GTF output for RefSeq vs. Ensembl can be found [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/human_hg38_refseq_vs_ensembl/).
+TranD 2 GTF output for RefSeq vs. Ensembl can be found [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/human_hg38_refseq_vs_ensembl/).cd in
 
 [union reference](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/human_hg38_refseq_vs_ensembl/union_reference/consolidated_transcriptome.gtf)
 
