@@ -170,8 +170,9 @@ trand \
 ##### Output:
 1. Output CSV file (called `pairwise_transcript_distance.csv` The distance columns are described in [_transcript_distance_column_descriptions.xlsx_](https://github.com/McIntyre-Lab/TranD/blob/main/docs/transcript_distance_column_descriptions.xlsx) (first 56 columns of output file).
 2. Box plots of complexity metrics (`complexity_plots.png`) and automatically generated figure legend (`complexity_plots.rtf`) for each transcriptome.
-3. Various plots described in TranD manuscript and automatically generated figure legends for each.
-4. If intermediate files are output (no `-i`), CSV file of pairwise events generated for each pair is output (`event_analysis.csv`).
+3. Output CSV file that displays a list of complexity measures (`transcriptome_complexity_counts.csv`).
+4. Various plots described in TranD manuscript and automatically generated figure legends for each.
+5. If intermediate files are output (no `-i`): a CSV file of pairwise events generated for each pair is output (`event_analysis.csv`) and a CSV file of all junctions in the transcriptome with columns for gene_id, transcript_id, and coords (`chrom_:_start-10_:_end+9_:_strand`, where start coordinate is 0-based) (`junction_catalog.csv`) is output.
 
 #### Sample Usage:
 For the rest of the user guide, sample code will be available for clarification on the best usage of TranD. Additionally, sample output will be available for clarification on what each output file truly entails. The sample input for 1 GTF analysis is the full transcriptome (GTF) for _Drosophila melanogaster_ (r6.17) which can be found in [Precomputed Files](https://github.com/McIntyre-Lab/TranD/wiki/Precomputed-Files).
@@ -210,10 +211,13 @@ Generates event file by comparing all transcripts for a gene and outputs a trans
 2. A CSV file of exon regions (`event_analysis_er.csv`)
 3. A CSV file of exon fragments (`event_analysis_ef.csv`)
 4. A CSV file of transcript_id values (`ir_transcripts.csv`) for transcripts with intron retention events when compared to all other transcripts of the gene (NOTE: this file is empty if `--keepir` is not used)
-5. A CSV file of all junctions in the transcriptome with columns for gene_id, transcript_id, and coords (`chrom_:_start-10_:_end+9_:_strand`, where start coordinate is 0-based)
-11. Plot (`transcriptome_summary_plot.png`) and auto-generated figure legend (`transcriptome_summary_plot.rtf`) for a summary of the transcriptome structure
-12. Plot (`all_gene_prop_nt_variability.png`) and auto-generated figure legend (`all_gene_prop_nt_variability.rtf`) for the distribution of the proportion of nucleotide variability (calculated as the number of nucleotides that are contained in at least one but not all exons of the gene over the total number of nucleotides included in at least one exon of the gene).
-13. Plot () and auto-generated figure legend ()
+5. A CSV file of all junctions in the transcriptome with columns for gene_id, transcript_id, and coords (`chrom_:_start-10_:_end+9_:_strand`, where start coordinate is 0-based) (`junction_catalog.csv`)
+6. A CSV file listing all genes and number of unique exons per gene (`uniq_exons_per_gene.csv`).
+7. Plot (`transcriptome_summary_plot.png`) and auto-generated figure legend (`transcriptome_summary_plot.rtf`) for a summary of the transcriptome structure
+8. Plot (`all_gene_prop_nt_variability.png`) and auto-generated figure legend (`all_gene_prop_nt_variability.rtf`) for the distribution of the proportion of nucleotide variability (calculated as the number of nucleotides that are contained in at least one but not all exons of the gene over the total number of nucleotides included in at least one exon of the gene).
+9. Plot (`multi_xcrpt_gene_prop_nt_variability.png`) and auto-generated figure legend (`multi_xcrpt_gene_prop_nt_variability.rtf`) for the distribution of variable nucleotides across multi-transcript genes.
+10. Box plots of complexity metrics (`complexity_plots.png`) and automatically generated figure legend (`complexity_plots.rtf`) for each transcriptome.
+ 
 
 #### Sample Usage:
 **1-GTF gene sample code:**
@@ -261,6 +265,7 @@ trand \
     b. `minimum_pairwise_transcript_distance.csv` which includes the transcript distance and minimum distance output for all pairwise transcripts pairs (“all”), all minimum pairs of the first transcriptome to the second transcriptome (“first”), all minimum pairs of the second transcriptome to the first transcriptome (“second”), or the minimum pairs for either the first transcriptome and/or the second transcriptome (“both”). The distance columns are described in [_transcript_distance_column_descriptions.xlsx_](https://github.com/McIntyre-Lab/TranD/blob/main/docs/transcript_distance_column_descriptions.xlsx) (first 56 columns of output file). The minimum distance columns are described in [_minimum_distance_column_descriptions.xlsx_](https://github.com/McIntyre-Lab/TranD/blob/main/docs/minimum_distance_column_descriptions.xlsx) (last 60 columns of output file).
 2. Box plots of complexity metrics (`[name]_complexity_plots.png`) and automatically generated figure legend (`[name]_complexity_plots.rtf`) for each transcriptome, where `[name]` represents the names given to each transcriptome (or “d1” and “d2” as default).
 3. Various plots described in TranD manuscript and automatically generated figure legends for each.
+4. Output CSV file that displays a list of complexity measures for each transcriptome (`[name]_complexity_counts.csv`).
 4. If intermediate files are output (no `-i`), CSV file of pairwise events generated for each pair is output (`event_analysis.csv`).
 
 #### Sample Usage:
