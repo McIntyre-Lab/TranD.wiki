@@ -56,19 +56,25 @@ cthreepo \
 
 # Get common associated gene_id values
 To compare splice junction chains across transcripts with TranD, genes with overlapping exons (on the same strand) are given a common gene_id
-[GFFcompare](http://ccb.jhu.edu/software/stringtie/gffcompare.shtml) is used to find overlapping exons (For simplicity, scaffolds were removed):
+by using [GFFcompare](http://ccb.jhu.edu/software/stringtie/gffcompare.shtml) to find overlapping exons (For simplicity, scaffolds were removed):
 ```
 awk '$3=="transcript"||$3=="exon"' refseq_GCF_000001405.39_GRCh38.p13_genomic_converted_ens.gtf | \
     awk -v chr='1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,X,Y,MT' \
     'index(","chr",",","$1",")' \
-    > ${ROZ}/${RSGTF}
+    > /path/to/temp/refseq_intmd.gtf
+
 awk '$3=="transcript"||$3=="exon"' ensembl_Homo_sapiens.GRCh38.104.chr_patch_hapl_scaff_converted_ens.gtf | \
     awk -v chr='1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,X,Y,MT' \
     'index(","chr",",","$1",")' \
-    > ${OUTD}/hg38_ensembl_xrpt_exon.gtf
+    > /path/to/output/hg38_ensembl_xrpt_exon.gtf
+```
 
 ## Run gffcompare on refseq GTF using ensembl GTF file for annotation
-gffcompare -r ${OUTD}/hg38_ensembl_xrpt_exon.gtf -o ${OUTD}/hg38_refseq_2_ensembl ${ROZ}/${RSGTF}
+```
+./gffcompare \
+    -r /path/to/output/hg38_ensembl_xrpt_exon.gtf \ # File to map transcripts to
+    -o /path/to/output/hg38_refseq_2_ensembl \      # Output Prefix
+    /path/to/temp/refseq_intmd.gtf                  # Input File
 ```
 To update the GTF files with the corrected associated gene_id values, use the TranD utility [correct_gffcompare_GTF_gene_id.py](https://github.com/McIntyre-Lab/TranD/utilities/correct_gffcompare_GTF_gene_id.py):
 ```
@@ -81,7 +87,9 @@ python correct_gffcompare_GTF_gene_id.py \
 NOTE: The -k argument used here ensures that if there is a RefSeq gene with no exon overlap to an Ensembl gene, the RefSeq gene retains the RefSeq gene_id value (without the -k option, all gene_id values are replaced with either a reference gene_id or a gffcompare XLOC identifier)
 
 # Create Transcript Model Map
-From here, further analysis can be done by following the steps of creating a [Transcript Model Map](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map) using the corrected Ensembl and RefSeq GTFs as GTF1 and GTF2. 
+From here, further analysis can be done by following the steps of creating a [Transcript Model Map](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map) using the corrected Ensembl (hg38_ensembl_xrpt_exon.gtf) and RefSeq (hg38_refseq_2_ensembl_corrected_associated_gene.gtf) GTFs as GTF1 and GTF2.
+
+An example [Transcript Model]() Map for human data (with the two original input GTFs) can be found at the link provided.
 
 ### Note on Generating TranD Output:
 
