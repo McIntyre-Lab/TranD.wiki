@@ -24,7 +24,7 @@
 ### [Drosophila Species Comparison](https://github.com/McIntyre-Lab/TranD/wiki/Drosophila-Species-Comparison-(D.-melanogaster-vs.-D.-simulans))
 - Comparing _Drosophila melanogaster_ and _Drosophila simulans_ to show an example of using TranD to perform cross-species genome and transcriptome comparison
 
-### [Long Read Method Comparison](https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl))
+### [Long Read Method Comparison](https://github.com/McIntyre-Lab/TranD/wiki/Long-read-Method-Comparison-(Drosophila-PacBio))
 - An example of comparing two long read methods using TranD and _Drosophila_ data.
 
 ### [Human Annotation Comparison](https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl))
