@@ -1,4 +1,16 @@
-Below is a description of the method used to compare the Human hg38 RefSeq and Ensembl annotations using TranD and generate a [union reference](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/human_hg38_refseq_vs_ensembl/union_reference/consolidated_transcriptome.gtf).
+# **Table of Contents**
+- [Convert chromosome IDs](#convert-chromosome-ids)
+    - [Clone and install cthreepo](#clone-and-install-cthreepo)
+    - [Download input files](#download-input-files)
+    - [Convert chromosome IDs with cthreepo](#convert-chromosome-ids-with-cthreepo)
+- [Get common associated gene_id values](#get-common-associated-gene_id-values)
+    - [Run gffcompare on refseq GTF using ensembl GTF file for annotation](#run-gffcompare-on-refseq-gtf-using-ensembl-gtf-file-for-annotation)
+- [Create Transcript Model Map](#create-transcript-model-map)
+    - [Note on Generating TranD Output](#note-on-generating-trand-output)
+
+Below is a description of the method used to compare the Human hg38 RefSeq and Ensembl annotations using TranD and generate a [transcript model map](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map).
+
+***
 
 All steps are described below and more detailed [documentation](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/human_hg38_refseq_vs_ensembl/documentation/) and [scripts](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/human_hg38_refseq_vs_ensembl/scripts/) in the links provided.
 
@@ -68,18 +80,12 @@ python correct_gffcompare_GTF_gene_id.py \
 ```
 NOTE: The -k argument used here ensures that if there is a RefSeq gene with no exon overlap to an Ensembl gene, the RefSeq gene retains the RefSeq gene_id value (without the -k option, all gene_id values are replaced with either a reference gene_id or a gffcompare XLOC identifier)
 
-# Generating Union Reference and TranD Comparison
-From here, further analysis can be done following the first two steps of creating a [Transcript Model Map](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map) using the Ensembl and RefSeq GTFs as GTF1 and GTF2. 
+# Create Transcript Model Map
+From here, further analysis can be done by following the steps of creating a [Transcript Model Map](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map) using the corrected Ensembl and RefSeq GTFs as GTF1 and GTF2. 
 
-It is possible to find transcripts with identical splice junction chains (UJCs) in each reference, and then in both references by creating the [Union Reference](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map#Create-Union-Reference).
+### Note on Generating TranD Output:
 
-An example union reference can be downloaded [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/human_hg38_refseq_vs_ensembl/union_reference/consolidated_transcriptome.gtf). (Note for me: This is an old file created using consolidation).
-
-***
-
-Generating [TranD 2GTF Output](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map#generate-minimum-pairwise-distance-calculations) using the two UJC GTF files created in that process allows for comparison of UJCs between the Refseq and Ensembl.
-
-Due to the significant size of human data, TranD on the full GTF files may a long time to run. To reduce the time to run the GTF files can be split by chromosome and run separately as array jobs on a cluster, as shown here (NOTE: looping over the chromosomes on a single machine will not decrease runtime):
+Due to the significant size of human data, using TranD on the full GTF files may a long time to run. To reduce the time to run the GTF files can be split by chromosome and run separately as array jobs on a cluster, as shown here (NOTE: looping over the chromosomes on a single machine will not decrease runtime):
 
 ```
 ## Subset input GTF files for chromosome
@@ -129,3 +135,7 @@ python plot_trand_from_output_files.py \
 ```
 
 TranD 2 GTF output for RefSeq vs. Ensembl can be found [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/human_hg38_refseq_vs_ensembl/).
+
+[union reference](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/human_hg38_refseq_vs_ensembl/union_reference/consolidated_transcriptome.gtf)
+
+An example union reference can be downloaded [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/human_hg38_refseq_vs_ensembl/union_reference/consolidated_transcriptome.gtf). (Note for me: This is an old file created using consolidation).
