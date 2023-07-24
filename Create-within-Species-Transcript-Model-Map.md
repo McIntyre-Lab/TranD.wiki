@@ -1,6 +1,6 @@
 # **Table of Contents**
 - [Introduction](#Introduction)
-    - [Example Data Origin](#Example-Data-Origin)
+    - [Example Data Origin and Flowchart](#Example-Data-Origin-And-Flowchart)
 - [Create Union Reference](#Create-Union-Reference)
     - [1. Identify UJC for first set of transcript models](#1-identify-ujc-for-first-set-of-transcript-models)
     - [2. Identify UJC for second set of transcript models](#2-Identify-UJC-for-second-set-of-transcript-models)
@@ -24,7 +24,7 @@ Below is a description of a pipeline used to create a Transcript Model Map withi
 3) **Union Exon Region Group (ERG) Files** - including 3 key files for the GTF unique on gene, transcript, and ERG. Also, a GTF with one transcript model representing each unique ERG, or set of overlapping exons, in the union of the two GTF files.
 
 ***
-## Example Data Origin
+## Example Data Origin and Flowchart
 
 As an example, we will create a Transcript Model Map for _Drosophila melanogaster_ (mel) transcript models and _Drosophila simulans_ (sim) transcript models, which have been mapped to the mel genome. Note that all example data consists of only 22 genes. The example input files that are used at the beginning of the process can be found [here](https://github.com/McIntyre-Lab/TranD/tree/main/TMM_input). 
 
