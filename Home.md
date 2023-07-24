@@ -1,11 +1,35 @@
 # Welcome to the TranD project!
 <img src="https://github.com/McIntyre-Lab/TranD/blob/main/docs/TranD_logo_white_bg.png" width="445" height="175">
 
-## User Guide
-For instructions on how to install and use TranD see the [User Guide](https://github.com/McIntyre-Lab/TranD/wiki/User-Guide).
 
-## Precomputed Datasets
-We prepared sets of precomputed TranD output files for commonly used genomes. See the [TranD Precomputed Data](https://github.com/McIntyre-Lab/TranD/wiki/Precomputed-Files) page for a list of precomputed outputs for popular genomes and pairwise comparisons.
+# **TranD Table of Contents**
+
+## Introduction to TranD:
+
+### [**User Guide**](https://github.com/McIntyre-Lab/TranD/wiki/User-Guide)
+- For instructions on how to install and use TranD, with examples.
+
+### [TranD Precomputed Data](https://github.com/McIntyre-Lab/TranD/wiki/Precomputed-Files)
+- For sets of TranD precomputed output files for commonly used genomes.
+
+### [Transcript Model Map](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map)
+- For a detailed guide following the data analysis pipeline used for creating a Transcript Model Map.
+
+### [Utility Descriptions](https://github.com/McIntyre-Lab/TranD/wiki/Utility-Descriptions-(with-Examples))
+- For a detailed explanation of each TranD utility: tools used in conjunction with TranD or that can further analyze TranD output.
+
+### [Suggested Best Practices for Long Reads](https://github.com/McIntyre-Lab/TranD/wiki/Suggested-Best-Practices-for-Long-Reads)
+
+## TranD Analysis Examples:
+### [Drosophila Species Comparison](https://github.com/McIntyre-Lab/TranD/wiki/Drosophila-Species-Comparison-(D.-melanogaster-vs.-D.-simulans))
+- Comparing _Drosophila melanogaster_ and _Drosophila simulans_ to show an example of using TranD to perform cross-species genome and transcriptome comparison
+
+### [Long Read Method Comparison](https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl))
+- An example of comparing two long read methods using TranD and _Drosophila_ data.
+
+### [Human Annotation Comparison](https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl))
+- An example of comparing two annotation creation methods using TranD and human data.
+
 ## New Data Requests
 We take requests to produce additional precomputed data using our computational resources. Use [TranD GitHub Issues](https://github.com/McIntyre-Lab/TranD/issues) to submit requests for new datasets.
 
