@@ -216,7 +216,6 @@ Generates event file by comparing all transcripts for a gene and outputs a trans
 7. Plot (`transcriptome_summary_plot.png`) and auto-generated figure legend (`transcriptome_summary_plot.rtf`) for a summary of the transcriptome structure
 8. Plot (`all_gene_prop_nt_variability.png`) and auto-generated figure legend (`all_gene_prop_nt_variability.rtf`) for the distribution of the proportion of nucleotide variability (calculated as the number of nucleotides that are contained in at least one but not all exons of the gene over the total number of nucleotides included in at least one exon of the gene).
 9. Plot (`multi_xcrpt_gene_prop_nt_variability.png`) and auto-generated figure legend (`multi_xcrpt_gene_prop_nt_variability.rtf`) for the distribution of variable nucleotides across multi-transcript genes.
-10. Box plots of complexity metrics (`complexity_plots.png`) and automatically generated figure legend (`complexity_plots.rtf`) for each transcriptome.
  
 
 #### Sample Usage:
