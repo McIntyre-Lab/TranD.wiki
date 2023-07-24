@@ -1,17 +1,17 @@
 # **Table of Contents**
-- [Introduction](#Introduction)
-    - [Example Data Origin and Flowchart](#Example-Data-Origin-And-Flowchart)
-- [Create Union Reference](#Create-Union-Reference)
+- [Introduction](#introduction)
+    - [Example Data Origin and Flowchart](#example-data-origin-and-flowchart)
+- [Create Union Reference](#create-union-reference)
     - [1. Identify UJC for first set of transcript models](#1-identify-ujc-for-first-set-of-transcript-models)
-    - [2. Identify UJC for second set of transcript models](#2-Identify-UJC-for-second-set-of-transcript-models)
-    - [3. Make union reference](#3-Make-union-reference)
+    - [2. Identify UJC for second set of transcript models](#2-identify-ujc-for-second-set-of-transcript-models)
+    - [3. Make union reference](#3-make-union-reference)
 - [Generate Minimum Pairwise Distance Calculations](#generate-minimum-pairwise-distance-calculations)
-- [Generate the Pair Classification File](#Generate-the-Pair-Classification-File)
+- [Generate the Pair Classification File](#generate-the-pair-classification-file)
 - [Generate Pairwise Distance Calculations for Genes Unique to 1 GTF](#generate-pairwise-distance-calculations-for-genes-unique-to-1-gtf)
-- [Create the Union ERG Files](#Create-the-Union-ERG-Files)
+- [Create the Union ERG Files](#create-the-union-erg-files)
     - [Run id_ERG](#1-run-id_erg-on-the-pd-files)
     - [Concatenate ERG Output Files](#2-concatenate-erg-output-files)
-- [Example Transcript Model Map](#Example-Transcript-Model-Map)
+- [Example Transcript Model Map](#example-transcript-model-map)
 
 Below is a description of a pipeline used to create a Transcript Model Map within a single species and compare to long-read data.
 
