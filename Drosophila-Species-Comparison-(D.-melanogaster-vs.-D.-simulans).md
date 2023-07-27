@@ -1,29 +1,41 @@
-Below is a description of the method used to compare the Drosophila species reference annotations of D. melanogaster FlyBase r6.17 and D. simulans FlyBase r2.02 and generate a transcript model map on [D. melanogaster genome coordinates](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/union_reference/union2mel_consolidated_transcriptome.gtf) and on [D. simulans genome coordinates](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/union_reference/union2mel_consolidated_transcriptome.gtf).
+# **Table of Contents**
+- [Introduction](#introduction)
+    - [Input Files](#input-files)
+- [Prepare Orthologous Gene File](#prepare-orthologous-gene-file)
+- 
+- [Example Output](#example-output)
 
-We have also generated a reciprocal minimum transcript comparison file found [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/mel_mFB617_sim_sFB202_recip_min_transcript_file.csv) that classifies transcript pairs as putative transcript orthologs (TO), exon region overlaps (ERO), reciprocal minimum pairs (RMP), or no reciprocal minimum (NRM) in the other species. [See below](#definitions-of-transcript-pair-classifications) for definitions of each classification.
 
+# Introduction
+Below is a description of the method used to compare the _Drosophila_ species reference annotations of _D. melanogaster_ FlyBase r6.17 and _D. simulans_ FlyBase r2.02 and generate a transcript model map (TMM) on both _D. melanogaster_ and _D. simulans_ coordinates. We have also generated a cross-species transcript comparison file, comparing both transcript model maps to truly compare both species' transcriptomes. The final output (both TMMs and this comparison file) are linked [below](#example-output).
 
-All steps described below are implemented as 2 Nextflow scripts: [NF_get_ref_transcript_fasta.nf](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/scripts/NF_get_ref_transcript_fasta.nf) [NF_compare_species_ref.nf](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/scripts/NF_compare_species_ref.nf)
+For more information on how to run and install TranD, see the [User Guide](https://github.com/McIntyre-Lab/TranD/wiki/User-Guide).
 
-More detailed [documentation](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/documentation/) and [scripts](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/scripts/) are in the links provided.
+### Input Files
+- _D. melanogaster_ annotation (aka, "mel"): [GTF](https://ftp.flybase.net/releases/FB2017_04/dmel_r6.17/gtf/dmel-all-r6.17.gtf.gz)
+- _D. simulans_ annotation (aka, "sim"): [GTF](https://ftp.flybase.net/releases/FB2017_04/dsim_r2.02/gtf/dsim-all-r2.02.gtf.gz)
+- [Annotated ortholog file from FlyBase](https://ftp.flybase.net/releases/FB2017_04/precomputed_files/orthologs/dmel_orthologs_in_drosophila_species_fb_2017_04.tsv.gz)
 
-For more information on how to run TranD, see the [User Guide](https://github.com/McIntyre-Lab/TranD/wiki/User-Guide).
+All steps are described below and in more detailed [documentation](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/documentation/) and [scripts](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/scripts/).
+***
 
 # Prepare orthologous gene file
 
-Reformat [annotated ortholog file from FlyBase](https://ftp.flybase.net/releases/FB2017_04/precomputed_files/orthologs/dmel_orthologs_in_drosophila_species_fb_2017_04.tsv.gz) to contain only D. melanogaster to D. simulans, split coordinates into separate columns (FlyBase format = start..end), make strand value +/- (FlyBase format = 1/-1), remove “Dsim\” from the Ortholog_GeneSymbol elements, and flag one-to-one orthologs (one D. simulans gene is orthologous to only one D. melanogaster gene and vice versa).
+First, reformat [annotated ortholog file from FlyBase](https://ftp.flybase.net/releases/FB2017_04/precomputed_files/orthologs/dmel_orthologs_in_drosophila_species_fb_2017_04.tsv.gz) to contain only _D. melanogaster_ to _D. simulans_ using the python script [reformat_FB_orthologs.py](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/scripts/reformat_FB_orthologs.py). Split coordinates into separate columns (FlyBase format = start..end), make strand value +/- (FlyBase format = 1/-1), remove “Dsim\” from the Ortholog_GeneSymbol elements, and flag one-to-one orthologs (one D. simulans gene is orthologous to only one D. melanogaster gene and vice versa).
 
 ```
 python reformat_FB_orthologs.py \
-    -i dmel_orthologs_in_drosophila_species_fb_2017_04.tsv \
-    -s Dsim \
-    -n sim \
-    -o dmel_orthologs_dsim_fb_2017_04.csv
+    -i dmel_orthologs_in_drosophila_species_fb_2017_04.tsv \ # Input File
+    -s Dsim \    # Species to select (sim)
+    -n sim \     # Name of the species
+    -o dmel_orthologs_dsim_fb_2017_04.csv # Output location
 ```
+
+This will return a CSV of mel and sim orthologs. The output can be found [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/documentation/process_files/dmel_orthologs_dsim_fb_2017_04.csv).
 
 # Get reference transcript FASTA sequences
 
-Transcript sequences are extracted to be mapped to the reference genome of each species.
+Extract transcript sequences to be mapped to the reference genome of each species.
 
 The single trans-spliced gene in D. melanogaster (mod(mdf4) - FBgn0002781) is first removed from the reference GTF annotation file using the TranD utility [subset_gtf.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/subset_gtf.py):
 
@@ -45,6 +57,17 @@ gffread --w-nocds -w dmel-all-r6.17_xcrpt_seq.fasta -g dmel-all-chromosome-r6.17
 gffread --w-nocds -w dsim-all-r2.02_xcrpt_seq.fasta -g dsim-all-chromosome-r2.02.fasta dsim-all-r2.02.gtf
 ```
 These files 
+
+
+***
+# Example Output
+- MEL TMM: [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/mel_TMM/) 
+- SIM TMM: [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/sim_TMM)
+- Cross-Species Comparison File: [Link](fill this in)
+
+
+
+
 
 # Map reference transcript sequences
 
