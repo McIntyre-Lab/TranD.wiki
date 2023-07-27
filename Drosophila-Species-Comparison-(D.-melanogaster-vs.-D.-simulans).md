@@ -8,7 +8,7 @@
 - [Get common associated gene_id values](get-common-associated-gene-id-values)
 - [Optional: Compare mapped transcripts to reference annotation](#optional-compare-mapped-transcripts-to-reference-annotation)
 - [Transcript Model Map](#transcript-model-map)
-- [Make Cross-Species Comparison File:](make-cross-species-comparison-file)
+- [Make Cross-Species Comparison File](#make-cross-species-comparison-file)
 - [Example Output](#example-output)
 
 
