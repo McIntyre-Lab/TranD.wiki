@@ -44,7 +44,7 @@ Below is a flowchart that indicates the overall process of the pipeline, and how
 
 ## 1. Identify UJC for first set of transcript models
 
-As noted in the [Utility Descriptions](https://github.com/McIntyre-Lab/TranD/wiki/Utility-Descriptions-(with-Examples)#id_ujcpy), all transcripts with the same junction chain will be grouped under one representative transcript from the group known as the ujc_id.
+As noted in the [Utility Descriptions](https://github.com/McIntyre-Lab/TranD/wiki/Utility-Descriptions-(with-Examples)#id_ujcpy), all transcripts with the same junction chain will be grouped under one representative transcript from the group known as the ujc_id. Note that utilities are not part of the TranD environment, and require their own separate installation (via github cloning or downloading).
 
 To identify unique junction chains (UJC), use the TranD utility [id_ujc.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/id_ujc.py):
 
