@@ -12,7 +12,7 @@ Below is a description of the method used to compare the Human hg38 RefSeq and E
 
 ***
 
-All steps are described below and more detailed [documentation](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/human_hg38_refseq_vs_ensembl/documentation/) and [scripts](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/human_hg38_refseq_vs_ensembl/scripts/) in the links provided.
+All steps are described below and in more detailed [documentation](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/human_hg38_refseq_vs_ensembl/documentation/) and [scripts](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/human_hg38_refseq_vs_ensembl/scripts/) in the links provided.
 
 For more information on how to run TranD, see the [User Guide](https://github.com/McIntyre-Lab/TranD/wiki/User-Guide).
 
