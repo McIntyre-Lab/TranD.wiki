@@ -60,14 +60,6 @@ These files
 
 
 ***
-# Example Output
-- MEL TMM: [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/mel_TMM/) 
-- SIM TMM: [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/sim_TMM)
-- Cross-Species Comparison File: [Link](fill this in)
-
-
-
-
 
 # Map reference transcript sequences
 
@@ -223,139 +215,19 @@ for NAME in mel sim; do
 done
 ```
 
-# Union reference
+# Transcript Model Map
+From here, further analysis can be done by following the [Transcript Model Map](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map) pipeline once for each genome to create the Union Reference, Pair Classification File, and Union ERG Files for each genome. Meaning, use mel2mel and sim2mel as GTF1 and GTF2 and create a TMM, then use mel2sim and sim2sim as GTF1 and GTF2 and create a TMM.
 
-To make a union reference containing all unique splice junction chains across the two species, the mapped GTF of species each are concatenated together and consolidated using the [id_ujc.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/id_ujc.py) utility on D. melanogaster coordinates and on D. simulans coordinates:
+The TMMs created for mel and sim can be found in the [Example Output](#example-output) linked below.
 
-The example below shows for just the D. melanogaster genome coordinates and the same process would be used for the D. simulans genome.
+TMMs created for each species can be compared by comparing each portion of the TMM, along with the creation of the cross-species comparison file:
 
-```
-## Add species prefix to each transcript name
-python add_prefix_gtf.py \
-    -g mel2mel_corrected_associated_gene.gtf \
-    -t transcript_id \
-    -p mel \
-    -o mel_subset_mapped_ref_prefix.gtf
-python add_prefix_gtf.py \
-    -g sim2mel_corrected_associated_gene.gtf \
-    -t transcript_id \
-    -p sim \
-    -o sim_subset_mapped_ref_prefix.gtf
+# Make Cross-Species Comparison File:
+- In progress...
 
-cat mel_subset_mapped_ref_prefix.gtf sim_subset_mapped_ref_prefix.gtf \
-    > combine2mel_corrected_associated_gene.gtf
-
-mkdir -p TranD_consol_union_2_mel
-
-python id_ujc.py \
-    -g combine2mel_corrected_associated_gene.gtf \
-    -x tr \
-    -o TranD_consol_union_2_mel \
-    --prefix union2mel 
-```
-
-Get counts of the number of genes/transcripts in one or both species
-
-```
-python count_gene_xcrpt_in_union.py \
-    -i /TranD_consol_union_2_mel/union2mel_transcript_id_2_consolidation_id.csv \
-    -n1 mel \
-    -n2 sim \
-    -g TranD_consol_union_2_mel/union2mel_gene_flags.csv \
-    -t TranD_consol_union_2_mel/union2mel_UJC_flags.csv \
-    -c TranD_consol_union_2_mel/union2mel_summary_counts.csv
-```
-
-The GTF of the union reference on the D. melanogaster coordinates is TranD_consol_union_2_mel/union2mel_consolidated_transcriptome.gtf in the example given and can be downloaded from [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/union_reference/union2mel_consolidated_transcriptome.gtf).
-
-The GTF of the union reference on the D. simulans coordinates is TranD_consol_union_2_sim/union2sim_consolidated_transcriptome.gtf in the example given and can be downloaded from [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/union_reference/union2sim_consolidated_transcriptome.gtf).
-
-# Compare Unique Junction Chains (UJC)
-
-Do splice-match consolidation of each species mapped transcript GTF file and compare between species on the same set of coordinates.
-
-The example below is for the D. melanogaster genome coordinates, and the same process would be used for the D. simulans genome.
-
-```
-## Consolidate mel transcriptome
-python id_ujc.py \
-    -g mel2mel_corrected_associated_gene.gtf \
-    -x mel_UJC \
-    -o TranD_consolidate_mapped_mel_2_mel \
-    -p mel
-
-## Consolidate sim transcriptome
-python id_ujc.py \
-    -g sim2sim_corrected_associated_gene.gtf \
-    -x sim_UJC \
-    -o TranD_consolidate_mapped_sim_2_mel \
-    -p sim
-
-## TranD 2 GTF of consolidated mel vs sim
-trand \
-    /TranD_consolidate_mapped_mel_2_${SPECIES}/mel_UJC_consolidated_transcriptome.gtf \
-    /TranD_consolidate_mapped_sim_2_${SPECIES}/sim_UJC_consolidated_transcriptome.gtf \
-    -e pairwise \
-    -k \
-    -x mel_vs_sim \
-    -1 mel \
-    -2 sim \
-    -p all \
-    -o TranD_consol_mel_vs_sim_2_mel \
-    -f \
-    -n ${N_CPU}
-```
-
-# Make D. melanogaster-D. simulans Reciprocal Minimum Transcript File
-
-Merge UJC key files from individual species' consolidations with the union consolidation key file for each set of coordinates.
-
-NOTE: The -i option is the input directory that contains the following: TranD_consolidate_mapped_[species1]_2_[species1], /TranD_consolidate_mapped_[species1]_2_[species2], TranD_consolidate_mapped_[species2]_2_[species2], /TranD_consolidate_mapped_[species2]_2_[species1], TranD_consol_union_2_[species1], and TranD_consol_union_2_[species2] directories.
-
-```
-python get_combined_union_consol_key_file_02avn.py \
-    -i ${IND} \
-    -s1 mel \
-    -s2 sim \
-    -g1 mFB617 \
-    -g2 sFB202 \
-    -o ${OUTD} \
-    > ${IND}/mel_mFB617_sim_sFB202_UJC_key_log.txt
-```
-
-Combine:
-
-1) comparison of D. melanogaster vs. D. simulans mapped transcripts onto each set of coordinates
-
-2) Unique junction chains from each species mapped to each set of coordinates
-
-To create a file that classifies transcript pairs across transcripts between the two species.
-
-NOTE: The -i option is the input directory that contains the following: TranD_consol_[species1]_vs_[species2]_2_[species1] and TranD_consol_[species1]_vs_[species2]_2_[species2] directories, as well as union_UJC_key_file_2_[species1].csv and union_UJC_key_file_2_[species2].csv.
-
-```
-python make_transcript_ortholog_file_02avn.py \
-    -i ${IND} \
-    -s1 mel \
-    -s2 sim \
-    -g1 mFB617 \
-    -g2 sFB202 \
-    -o ${OUTD} \
-    > mel_mFB617_sim_sFB202_ortholog_file_log.txt
-```
+# Example Output
+- MEL TMM: [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/mel_TMM/) 
+- SIM TMM: [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/sim_TMM)
+- Cross-Species Comparison File: [Link](fill this in)
 
 
-We generated a reciprocal minimum transcript comparison file found [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/mel_mFB617_sim_sFB202_recip_min_transcript_file.csv) that classifies transcript pairs as putative transcript orthologs (TO), exon region overlaps (ERO), reciprocal minimum pairs (RMP), or no reciprocal minimum (NRM) in the other species. [See below](https://github.com/McIntyre-Lab/TranD/wiki/Drosophila-Species-Comparison-D.-melanogaster-vs.-D.-simulans#definitions-of-transcript-pair-classifications) for definitions of each classification.
-
-## Definitions of transcript pair classifications
-Transcript Orthologs (TO) are defined by the following (on both sets of coordinates):
-- are reciprocal minimums
-- do not contain an IR event relative to the other
-- have all overlapping exon regions
-- a total of ≤ 15 nt difference between the pair across all alternative donors/acceptors
-
-Exon Region Overlaps (ERO) are defined similarly as TO but contain > 15 nt difference across all alternative donors/acceptors.
-
-Reciprocal Minimum Pairs (RMP) are defined similarly as ERO but with IR or some sort of exon difference between the reciprocal minimum pairs.
-
-No Reciprocal Minimum (NRM) are defined as having no reciprocal minimum on either set of coordinates.
