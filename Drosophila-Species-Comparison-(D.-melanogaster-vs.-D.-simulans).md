@@ -2,7 +2,13 @@
 - [Introduction](#introduction)
     - [Input Files](#input-files)
 - [Prepare Orthologous Gene File](#prepare-orthologous-gene-file)
-- 
+- [Get reference transcript FASTA sequences](#get-reference-transcript-fasta-sequences)
+- [Map reference transcript sequences](#map-reference-transcript-sequences)
+- [Convert SAM alignment files to GTF annotation files](#convert-sam-alignment-files-to-gtf-annotation-files)
+- [Get common associated gene_id values](get-common-associated-gene-id-values)
+- [Optional: Compare mapped transcripts to reference annotation](#optional-compare-mapped-transcripts-to-reference-annotation)
+- [Transcript Model Map](#transcript-model-map)
+- [Make Cross-Species Comparison File:](make-cross-species-comparison-file)
 - [Example Output](#example-output)
 
 
@@ -56,7 +62,6 @@ gffread --w-nocds -w dmel-all-r6.17_xcrpt_seq.fasta -g dmel-all-chromosome-r6.17
 
 gffread --w-nocds -w dsim-all-r2.02_xcrpt_seq.fasta -g dsim-all-chromosome-r2.02.fasta dsim-all-r2.02.gtf
 ```
-These files 
 
 
 ***
@@ -222,7 +227,7 @@ The TMMs created for mel and sim can be found in the [Example Output](#example-o
 
 TMMs created for each species can be compared by comparing each portion of the TMM, along with the creation of the cross-species comparison file:
 
-# Make Cross-Species Comparison File:
+# Make Cross-Species Comparison File
 - In progress...
 
 # Example Output
