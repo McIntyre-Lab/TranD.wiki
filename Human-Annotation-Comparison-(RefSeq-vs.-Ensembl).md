@@ -134,10 +134,7 @@ cat /path/to/TranD/output/chrom_*/*_gtf1_only.gtf \
 
 cat /path/to/TranD/output/chrom_*/*_gtf2_only.gtf \
     > ${OUTD}/all_chrom_gtf2_only.gtf
-```
-From here, continue with pair classification and identifying ERGs as outlined in the [Transcript Model Map](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map) page.
 
-```
 ## Plotting:
 python plot_trand_from_output_files.py \
     -p2 ${OUTD}/all_chrom_pairwise_transcript_distance.csv \
@@ -148,9 +145,8 @@ python plot_trand_from_output_files.py \
     -f \
     -o ${OUTD}
 ```
+From here, continue with pair classification and identifying ERGs as outlined in the [Transcript Model Map](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map) page.
 
-TranD 2 GTF output for RefSeq vs. Ensembl can be found [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/human_hg38_refseq_vs_ensembl/).cd in
+TranD 2 GTF output for RefSeq vs. Ensembl can be found [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/human_hg38_refseq_vs_ensembl/).
 
-[union reference](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/human_hg38_refseq_vs_ensembl/union_reference/consolidated_transcriptome.gtf)
-
-An example union reference can be downloaded [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/human_hg38_refseq_vs_ensembl/union_reference/consolidated_transcriptome.gtf). (Note for me: This is an old file created using consolidation).
+The TMM for Refseq vs. Ensembl can be found [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/human_hg38_refseq_vs_ensembl/human_TMM)
