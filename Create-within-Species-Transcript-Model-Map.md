@@ -13,7 +13,9 @@
     - [Concatenate ERG Output Files](#2-concatenate-erg-output-files)
 - [Example Transcript Model Map](#example-transcript-model-map)
 
-Below is a description of a pipeline used to create a Transcript Model Map within a single species and compare to long-read data.
+Below is a description of a pipeline used to create a Transcript Model Map within a single species and compare to two GTFs of the same genome.
+
+[This script]() is a generic bash script describes each step in code form using a generic "GTF1" and "GTF2".
 
 ***
 # Introduction
@@ -121,7 +123,7 @@ trand \
     -e pairwise \
     -p both \
     -f \
-    -n 48      # Number of CPUs
+    -n 8      # Number of CPUs
 
 ```
 Note: The order in which you input GTF files and their prefixes (`-1` and `-2`) creates a convention followed throughout the rest of the pipeline. mel2mel will be 'GTF1' and sim2mel will be 'GTF2.' We recommend to use an alphabetical order for these GTFs wherever they appear together, to maintain consistency througout the pipeline.
