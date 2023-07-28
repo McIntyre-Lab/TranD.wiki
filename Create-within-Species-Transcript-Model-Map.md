@@ -171,14 +171,14 @@ trand \
     -o /path/to/output_directory/TranD_GTF1_only_output \
     -e pairwise \
     -f \
-    -n 48      # Number of CPUs
+    -n 8      # Number of CPUs
 
 trand \
     /path/to/TranD/output/mel2mel_vs_sim2mel_gtf2_only.gtf \
     -o /path/to/output_directory/TranD_GTF2_only_output \
     -e pairwise \
     -f \
-    -n 48      # Number of CPUs
+    -n 8      # Number of CPUs
 ```
 
 The only key output from this is the PD file: [**Example Output**](https://github.com/McIntyre-Lab/TranD/blob/main/TMM_output/TranD_GTF1_only_output/pairwise_transcript_distance.csv).
@@ -204,7 +204,7 @@ If necessary, identify ERGs in both 1GTF (unique genes) outputs:
 
 ```
 python id_ERG.py \
-    -i /path/to/TranD_GTF1_only/output/pairwise_transcript_distance.csv \ ## TranD 1GTF pairwise distance output
+    -i /path/to/TranD_GTF1_only_output/pairwise_transcript_distance.csv \ ## TranD 1GTF pairwise distance output
     -g \                              ## Argument to output the GTF of representative ERG transcript models
     -p mel2mel_vs_sim2mel_gtf1_only \ ## Prefix for output files
     -o /path/to/output_directory \    ## Path to output directory
@@ -212,7 +212,7 @@ python id_ERG.py \
     -w 1
 
 python id_ERG.py \
-    -i /path/to/TranD_GTF2_only/output/pairwise_transcript_distance.csv \ ## TranD 1GTF pairwise distance output
+    -i /path/to/TranD_GTF2_only_output/pairwise_transcript_distance.csv \ ## TranD 1GTF pairwise distance output
     -g \                              ## Argument to output the GTF of representative ERG transcript models
     -p mel2mel_vs_sim2mel_gtf2_only \ ## Prefix for output files
     -o /path/to/output_directory \    ## Path to output directory
