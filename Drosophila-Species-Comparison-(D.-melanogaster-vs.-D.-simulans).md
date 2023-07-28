@@ -5,7 +5,7 @@
 - [Get reference transcript FASTA sequences](#get-reference-transcript-fasta-sequences)
 - [Map reference transcript sequences](#map-reference-transcript-sequences)
 - [Convert SAM alignment files to GTF annotation files](#convert-sam-alignment-files-to-gtf-annotation-files)
-- [Get common associated gene_id values](get-common-associated-gene-id-values)
+- [Get common associated gene_id values](#get-common-associated-gene-id-values)
 - [Optional: Compare mapped transcripts to reference annotation](#optional-compare-mapped-transcripts-to-reference-annotation)
 - [Transcript Model Map](#transcript-model-map)
 - [Make Cross-Species Comparison File](#make-cross-species-comparison-file)
