@@ -15,8 +15,7 @@
 
 Below is a description of a pipeline used to create a Transcript Model Map within a single species and compare to two GTFs of the same genome.
 
-[This script]() is a generic bash script describes each step in code form using a generic "GTF1" and "GTF2".
-
+[This script](https://github.com/McIntyre-Lab/TranD/blob/main/TMM_input/generic_tmm_script.sh) is a generic bash script describes each step in code form and allows for creation of a TMM for any two GTFs (as long as TranD is installed and the utilities have been downloaded).
 ***
 # Introduction
 
