@@ -43,8 +43,6 @@ python reformat_FB_orthologs.py \
 # Get reference transcript FASTA sequences
 Extract transcript sequences to be mapped to the reference genome of each species.
 
-
-
 First, the single trans-spliced gene in D. melanogaster (mod(mdf4) - FBgn0002781) is first removed from the reference GTF annotation file using the TranD utility [subset_gtf.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/subset_gtf.py):
 
 ```
@@ -64,11 +62,11 @@ gffread --w-nocds -w dmel-all-r6.17_xcrpt_seq.fasta -g dmel-all-chromosome-r6.17
 
 gffread --w-nocds -w dsim-all-r2.02_xcrpt_seq.fasta -g dsim-all-chromosome-r2.02.fasta dsim-all-r2.02.gtf
 ```
-This step is also described in this [NextFlow Script](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/scripts/NF_get_ref_transcript_fasta.nf)
+This step is also described in this [NextFlow Script](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/scripts/NF_get_ref_transcript_fasta.nf).
 
 # Map reference transcript sequences
 
-All of the following steps leading to the creation of the corrected GTF file are also described in this [NextFlow Script](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/scripts/NF_compare_species_ref.nf).
+All of the following steps leading to the creation of the corrected GTF file are also described in this [NextFlow Script](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/scripts/NF_compare_species_ref_04ksb.nf).
 
 Using [minimap2](https://github.com/lh3/minimap2) map the reference transcript sequences to both genome coordinates (mel2mel, mel2sim, sim2mel, sim2sim).
 
