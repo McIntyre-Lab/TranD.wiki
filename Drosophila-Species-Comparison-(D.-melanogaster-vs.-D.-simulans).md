@@ -17,6 +17,8 @@ Below is a description of the method used to compare the _Drosophila_ species re
 
 For more information on how to run and install TranD, see the [User Guide](https://github.com/McIntyre-Lab/TranD/wiki/User-Guide).
 
+All steps described below are also implemented as 2 Nextflow scripts: 
+
 ### Input Files
 - _D. melanogaster_ annotation (aka, "mel"): [GTF](https://ftp.flybase.net/releases/FB2017_04/dmel_r6.17/gtf/dmel-all-r6.17.gtf.gz)
 - _D. simulans_ annotation (aka, "sim"): [GTF](https://ftp.flybase.net/releases/FB2017_04/dsim_r2.02/gtf/dsim-all-r2.02.gtf.gz)
@@ -26,6 +28,7 @@ All steps are described below and in more detailed [documentation](https://data.
 ***
 
 # Prepare orthologous gene file
+The following steps will result in the creation of four GTF files (2 species mapped onto each genome), which can then be used in the Transcript Model Map pipeline.
 
 First, reformat [annotated ortholog file from FlyBase](https://ftp.flybase.net/releases/FB2017_04/precomputed_files/orthologs/dmel_orthologs_in_drosophila_species_fb_2017_04.tsv.gz) to contain only _D. melanogaster_ to _D. simulans_ using the python script [reformat_FB_orthologs.py](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/scripts/reformat_FB_orthologs.py). Split coordinates into separate columns (FlyBase format = start..end), make strand value +/- (FlyBase format = 1/-1), remove “Dsim\” from the Ortholog_GeneSymbol elements, and flag one-to-one orthologs (one D. simulans gene is orthologous to only one D. melanogaster gene and vice versa).
 
@@ -37,13 +40,12 @@ python reformat_FB_orthologs.py \
     -o dmel_orthologs_dsim_fb_2017_04.csv # Output location
 ```
 
-This will return a CSV of mel and sim orthologs. The output can be found [here](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/documentation/process_files/dmel_orthologs_dsim_fb_2017_04.csv).
-
 # Get reference transcript FASTA sequences
-
 Extract transcript sequences to be mapped to the reference genome of each species.
 
-The single trans-spliced gene in D. melanogaster (mod(mdf4) - FBgn0002781) is first removed from the reference GTF annotation file using the TranD utility [subset_gtf.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/subset_gtf.py):
+
+
+First, the single trans-spliced gene in D. melanogaster (mod(mdf4) - FBgn0002781) is first removed from the reference GTF annotation file using the TranD utility [subset_gtf.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/subset_gtf.py):
 
 ```
 cat "FBgn0002781" > exclude_gene.txt
@@ -62,11 +64,11 @@ gffread --w-nocds -w dmel-all-r6.17_xcrpt_seq.fasta -g dmel-all-chromosome-r6.17
 
 gffread --w-nocds -w dsim-all-r2.02_xcrpt_seq.fasta -g dsim-all-chromosome-r2.02.fasta dsim-all-r2.02.gtf
 ```
-
-
-***
+This step is also described in this [NextFlow Script](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/scripts/NF_get_ref_transcript_fasta.nf)
 
 # Map reference transcript sequences
+
+All of the following steps leading to the creation of the corrected GTF file are also described in this [NextFlow Script](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/scripts/NF_compare_species_ref.nf).
 
 Using [minimap2](https://github.com/lh3/minimap2) map the reference transcript sequences to both genome coordinates (mel2mel, mel2sim, sim2mel, sim2sim).
 
@@ -157,6 +159,13 @@ python correct_gffcompare_GTF_gene_id.py \
 ```
 NOTE: All gene_id values are given either a reference gene_id (if there is an exon overlap on the same strand) or a gffcompare XLOC identifier (if there is no exon overlap with a reference gene).
 
+The resulting 4 GTFs from this step will be the files entered into the Transcript Model Map pipeline with mel2mel/sim2mel as one pair, and mel2sim/sim2sim as the other. For reference, these GTFs can be downloaded here:
+
+* [mel2mel_corrected_associated_gene.gtf](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/documentation/process_files/mel2mel_corrected_associated_gene.gtf)
+* [sim2mel_corrected_associated_gene.gtf](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/documentation/process_files/sim2mel_corrected_associated_gene.gtf)
+* [mel2sim_corrected_associated_gene.gtf](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/documentation/process_files/mel2sim_corrected_associated_gene.gtf)
+* [sim2sim_corrected_associated_gene.gtf](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/documentation/process_files/sim2sim_corrected_associated_gene.gtf)
+
 # (Optional) Compare mapped transcripts to reference annotation
 
 Compare the coordinates of mapped transcripts to the associated reference annotation within each species to identify any differences in annotation caused by mapping of the transcripts.
@@ -164,7 +173,7 @@ Compare the coordinates of mapped transcripts to the associated reference annota
 The below example is for the D. melanogaster transcripts mapped to the D. melanogaster genome. The same process will also be done for the D. simulans transcripts mapped to the D. simulans genome.
 
 ```
-TD_OUT=TranD_mel2mel_consol_ref_map
+TD_OUT=TranD_mel2mel_map_check
     mkdir -p ${TD_OUT}
 
 Add prefix of "map" to mapped GTF transcript_id values.
@@ -175,17 +184,17 @@ python add_prefix_gtf.py \
     -o ${TD_OUT}/mel2mel_map_prefix.gtf
 
 cat dmel-all-r6.17.gtf ${TD_OUT}/mel2mel_map_prefix.gtf \
-    > ${TD_OUT}/mel2mel_ref_map.gtf
+    > ${TD_OUT}/mel2mel_map_check.gtf
 
 python id_ujc.py \
     --gtf mel2mel_ref_map.gtf \
     --transcript-prefix mel \
-    --skip-gtf
-    -o ${TD_OUT}
+    --skip-gtf \
+    -o ${TD_OUT} \
     -p mel2mel_ref
 ```
 
-Combine mapped reference genes and annotated orthologous gene information. Identify genes that do not reciprocally map back to the annotation in either species to (optionally) remove from further comparisons using the [id_ujc.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/id_ujc.py) utility.
+The above process combines mapped reference genes and annotated orthologous gene information. id_ujc.py indentifies genes that do not reciprocally map back to the annotation in either species for (optional) remove from further comparisons. This can be done by checking the CSV key file produced by the utility and assuring each mapped transcript is in the same UJC as the annotated transcript.
 
 NOTE: In the D. melanogaster vs. D. simulans comparison, we have retained all transcripts, but noted where there are differences in the mapping location compared to the respective annotation GTF.
 
@@ -208,9 +217,10 @@ python make_mapped_ref_ortho_gene_list_03avn.py \
 
 Subset mapped GTF for transcripts that map back properly (OPTIONAL):
 
-Subset GTF using sing the TranD utility [subset_gtf.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/subset_gtf.py) for genes that "pass" in mapping and comparison to the annotation. Passing genes have all transcripts map back to the same reference junctions (FSM).
+Subset GTF using the TranD utility [subset_gtf.py](https://github.com/McIntyre-Lab/TranD/blob/main/utilities/subset_gtf.py) for genes that "pass" in mapping and comparison to the annotation. Passing genes have all transcripts map back to the same reference junctions (FSM).
 
 ```
+# Make sure to replace "SUBSET_GENE" with the list of genes that "pass"
 for NAME in mel sim; do
     python subset_gtf.py \
         -g !{OUTD}/${NAME}2${REF}_corrected_associated_gene.gtf \
@@ -228,11 +238,13 @@ The TMMs created for mel and sim can be found in the [Example Output](#example-o
 TMMs created for each species can be compared by comparing each portion of the TMM, along with the creation of the cross-species comparison file:
 
 # Make Cross-Species Comparison File
-- In progress...
+The Cross-Species Comparison File (or cross-species union map) contains information on the comparison between two transcripts across two separate genomes. It is the result of merging the pair classification file with the list of ERG_ids in the *_xscript_output.csv from the Union ERG files (for ease of reference, we can call this the speciesRef_pair information file). This file can be used to compare two TMMs by merging the two speciesRef_pair files based on `transcript_1` (transcripts from species one, mel) and `transcript_2` (transcripts from species one, sim).
+
+An example cross-species comparison file and both "speciesRef_pair" files are linked below in [Example Output](#example-output) for reference.
 
 # Example Output
 - MEL TMM: [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/mel_TMM/) 
 - SIM TMM: [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/sim_TMM)
-- Cross-Species Comparison File: [Link](fill this in)
+- Cross-Species Comparison File: [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/cross_species_comparison/)
 
 
