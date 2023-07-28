@@ -192,16 +192,17 @@ python id_ujc.py \
     -p mel2mel_ref
 ```
 
-The above process combines mapped reference genes and annotated orthologous gene information. id_ujc.py indentifies genes that do not reciprocally map back to the annotation in either species for (optional) remove from further comparisons. This can be done by checking the CSV key file produced by the utility and assuring each mapped transcript is in the same UJC as the annotated transcript.
+The above process combines mapped reference genes and annotated orthologous gene information. id_ujc.py identifies genes that do not reciprocally map back to the annotation in either species for (optional) remove from further comparisons. This can be done by checking the CSV key file produced by the utility and assuring each mapped transcript is in the same UJC as the annotated transcript.
 
 NOTE: In the D. melanogaster vs. D. simulans comparison, we have retained all transcripts, but noted where there are differences in the mapping location compared to the respective annotation GTF.
 
-The --gene2 and --gene2 arguments are the names used in the ortholog file for gene_id values
+The below script is used to 
+The --gene2 and --gene2 arguments are the names used in the ortholog file for gene_id values.
 
 ```
 python make_mapped_ref_ortho_gene_list_03avn.py \
-    --species1 /TranD_mel2mel_consol_ref_map/mel_ref_map_transcript_id_2_consolidation_id.csv \
-    --species2 /TranD_sim2sim_consol_ref_map/sim_ref_map_transcript_id_2_consolidation_id.csv \
+    --species1 /TranD_mel2mel_map_check/mel2mel_ref_ujc_id.csv \
+    --species2 /TranD_sim2sim_map_check/sim2sim_ref_ujc_id.csv \
     -n1 mel \
     -n2 sim \
     --ortholog dmel_orthologs_dsim_fb_2017_04.csv \
