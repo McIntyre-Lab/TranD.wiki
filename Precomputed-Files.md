@@ -17,6 +17,9 @@ This data was computed from pairwise and full gene transcript complements in a s
 ([Input GTF](https://ftp.flybase.net/releases/FB2017_04/dmel_r6.17/gtf/dmel-all-r6.17.gtf.gz))
 ([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/one_gtf/d_melanogaster_6.17))
 
+* D. melanogaster - FlyBase r6.50 ([Input GTF](https://ftp.flybase.net/releases/FB2023_01/dmel_r6.50/gtf/dmel-all-r6.50.gtf.gz))
+([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/one_gtf/d_melanogaster_6.50))
+
 * D. simulans - FlyBase r2.02
 ([Input GTF](https://ftp.flybase.net/releases/FB2017_04/dsim_r2.02/gtf/dsim-all-r2.02.gtf.gz))
 ([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/one_gtf/d_simulans_2.02))
