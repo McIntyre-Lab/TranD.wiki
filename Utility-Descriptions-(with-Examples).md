@@ -127,7 +127,7 @@ where the start of the junction is the end of the last exon before it, and the e
 
 All transcripts with the same junction chain will be grouped under one representative transcript from the group, which is the ujc_id.
 
-The utility also outputs a GTF file where each UJC is represented as a transcript.
+The utility also outputs a GTF file where each UJC is represented as a transcript. Additionally, there is an option (`-c`) to output another csv file with information on the number of transcripts represented by each UJC.
 
 **Typical Usage:**
 
@@ -142,7 +142,8 @@ python id_ujc.py \
 **Additional Arguments:**
 - Adding `-s` will skip the output of the representative GTF file.
 - Use `-x (prefix)` to add a prefix to each ujc_id.
-- Adding `-c` will output a key file with the following columns:
+- Adding `-c` will output the 'counting' file with the following columns:
+
     `gene_id, ujc_id, num_xscripts, junction_string`
 
 **Examples:**
