@@ -15,8 +15,6 @@ TranD installation is required to use each of these utilities. For information o
 **Unique Junction Chains (UJCs)**
 
 - [Identify UJCs](#id_ujcpy)
-- [Count UJCs](#count_ujcpy)
-- [Identify **and** Count UJCs](#count_readspy)
 
 ***
 
@@ -157,77 +155,6 @@ python /TranD/utilities/id_ujc.py \
     -g /TranD/utility_input/dmel-all-r6.17.gtf \
     -x tr \
     -o /TranD/utility_output/UJC_OUTPUT/ID_UJC/ \
-    -p sample
-```
-
-**Known Error Triggers:**
-- The output directory must exist before trying to output to it using the utility.
-
-## count_ujc.py
-**Overview:** A utility designed to count the transcripts grouped under a UJC found within a **GTF file** and outputs a summary file with following columns: 
-
-`gene_id, ujc_id, num_xscripts, junction_string`
-
-The format and methodology for the output is the same as the [id_ujc](#id_ujcpy) utility, with slightly different information. There is no GTF output when using this utility.
-
-**Typical Usage:**
-
-```
-python count_ujc.py \
-    -g /path/to/input.gtf \         # A GTF file for counting UJCs
-    -x prefix \                     # Prefix for transcripts
-    -o /path/to/outputdirectory \   # Output directory, must already exist
-    -p filePrefix                   # A prefix for the output file, required
-```
-
-**Additional Arguments:**
-- Use `-x (prefix)` to add a prefix to each ujc_id.
-
-**Examples:**
-[Sample Input](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/dmel-all-r6.17.gtf) |
-[Sample Output](https://github.com/McIntyre-Lab/TranD/blob/main/utility_output/UJC_OUTPUT/COUNT_UJC)
-
-Sample output generated using the following command: 
-```
-python /TranD/utilities/count_ujc.py \
-    -g /TranD/utility_input/dmel-all-r6.17.gtf \
-    -x tr \
-    -o /TranD/utility_output/UJC_OUTPUT/COUNT_UJC/ \
-    -p sample
-```
-
-**Known Error Triggers:**
-- The output directory must exist before trying to output to it using the utility.
-
-## count_reads.py 
-**Overview:** A utility designed to analyze a **GTF file** by identifying the UJCs **and** counting the transcripts per UJC. The output files are the (separate) output of both [id_ujc](#id_ujcpy) and [count_ujc](#count_ujcpy).
-
-The utility also outputs a GTF file where each UJC is represented as a transcript.
-
-**Typical Usage:**
-
-```
-python count_reads.py \
-    -g /path/to/input.gtf \         # A GTF file for identifying UJCs
-    -x prefix \                     # Prefix for transcripts
-    -o /path/to/outputdirectory \   # Output directory, must already exist
-    -p filePrefix                   # A prefix for the output file, required
-```
-
-**Additional Arguments:**
-- Adding `-s` will skip the output of the representative GTF file.
-- Use `-x (prefix)` to add a prefix to each ujc_id.
-
-**Examples:**
-[Sample Input](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/dmel-all-r6.17.gtf) |
-[Sample Output](https://github.com/McIntyre-Lab/TranD/blob/main/utility_output/UJC_OUTPUT/COUNT_READS)
-
-Sample output generated using the following command: 
-```
-python /TranD/utilities/count_reads.py \
-    -g /TranD/utility_input/dmel-all-r6.17.gtf \
-    -x tr \
-    -o /TranD/utility_output/UJC_OUTPUT/COUNT_READS/ \
     -p sample
 ```
 
