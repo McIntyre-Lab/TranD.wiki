@@ -144,6 +144,8 @@ python id_ujc.py \
 **Additional Arguments:**
 - Adding `-s` will skip the output of the representative GTF file.
 - Use `-x (prefix)` to add a prefix to each ujc_id.
+- Adding `-c` will output a key file with the following columns:
+    `gene_id, ujc_id, num_xscripts, junction_string`
 
 **Examples:**
 [Sample Input](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/dmel-all-r6.17.gtf) |
