@@ -14,7 +14,7 @@ TranD installation is required to use each of these utilities. For information o
 
 **Unique Junction Chains (UJCs)**
 
-- [Identify UJCs](#id_ujcpy)
+- [Identify (or Count) UJCs](#id_ujcpy)
 
 ***
 
