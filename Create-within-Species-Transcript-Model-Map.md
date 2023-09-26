@@ -147,7 +147,7 @@ Input the PD file into the [pair_classification.py](https://github.com/McIntyre-
 The utility can be run as follows:
 ```
 python pair_classification.py \
-    -d /path/to/TranD/output/mel2mel_vs_sim2mel_minimum_pairwise_distance.csv \ # Input PD file
+    -d /path/to/TranD/output/mel2mel_vs_sim2mel_minimum_pairwise_transcript_distance.csv \ # Input PD file
     -s 15 \                                                                     # The nucleotide threshold
     -o /path/to/output_directory/mel2mel_sim2mel_pair_classification.csv        # Path to output file.
 ```
