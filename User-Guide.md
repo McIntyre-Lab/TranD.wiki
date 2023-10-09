@@ -132,9 +132,13 @@ optional arguments:
   -n CPU_CORES, --cpus CPU_CORES
                         Number of CPU cores to use for parallelization.
                         Default: 1
+  --subset_file         
+                        Enter a CSV file of transcript pairs to exclusively process in pairwise mode.
+                        Format: no header, two columns (transcript_1 and transcript_2)
   -f, --force           Force overwrite existing output directory and files
                         within.
   -s, --skip-plots      Skip generation of all plots.
+  -
   -i, --skip-intermediate
                         Skip intermediate file output (junction and exon
                         region/fragment files).
@@ -166,6 +170,7 @@ trand \
 4. **Optional**: Indicator to skip output of intermediate files `-i` (`--skip-intermediate`) and only output the minimum distance output file and all plots.
 5. **Optional**: Using either 1 GTF or 2 GTF output, `-c` (`--complexityOnly`) can be used to generate only the complexity measures.
 6. **Optional**: Using either 1 GTF or 2 GTF output, `-s` (`--skip-plots`) can be used to skip the generation of any plots/legends.
+7. **Optional**: In only pairwise mode, you may select a specific list of transcript pairs to have processed, while the rest are skipped. To do this, enter a CSV file with no header and a list of the pairs in a two column format (transcript_1,transcript_2) with the argument `--subset_file`.
 
 ##### Output:
 1. Output CSV file (called `pairwise_transcript_distance.csv` The distance columns are described in [_transcript_distance_column_descriptions.xlsx_](https://github.com/McIntyre-Lab/TranD/blob/main/docs/transcript_distance_column_descriptions.xlsx) (first 56 columns of output file).
