@@ -153,7 +153,9 @@ With the input of a single transcriptome (GTF file) TranD can generate 1-GTF ana
 
 Pairwise distances can be calculated for all pairs within a gene and the patterns of splicing (5’/3’ variation, alternate donor/acceptor, alternate exons, intron retentions) as well as the number of nucleotide positions that differ for each metric can summarized.
 
-Disclaimer: If a gene only has one transcript, it will not be included in the analysis files output by TranD. 
+Disclaimers about Pairwise Mode: 
+- If a gene only has one transcript, it will not be included in the analysis files output by TranD. 
+- If two transcripts on opposite strands have the same gene identifier, TranD will output a warning and skip comparison of those two transcripts.
 
 #### Typical command line usage:
 ```
@@ -238,7 +240,7 @@ trand \
 The sample output can be found [here](https://data.rc.ufl.edu/pub/mcintyre/trand/user_guide/output/TranD_1GTF_Gene).
 
 ## Comparison of Two Transcriptomes
-Compare two transcriptomes that are from the same genomic coordinates (both sets of transcript coordinates map to the same genome). Transcriptomes must have shared gene_id values for transcripts to be compared within each shared gene. This mode of TranD is useful for comparing read methods or comparing species (if the species have been properly mapped to the same genome).
+Compare two transcriptomes that are from the same genomic coordinates (both sets of transcript coordinates map to the same genome). Transcriptomes must have shared gene_id values for transcripts to be compared within each shared gene. Additionally, both annotations should have the same seqid format for proper comparison. This mode of TranD is useful for comparing read methods or comparing species (if the species have been properly mapped to the same genome).
 
 #### Typical command line usage:
 ```
