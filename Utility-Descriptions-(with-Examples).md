@@ -1,6 +1,9 @@
 
 Below is a description the various utilities found in **TranD/utilities** that can be used independently. Utilities either use part of TranD output data or create files that would be useful in conjunction with TranD analysis.
 
+**Important Disclaimer on Utility Usage:**
+- It is not necessary to clone the entire repository to use a single utility, but TranD must be installed in your python environment for the below utilities to work properly.
+
 TranD installation is required to use each of these utilities. For information on how to run and install TranD, see the [User Guide](https://github.com/McIntyre-Lab/TranD/wiki/User-Guide).
 
 # **Utility List**
