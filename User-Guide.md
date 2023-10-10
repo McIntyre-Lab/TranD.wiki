@@ -1,4 +1,3 @@
-***
 ## Table of Contents
 * [Installation](#installation)
 * [TranD Overview](#trand-overview)
