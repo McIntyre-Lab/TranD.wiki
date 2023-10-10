@@ -6,7 +6,11 @@
         - [Primer Removal Via Lima](#primer-removal-via-lima)
         - [Trim Poly-A Tails](#trim-poly-a-tails-refine)
     - [Align Sample Reads to Reference Genome](#align-sample-reads-to-reference-genome)
-
+    - [Convert SAM Alignments to GTF Annotations](#convert-sam-alignment-files-to-gtf-annotation-files)
+    - [Get Associated gene_id Values](#get-associated-gene_id-values)
+- [Read Selection](#read-selection)
+- [Run Isoseq3 cluster](#run-isoseq3-cluster)
+- [Run FLAIR](#run-flair)
 
 ***
 
@@ -98,6 +102,10 @@ minimap2 \
     > ${OUTD}/${SAMPLEID}_2_${MAP}_unfiltered_minimap2.sam
 ```
 
+- ${REF} refers to the reference FASTA file for the genome of the species mapped to
+- ${MAP} is the species being mapped to ("mel" for melanogaster and "sim" for simulans)
+***
+
 ### Convert SAM alignment files to GTF annotation files
 
 SAM files are converted to BAM files with [samtools view](https://www.htslib.org/doc/samtools-view.html)
@@ -129,6 +137,7 @@ awk -v source=${SOURCE} -F "\t" '{print $1"\t"source"\texon\t"$2+1"\t"$3"\t.\t"$
     ${OUTD}/${SAMPLEID}_2_${MAP}_minimap2.bed \
     > ${OUTD}/${SAMPLEID}_2_${MAP}_minimap2.gtf
 ```
+***
 
 ### Get associated gene_id values
 
@@ -139,7 +148,7 @@ cat ${IND}/*_2_${MAP}_minimap2.gtf \
     > ${ROZ}/combined_2_${MAP}_minimap2.gtf
 ```
 
-To compare splice junction chains across transcripts with TranD, genes with overlapping exons (on the same strand) are given a common gene_id [GFFcompare](http://ccb.jhu.edu/software/stringtie/gffcompare.shtml) is used to find overlapping exons:
+To compare junction chains across transcripts with TranD, genes with overlapping exons (on the same strand) are given a common gene_id.[GFFcompare](http://ccb.jhu.edu/software/stringtie/gffcompare.shtml) is used to find overlapping exons:
 
 ```
 gffcompare -r ${GTF} -o ${OUTD}/combined_2_${MAP} ${ROZ}/combined_2_${MAP}_minimap2.gtf
@@ -179,6 +188,7 @@ Get GTF of isoforms that pass selection parameters.
 
 Subset other outputs for selected reads.
 
+Script:
 ```
 ## Flag monoexon reads and references
 python ${SCRIPTS}/flag_monoexon_03avn.py \
@@ -217,8 +227,8 @@ samtools view -bS \
     > ${OUTD}/${SPECIES}_2_${MAP}_baseline_selec.bam
 ```
 
-# IsoSeq3 cluster
-Run IsoSeq3 cluster on baseline selection output across samples for each species mapped to each reference (aka, mel_2_mel, mel_2_sim, etc.):
+# Run IsoSeq3 cluster
+Run IsoSeq3 cluster on baseline selection output from above across samples for each species mapped to each reference (aka, mel_2_mel, mel_2_sim, etc.):
 ```
 isoseq3 cluster \
     --num-threads 12 \
@@ -276,8 +286,8 @@ bedtools bamtobed \
     > ${sam2gtf_OUTD}/${SPECIES}_2_${MAP}_realign.gtf
 ```
 
-# FLAIR
-
+# Run FLAIR
+Run IsoSeq3 cluster on baseline selection output from above across samples for each species mapped to each reference (aka, mel_2_mel, mel_2_sim, etc.):
 ```
 samtools sort \
     ${IND}/${SPECIES}_2_${MAP}_baseline_selec.bam \
