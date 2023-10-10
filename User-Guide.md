@@ -9,6 +9,7 @@
     * [Typical command line usage](#typical-command-line-usage-1)
     * [Sample Usage](#sample-usage-1)
 * [Comparison of Two Transcriptomes](#comparison-of-two-transcriptomes) (TranD 2 GTF)
+    * [Important Disclaimers/Common Errors)(#)
     * [Typical command line usage](#typical-command-line-usage-2)
     * [Sample Usage](#sample-usage-2)
 * [Documentation and Script](#documentation-and-script)
@@ -239,7 +240,16 @@ trand \
 The sample output can be found [here](https://data.rc.ufl.edu/pub/mcintyre/trand/user_guide/output/TranD_1GTF_Gene).
 
 ## Comparison of Two Transcriptomes
-Compare two transcriptomes that are from the same genomic coordinates (both sets of transcript coordinates map to the same genome). Transcriptomes must have shared gene_id values for transcripts to be compared within each shared gene. Additionally, both annotations should have the same seqid format for proper comparison. This mode of TranD is useful for comparing read methods or comparing species (if the species have been properly mapped to the same genome).
+Compare two transcriptomes that are from the same genomic coordinates (both sets of transcript coordinates map to the same genome). This mode of TranD is useful for comparing read methods or comparing species (if the species' annotations have been properly mapped to the same genome).
+
+#### Important Disclaimers/Common Errors:
+- Transcriptomes **must** have **shared gene_id values** for transcripts to be compared within each shared gene. This is especially important when comparing two species or different references. This can be done by mapping the two annotations onto the same genome, using GFFCompare. This process is well documented on this wiki for _Drosophila_ (https://github.com/McIntyre-Lab/TranD/wiki/Drosophila-Species-Comparison-(D.-melanogaster-vs.-D.-simulans)) and human (https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)) annotations. Possible errors if gene_ids are not the same:
+    - This can cause a **"No objects to concatenate"** error.
+    - This can also be checked by looking at the (gtf1)_vs_(gtf2)_gtf1_only.gtf and (gtf1)_vs_(gtf2)_gtf2_only.gtf files in the output. If these files perfectly match gtf1 and gtf2, it indicates that no transcript pairing was done.
+
+- Transcriptomes **must** have the **exact same** seqids (chromosome numbers) within the annotation. This is also important when comparing two references that use different chromosome number formats (ex: Refseq vs Ensembl). The process for using cthreepo to convert chromosome IDs between human formats is well documented in the human example here on the wiki (https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)). Possible errors if seqids are different in each annotation:
+    - There will be several lines (as in, one per transcript pair) that repeat "Multiple contig/chromn locations found for {transcript names}, skipping." either the log file or terminal output.
+
 
 #### Typical command line usage:
 ```
