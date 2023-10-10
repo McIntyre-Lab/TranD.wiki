@@ -67,6 +67,7 @@ isoseq3 refine \
     ${PRIMERS} \
     ${OUTD}/${SAMPLEID}_ccs_trimmed.flnc.bam
 ```
+***
 
 ### Align sample reads to reference genome
 
