@@ -11,8 +11,7 @@
 - [Read Selection](#read-selection)
 - [Run Isoseq3 cluster](#run-isoseq3-cluster)
 - [Run FLAIR](#run-flair)
-- [Comparing Isoseq3 Cluster and FLAIR Output Via TranD](#comparing-isoseq3-cluster-vs-flair)
-    - [Get Common Associated gene_id Values]()
+- [Comparing Long Read Methods](#comparing-long-read-methods)
 ***
 
 Below is a description of the method used to compare the long read clustering methods ([FLAIR](https://github.com/BrooksLabUCSC/FLAIR) and [IsoSeq3 cluster](https://github.com/PacificBiosciences/IsoSeq)) using Drosophila PacBio data (D. melanogaster and D. simulans head data from males and females).
@@ -324,7 +323,7 @@ python ${HPC_FLAIR_DIR}/flair/flair.py 23 \
 - ${GENOME} refers to the reference FASTA for the species mapped _to_
 - ${ANNO} refers to the reference GTF for the species mapped _to_
 
-# Comparing IsoSeq3 cluster vs. FLAIR
+# Comparing Long Read Methods
 
 At this point, there are four annotations (mel2mel_isoseq, sim2mel_isoseq, mel2mel_flair, sim2mel_flair) available per species that allows for comparison of the long read methods used above. 
 
