@@ -11,7 +11,8 @@
 - [Read Selection](#read-selection)
 - [Run Isoseq3 cluster](#run-isoseq3-cluster)
 - [Run FLAIR](#run-flair)
-- 
+- [Comparing Isoseq3 Cluster and FLAIR Output Via TranD](#comparing-isoseq3-cluster-vs-flair)
+    - [Get Common Associated gene_id Values]()
 ***
 
 Below is a description of the method used to compare the long read clustering methods ([FLAIR](https://github.com/BrooksLabUCSC/FLAIR) and [IsoSeq3 cluster](https://github.com/PacificBiosciences/IsoSeq)) using Drosophila PacBio data (D. melanogaster and D. simulans head data from males and females).
@@ -324,15 +325,11 @@ python ${HPC_FLAIR_DIR}/flair/flair.py 23 \
 - ${ANNO} refers to the reference GTF for the species mapped _to_
 
 # Comparing IsoSeq3 cluster vs. FLAIR
-# Get common associated gene_id values
-In progress...
 
-# TranD compare IsoSeq3 cluster vs. FLAIR
-In progress...
+At this point, there are four annotations (mel2mel_isoseq, sim2mel_isoseq, mel2mel_flair, sim2mel_flair) available per species that allows for comparison of the long read methods used above. 
 
-# TranD compare IsoSeq3 cluster to mapped reference
-In progress...
+Our method of comparison (that results in the files in the [Precomputed Files](https://github.com/McIntyre-Lab/TranD/wiki/Precomputed-Files#two-gtf-trand)) is done as follows: 
 
-# TranD compare FLAIR to mapped reference
-In progress...
+The two methods can be compared by creating a TMM using the mel2mel (or sim2sim) GTF created from both Isoseq3 Cluster and FLAIR. This comparison method is the exact same as the method used in the [Drosophila Species Comparison](https://github.com/McIntyre-Lab/TranD/wiki/Drosophila-Species-Comparison-(D.-melanogaster-vs.-D.-simulans), starting from [getting the corrected associated gene_ids](#get-common-associated-gene_id-values).
 
+Other methods may involve creating a [union reference](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map#create-union-reference) within species and per method (ex: mel2mel and sim2mel from both methods-> mel_union_isoseq, mel_union_FLAIR) and running TranD 2GTF on those two union references.
