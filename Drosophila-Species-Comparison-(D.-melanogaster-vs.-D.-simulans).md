@@ -82,6 +82,7 @@ minimap2 --secondary=no -u f -ax splice -C 5 dmel-all-chromosome-r6.17.fasta dsi
 minimap2 --secondary=no -u f -ax splice -C 5 dsim-all-chromosome-r2.02.fasta dsim-all-r2.02_xcrpt_seq.fasta > sim2sim_minimap2.sam
 ```
 
+
 # Convert SAM alignment files to GTF annotation files
 SAM files are converted to BAM files with [samtools view](https://www.htslib.org/doc/samtools-view.html)
 
@@ -163,6 +164,8 @@ The resulting 4 GTFs from this step will be the files entered into the Transcrip
 * [sim2mel_corrected_associated_gene.gtf](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/documentation/process_files/sim2mel_corrected_associated_gene.gtf)
 * [mel2sim_corrected_associated_gene.gtf](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/documentation/process_files/mel2sim_corrected_associated_gene.gtf)
 * [sim2sim_corrected_associated_gene.gtf](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/documentation/process_files/sim2sim_corrected_associated_gene.gtf)
+
+If this full mapping process is not done, it can cause errors when running TranD. See more [here](https://github.com/McIntyre-Lab/TranD/wiki/User-Guide#important-disclaimerscommon-errors).
 
 # (Optional) Compare mapped transcripts to reference annotation
 
