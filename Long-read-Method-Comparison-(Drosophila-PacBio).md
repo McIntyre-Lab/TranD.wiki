@@ -325,7 +325,7 @@ python ${HPC_FLAIR_DIR}/flair/flair.py 23 \
 
 # Comparing Long Read Methods
 
-At this point, there are four annotations (mel2mel_isoseq, sim2mel_isoseq, mel2mel_flair, sim2mel_flair) available per species that allows for comparison of the long read methods used above. 
+At this point, there are four annotations available per species (ex: mel2mel_isoseq, sim2mel_isoseq, mel2mel_flair, sim2mel_flair) that allows for comparison of the long read methods used above. 
 
 Our method of comparison (that results in the files in the [Precomputed Files](https://github.com/McIntyre-Lab/TranD/wiki/Precomputed-Files#two-gtf-trand)) is done as follows: 
 
