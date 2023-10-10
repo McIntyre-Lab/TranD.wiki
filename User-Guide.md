@@ -9,7 +9,7 @@
     * [Typical command line usage](#typical-command-line-usage-1)
     * [Sample Usage](#sample-usage-1)
 * [Comparison of Two Transcriptomes](#comparison-of-two-transcriptomes) (TranD 2 GTF)
-    * [Important Disclaimers/Common Errors)(#)
+    * [Important Disclaimers/Common Errors](#important-disclaimerscommon-errors)
     * [Typical command line usage](#typical-command-line-usage-2)
     * [Sample Usage](#sample-usage-2)
 * [Documentation and Script](#documentation-and-script)
@@ -248,8 +248,7 @@ Compare two transcriptomes that are from the same genomic coordinates (both sets
     - This can also be checked by looking at the (gtf1)_vs_(gtf2)_gtf1_only.gtf and (gtf1)_vs_(gtf2)_gtf2_only.gtf files in the output. If these files perfectly match gtf1 and gtf2, it indicates that no transcript pairing was done.
 
 - Transcriptomes **must** have the **exact same** seqids (chromosome numbers) within the annotation. This is also important when comparing two references that use different chromosome number formats (ex: Refseq vs Ensembl). The process for using cthreepo to convert chromosome IDs between human formats is well documented in the human example here on the wiki (https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)). Possible errors if seqids are different in each annotation:
-    - There will be several lines (as in, one per transcript pair) that repeat "Multiple contig/chromn locations found for {transcript names}, skipping." either the log file or terminal output.
-
+    - TranD will still run, but there will be several lines (as in, one per transcript pair) that repeat "**Multiple contig/chromn locations found for {transcript names}, skipping.**" either the log file or terminal output.
 
 #### Typical command line usage:
 ```
