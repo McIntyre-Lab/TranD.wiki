@@ -11,7 +11,7 @@
 - [Read Selection](#read-selection)
 - [Run Isoseq3 cluster](#run-isoseq3-cluster)
 - [Run FLAIR](#run-flair)
-
+- 
 ***
 
 Below is a description of the method used to compare the long read clustering methods ([FLAIR](https://github.com/BrooksLabUCSC/FLAIR) and [IsoSeq3 cluster](https://github.com/PacificBiosciences/IsoSeq)) using Drosophila PacBio data (D. melanogaster and D. simulans head data from males and females).
@@ -269,7 +269,7 @@ samtools merge \
     ${ALIGN_OUTD}/${SPECIES}_2_${MAP}_realigned.lq.sam
 ```
 
-Convert SAM-BAM-BED12-GTF and remove secondary alignment results by [samtools view](https://www.htslib.org/doc/samtools-view.html) -F 2052:
+Convert SAM -> BAM -> BED12 -> GTF and remove secondary alignment results by [samtools view](https://www.htslib.org/doc/samtools-view.html) -F 2052:
 ```
 samtools view \
     -b \
@@ -287,18 +287,26 @@ bedtools bamtobed \
 ```
 
 # Run FLAIR
-Run IsoSeq3 cluster on baseline selection output from above across samples for each species mapped to each reference (aka, mel_2_mel, mel_2_sim, etc.):
+Run FLAIR on baseline selection output from above across samples for each species mapped to each reference (aka, mel_2_mel, mel_2_sim, etc.):
+
+Sort and index the BAM file via samtools:
 ```
 samtools sort \
     ${IND}/${SPECIES}_2_${MAP}_baseline_selec.bam \
     > ${IND}/${SPECIES}_2_${MAP}_baseline_selec.sorted.bam
 samtools index ${IND}/${SPECIES}_2_${MAP}_baseline_selec.sorted.bam
+```
 
+Concatenate the CCS FASTQ files for each reference by species:
+```
 cat $PROJ/dros_analysis/bam2fq/${SPECIES}_*_ccs_trimmed.flnc.fq \
     > $PROJ/dros_analysis/bam2fq/${SPECIES}_ccs_trimmed.flnc.fq
 
 FQ=$PROJ/dros_analysis/bam2fq/${SPECIES}_ccs_trimmed.flnc.fq
+```
 
+Use FLAIR tools to convert BAM files to BED12. Run FLAIR using correct and collapse mode (23).
+```
 python ${HPC_FLAIR_DIR}/flair/bin/bam2Bed12.py \
     -i ${IND}/${SPECIES}_2_${MAP}_baseline_selec.sorted.bam \
     > ${BED12}/${SPECIES}_2_${MAP}.bed12
@@ -312,7 +320,10 @@ python ${HPC_FLAIR_DIR}/flair/flair.py 23 \
     --keep_intermediate \
     --generate_map
 ```
+- ${GENOME} refers to the reference FASTA for the species mapped _to_
+- ${ANNO} refers to the reference GTF for the species mapped _to_
 
+# Comparing IsoSeq3 cluster vs. FLAIR
 # Get common associated gene_id values
 In progress...
 
