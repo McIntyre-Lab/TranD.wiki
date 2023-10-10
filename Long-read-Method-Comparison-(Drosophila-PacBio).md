@@ -1,4 +1,16 @@
-Below is a description of the method used to compare the long read clustering methods ([FLAIR]() and [IsoSeq3 cluster]()) using Drosophila PacBio data (D. melanogaster and D. simulans head data from males and females).
+# **Table of Contents**
+
+- [Prepare Baseline Reads](#prepare-baseline-reads)
+    - [Library Processing](#library-processing)
+        - [Circular Consensus Sequence (CCS)](#circular-consensus-sequence-ccs)
+        - [Primer Removal Via Lima](#primer-removal-via-lima)
+        - [Trim Poly-A Tails](#trim-poly-a-tails-refine)
+    - [Align Sample Reads to Reference Genome](#align-sample-reads-to-reference-genome)
+
+
+***
+
+Below is a description of the method used to compare the long read clustering methods ([FLAIR](https://github.com/BrooksLabUCSC/FLAIR) and [IsoSeq3 cluster](https://github.com/PacificBiosciences/IsoSeq)) using Drosophila PacBio data (D. melanogaster and D. simulans head data from males and females).
 
 More detailed [documentation](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dros_pb_flair_vs_isoseq3/documentation/) and [scripts](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dros_pb_flair_vs_isoseq3/scripts/) are in the links provided.
 
@@ -27,7 +39,10 @@ ccs --min-passes 1 \
     ${OUTD}/${SAMPLEID}.ccs.bam
 ```
 
-#### Primer removal (lima)
+- ${SAMPLEID} is a variable used to represent the sample to run through all of them in a bash array
+- ${OUTD} is an output directory
+
+#### Primer removal via lima
 Trim primers (and barcodes if present).
 
 NOTE: lima can also be used for demultiplexing (in this example, the data is not barcoded).
@@ -53,7 +68,7 @@ isoseq3 refine \
     ${OUTD}/${SAMPLEID}_ccs_trimmed.flnc.bam
 ```
 
-### Align reads to genome
+### Align sample reads to reference genome
 
 Convert BAM files after refining to FASTQ files using [bedtools bamtofastq](https://bedtools.readthedocs.io/en/latest/content/tools/bamtofastq.html):
 
