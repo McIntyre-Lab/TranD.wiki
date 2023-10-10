@@ -54,6 +54,8 @@ cthreepo \
 --outfile ensembl_Homo_sapiens.GRCh38.104.chr_patch_hapl_scaff_converted_ens.gtf
 ```
 
+If this is not done, it can cause errors when running TranD. See more [here](https://github.com/McIntyre-Lab/TranD/wiki/User-Guide#important-disclaimerscommon-errors).
+
 # Get common associated gene_id values
 To compare splice junction chains across transcripts with TranD, genes with overlapping exons (on the same strand) are given a common gene_id
 by using [GFFcompare](http://ccb.jhu.edu/software/stringtie/gffcompare.shtml) to find overlapping exons (For simplicity, scaffolds were removed):
@@ -85,6 +87,9 @@ python correct_gffcompare_GTF_gene_id.py \
     -o ${OUTD}/hg38_refseq_2_ensembl_corrected_associated_gene.gtf
 ```
 NOTE: The -k argument used here ensures that if there is a RefSeq gene with no exon overlap to an Ensembl gene, the RefSeq gene retains the RefSeq gene_id value (without the -k option, all gene_id values are replaced with either a reference gene_id or a gffcompare XLOC identifier)
+
+
+If this is not done, it can cause errors when running TranD. See more [here](https://github.com/McIntyre-Lab/TranD/wiki/User-Guide#important-disclaimerscommon-errors).
 
 # Create Transcript Model Map
 From here, further analysis can be done by following the steps of creating a [Transcript Model Map](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map) using the corrected Ensembl (hg38_ensembl_xrpt_exon.gtf) and RefSeq (hg38_refseq_2_ensembl_corrected_associated_gene.gtf) GTFs as GTF1 and GTF2.
