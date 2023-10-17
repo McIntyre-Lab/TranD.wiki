@@ -14,13 +14,14 @@
 - [Comparing Long Read Methods](#comparing-long-read-methods)
 ***
 
-Below is a description of the method used to compare the long read clustering methods ([FLAIR](https://github.com/BrooksLabUCSC/FLAIR) and [IsoSeq3 cluster](https://github.com/PacificBiosciences/IsoSeq)) using Drosophila PacBio data (D. melanogaster and D. simulans head data from males and females).
+Below is a description of the method used to compare the long read clustering methods [FLAIR](https://github.com/BrooksLabUCSC/FLAIR) and [IsoSeq3 cluster](https://github.com/PacificBiosciences/IsoSeq) using Drosophila PacBio data (D. melanogaster and D. simulans head data from males and females).
 
 More detailed [documentation](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dros_pb_flair_vs_isoseq3/documentation/) and [scripts](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dros_pb_flair_vs_isoseq3/scripts/) are in the links provided.
 
 For more information on how to run TranD, see the [User Guide](https://github.com/McIntyre-Lab/TranD/wiki/User-Guide).
 
 # Prepare baseline reads
+Below are the steps that outline a general process for taking raw sequencing data from and processing it into a mapped annotation file (GTF) that can be analyzed via TranD.
 
 ### Library processing
 PacBio library processing for D. melanogaster and D. simulans head data.
@@ -30,6 +31,8 @@ There are 8 samples: 2 species, 1 genotype, 2 treatments (ethanol/no ethanol) an
 Starting input is a *.subreads.bam file - sequences include subreads separated by primer and adapter sequences.
 
 #### Circular consensus sequence (CCS)
+[CCS Documentation](https://ccs.how/)
+
 Consensus calling outputs consensus sequence from each ZMW with at least one full pass in ccs.bam
 
 The argument --minPasses is the minimum number of full passes per read (each primer is seen at least once).
@@ -47,7 +50,7 @@ ccs --min-passes 1 \
 - ${OUTD} is an output directory
 
 #### Primer removal via lima
-Trim primers (and barcodes if present).
+Trim primers (and barcodes if present) via [lima](https://lima.how/).
 
 NOTE: lima can also be used for demultiplexing (in this example, the data is not barcoded).
 
@@ -61,7 +64,7 @@ lima --num-threads 12 \
 
 #### Trim poly-A tails (refine)
 
-Remove poly-A tails and concatemers
+Remove poly-A tails and concatemers using [IsoSeq3 Refine](https://isoseq.how/getting-started.html)
 
 ```
 isoseq3 refine \
@@ -228,7 +231,7 @@ samtools view -bS \
 ```
 
 # Run IsoSeq3 cluster
-Run IsoSeq3 cluster on baseline selection output from above across samples for each species mapped to each reference (aka, mel_2_mel, mel_2_sim, etc.):
+Run [IsoSeq3 cluster](https://isoseq.how/getting-started.html) on baseline selection output from above across samples for each species mapped to each reference (aka, mel_2_mel, mel_2_sim, etc.):
 ```
 isoseq3 cluster \
     --num-threads 12 \
@@ -287,7 +290,7 @@ bedtools bamtobed \
 ```
 
 # Run FLAIR
-Run FLAIR on baseline selection output from above across samples for each species mapped to each reference (aka, mel_2_mel, mel_2_sim, etc.):
+Run [FLAIR](https://github.com/BrooksLabUCSC/FLAIR) on baseline selection output from above across samples for each species mapped to each reference (aka, mel_2_mel, mel_2_sim, etc.):
 
 Sort and index the BAM file via samtools:
 ```
