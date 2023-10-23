@@ -54,7 +54,7 @@ cthreepo \
 --outfile ensembl_Homo_sapiens.GRCh38.104.chr_patch_hapl_scaff_converted_ens.gtf
 ```
 
-If this is not done, it can cause errors when running TranD. See more [here](https://github.com/McIntyre-Lab/TranD/wiki/User-Guide#important-disclaimerscommon-errors).
+**If this is not done, it can cause errors when running TranD. See more [here](https://github.com/McIntyre-Lab/TranD/wiki/User-Guide#important-disclaimerscommon-errors).**
 
 # Get common associated gene_id values
 To compare splice junction chains across transcripts with TranD, genes with overlapping exons (on the same strand) are given a common gene_id
@@ -89,7 +89,7 @@ python correct_gffcompare_GTF_gene_id.py \
 NOTE: The -k argument used here ensures that if there is a RefSeq gene with no exon overlap to an Ensembl gene, the RefSeq gene retains the RefSeq gene_id value (without the -k option, all gene_id values are replaced with either a reference gene_id or a gffcompare XLOC identifier)
 
 
-If this is not done, it can cause errors when running TranD. See more [here](https://github.com/McIntyre-Lab/TranD/wiki/User-Guide#important-disclaimerscommon-errors).
+**If this is not done, it can cause errors when running TranD. See more [here](https://github.com/McIntyre-Lab/TranD/wiki/User-Guide#important-disclaimerscommon-errors).**
 
 # Create Transcript Model Map
 From here, further analysis can be done by following the steps of creating a [Transcript Model Map](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map) using the corrected Ensembl (hg38_ensembl_xrpt_exon.gtf) and RefSeq (hg38_refseq_2_ensembl_corrected_associated_gene.gtf) GTFs as GTF1 and GTF2.
@@ -100,7 +100,7 @@ TranD 2 GTF output for RefSeq vs. Ensembl can be found [here](https://data.rc.uf
 
 ### Note on Generating TranD Output:
 
-Due to the significant size of human data, using TranD on the full GTF files may a long time to run. To reduce the time to run the GTF files can be split by chromosome and run separately as array jobs on a cluster, as shown here (NOTE: looping over the chromosomes on a single machine will not decrease runtime):
+Due to the significant size of human data, using TranD on the full GTF files may a long time to run (see this [link](https://github.com/McIntyre-Lab/TranD/wiki/User-Guide#important-benchmarking-information) for more information). To reduce the time to run the GTF files can be split by chromosome and run separately as array jobs on a cluster, as shown here (NOTE: looping over the chromosomes on a single machine will not decrease runtime):
 
 ```
 ## Subset input GTF files for chromosome
