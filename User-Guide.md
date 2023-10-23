@@ -160,7 +160,7 @@ It is very important to note that TranD requires significant time and/or memory 
 | | 1 GTF Pairwise | xx | xx | xx |
 | [Ensembl vs. Refseq](https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)), **Chromosome 1** | 20492 vs 16075 | 2 GTF All | 64 | 5123.724 | 14:50:06 |
 | [Ensembl vs. Refseq](https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)), **Chromosome 2** | 12345 vs 17239 | 2 GTF All | 64 | 4674.92 | 10:05:06 |
-| [_Dros. mel. vs sim._](https://github.com/McIntyre-Lab/TranD/wiki/Drosophila-Species-Comparison-(D.-melanogaster-vs.-D.-simulans)) (mapped to mel coordinates) | 33794 vs 41352 | 2 GTF Minimum | 6037.52 | 23:55:51 |
+| [_Dros. mel. vs sim._](https://github.com/McIntyre-Lab/TranD/wiki/Drosophila-Species-Comparison-(D.-melanogaster-vs.-D.-simulans)) (mapped to mel coordinates) | 64 | 33794 vs 41352 | 2 GTF Minimum | 6037.52 | 23:55:51 |
 | | 2 GTF Minimum | xx | xx |
 | | 2 GTF All | xx | xx | 
 
