@@ -118,7 +118,7 @@ awk -v chrom=${CHROM} '$1==chrom' \
         -e pairwise \
         -1 hg38_refseq_2_ensembl \
         -2 hg38_ensembl \
-        -p both \
+        -p all \
         -l /path/to/output/chrom_${CHROM}/TranD_2GTF_refseq_vs_ensembl_${CHROM}.log \
         -o /path/to/TranD/output/chrom_${CHROM} \
         -n $SLURM_CPUS_ON_NODE \                  # Number of CPUs
