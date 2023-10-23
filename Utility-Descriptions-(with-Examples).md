@@ -73,6 +73,49 @@ python /TranD/utilities/add_prefix_gtf.py \
 
 ## correct_gffcompare_GTF_gene_id.py
 
+**Overview:** A utility designed to correct the gene_ids of a **GTF file** using output from GFFCompare (v12.2 or higher). GFFCompare will find genes on the same strand with overlapping exons and create GTF-like output. Use this utility to correct the original GTF using that output. This utility is especially useful for correcting GTFs mapped onto a different species' genome, allowing for comparison between two species via TranD (which requires equal gene_ids).
+
+**Typical Usage:**
+
+```
+python correct_gffcompare_GTF_gene_id.py \
+    -a path/to/input.annotated.gtf \  # Annotated GTF-like file (GFFCompare (>= v12.2) Output)
+    -g path/to/input.gtf \            # Original file input into GFFCompare
+    -o path/to/output.gtf \           # Desired output path
+    --key path/to/outkey.csv           # Output path for key file
+```
+
+Notes:
+- If multiple GTF files need to have gene_id values assigned, must provide gffcompare with a single concatenated GTF where each individual file has a sampleID in the 'source' column (column 2) of each GTF file.
+- The name of the `-g` input file MUST match what was given to gffcompare so the correct transcripts can be identified in the output if multiple files were provided to gffcompare.
+- The `--key` file provides information on what gene_ids were changed and what they were changed to; contains the columns:
+`transcript_id, input_gene_id, output_gene_id`
+
+- The output GTF and output key MUST be a **path to the desired output**, the utility will not make the output directory.
+
+**Additional Arguments:**
+- Add `-k (--keep-names)` to keep the original GTF's gene_id if a reference gene_id does not associate with it. Default: if there is no reference gene_id for a gene, the gene_id will be GFFCompare's XLOC values.
+- `-n (--use-gene_name)`: If there is a reference gene_id not present in GFFCompare output (for class codes not in [s, x, y, i, p, r, u]), utility will check for ref_gene_name or gene_name to use instead. Default is to use ref_gene_id only and replace with XLOC values if not ref_gene_id is not present (unless `-k` is used).
+
+**Examples:**
+Sample Input: [Mapped GTF (to be corrected)](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/mel2mel_minimap2.gtf) | [Reference GTF (Dmel)](https://github.com/McIntyre-Lab/TranD/blob/main/utility_input/dmel-all-r6.17.gtf)
+
+Sample Output: [Corrected GTF](https://github.com/McIntyre-Lab/TranD/blob/main/utility_output/GTF_ALTERATION/mel2mel_corrected_associated_gene.gtf) | [Key File](https://github.com/McIntyre-Lab/TranD/blob/main/utility_output/GTF_ALTERATION/mel2mel_corrected_key.csv)
+
+Sample output generated using the following command: 
+```
+gffcompare -r dmel-all-r6.17.gtf -o mel2mel mel2mel_minimap2.gtf      # Run GFFCompare to get the .annotated.gtf file
+
+python /TranD/utilities/correct_gffcompare_GTF_gene_id.py \
+    -a TranD/utility_input/mel2mel.annotated.gtf \
+    -g TranD/utility_input/mel2mel_minimap2.gtf \
+    -o TranD/utility_output/GTF_ALTERATION/mel2mel_corrected_associated_gene.gtf \
+    --key TranD/utility_output/GTF_ALTERATION/mel2mel_corrected_key.csv
+```
+
+**Known Error Triggers:**
+* None Currently Known
+
 ## subset_gtf.py
 **Overview:** A utility designed to subset a **GTF file** based on a list of: transcript_ids (default), gene_ids, or chromosomes.
 
