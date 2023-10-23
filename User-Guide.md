@@ -147,17 +147,17 @@ optional arguments:
 ```
 
 ### Important Benchmarking Information:
-It is very important to note that TranD requires significant time and/or memory to run, especially when comparing two transcriptomes (2GTF mode, and even more so when using the `-p both` parameter, more information on that [below](#input-2). Below is a list of annotations and some benchmarking information to use as an estimate when running TranD on other PCs.
+It is very important to note that TranD requires significant time and/or memory to run, especially when comparing two transcriptomes (2GTF mode, and even more so when using the `-p both` parameter, more information on that [below](#input-2)). Below is a list of annotations and some benchmarking information to use as an estimate when running TranD on other PCs.
 
 - 2 GTF Minimum indicates the parameter `-p both` and 2 GTF All indicates `-p all`
 
-| Annotation(s) | TranD Mode | Memory | Time | 
+| Annotation(s) | TranD Mode | Memory (mb) | Time | 
 | ------------- | ---------- | ------ | ---- |
 | | 1 GTF Gene | xx | xx | xx |
 | | 1 GTF Pairwise | xx | xx | xx |
 | | 1 GTF Gene | xx | xx | xx |
 | | 1 GTF Pairwise | xx | xx | xx |
-| | 2 GTF Minimum | xx | xx | xx |
+| [Ensembl vs. Refseq(https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)), **Chromosome 1** | 2 GTF Minimum | 5123.724 | 14:50:06 |
 | | 2 GTF All | xx | xx | xx |
 | | 2 GTF Minimum | xx | xx |
 | | 2 GTF All | xx | xx | 
