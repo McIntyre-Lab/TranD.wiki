@@ -100,6 +100,8 @@ TranD 2 GTF output for RefSeq vs. Ensembl can be found [here](https://data.rc.uf
 
 ### Note on Generating TranD Output:
 
+**Note: For a general idea on how long it would take to run TranD 2 GTF for an analysis like this, please see the [Pre-Computed Files](https://github.com/McIntyre-Lab/TranD/wiki/Precomputed-Files#trand-runtime-chart).**
+
 Due to the significant size of human data, using TranD on the full GTF files may a long time to run (see this [link](https://github.com/McIntyre-Lab/TranD/wiki/User-Guide#important-benchmarking-information) for more information). To reduce the time to run the GTF files can be split by chromosome and run separately as array jobs on a cluster, as shown here (NOTE: looping over the chromosomes on a single machine will not decrease runtime):
 
 ```
