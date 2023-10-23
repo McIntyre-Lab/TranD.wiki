@@ -165,7 +165,7 @@ The resulting 4 GTFs from this step will be the files entered into the Transcrip
 * [mel2sim_corrected_associated_gene.gtf](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/documentation/process_files/mel2sim_corrected_associated_gene.gtf)
 * [sim2sim_corrected_associated_gene.gtf](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/documentation/process_files/sim2sim_corrected_associated_gene.gtf)
 
-If this full mapping process is not done, it can cause errors when running TranD. See more [here](https://github.com/McIntyre-Lab/TranD/wiki/User-Guide#important-disclaimerscommon-errors).
+**If this full mapping process is not done, it can cause errors when running TranD. See more [here](https://github.com/McIntyre-Lab/TranD/wiki/User-Guide#important-disclaimerscommon-errors).**
 
 # (Optional) Compare mapped transcripts to reference annotation
 
