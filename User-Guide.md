@@ -157,7 +157,7 @@ It is very important to note that TranD requires significant time and/or memory 
 | | 1 GTF Pairwise | xx | xx | xx |
 | | 1 GTF Gene | xx | xx | xx |
 | | 1 GTF Pairwise | xx | xx | xx |
-| [Ensembl vs. Refseq(https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)), **Chromosome 1** | 2 GTF Minimum | 5123.724 | 14:50:06 |
+| [Ensembl vs. Refseq](https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)), **Chromosome 1** | 2 GTF Minimum | 5123.724 | 14:50:06 |
 | | 2 GTF All | xx | xx | xx |
 | | 2 GTF Minimum | xx | xx |
 | | 2 GTF All | xx | xx | 
