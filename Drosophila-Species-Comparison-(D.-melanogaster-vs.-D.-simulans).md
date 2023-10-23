@@ -235,6 +235,8 @@ done
 # Transcript Model Map
 From here, further analysis can be done by following the [Transcript Model Map](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map) pipeline once for each genome to create the Union Reference, Pair Classification File, and Union ERG Files for each genome. Meaning, use mel2mel and sim2mel as GTF1 and GTF2 and create a TMM, then use mel2sim and sim2sim as GTF1 and GTF2 and create a TMM.
 
+**For a general idea on how long it would take to run TranD 2 GTF for an analysis like this, please see the [Pre-Computed Files](https://github.com/McIntyre-Lab/TranD/wiki/Precomputed-Files#trand-runtime-chart).**
+
 The TMMs created for mel and sim can be found in the [Example Output](#example-output) linked below.
 
 TMMs created for each species can be compared by comparing each portion of the TMM, along with the creation of the cross-species comparison file:
