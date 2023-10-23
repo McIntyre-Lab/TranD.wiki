@@ -129,6 +129,8 @@ Note: The order in which you input GTF files and their prefixes (`-1` and `-2`) 
 
 TranD 2 GTF pairwise is parallelized by pair, so increasing the cpu number used (-n) can lower runtime.
 
+**For a general idea of how long it would take to run TranD 2GTF for an analysis, please see the [Pre-Computed Files](https://github.com/McIntyre-Lab/TranD/wiki/Precomputed-Files#trand-runtime-chart).**
+
 [**Example Output**](https://github.com/McIntyre-Lab/TranD/tree/main/TMM_output/TranD_2GTF_output)
 
 The files output by TranD that are used in later steps are: the minimum pairwise distance (PD) file and the file listing genes that only appear in GTF1 or GTF2. These have been copied to a [different folder in the example output](https://github.com/McIntyre-Lab/TranD/tree/main/TMM_output/key_TranD_files) for ease of use.
