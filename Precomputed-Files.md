@@ -67,3 +67,6 @@ This data was computed from pairwise comparisons between genes in two GTF files.
 (https://data.rc.ufl.edu/pub/mcintyre/trand)/trand/sim_TMM)
 * Union file linking D. mel reference to D. sim reference 
 (https://data.rc.ufl.edu/pub/mcintyre/trand)/trand/dros_melRef_simRef_union_map.csv)
+
+# TranD Runtime Chart
+The below table contains more thorough runtimes for some of the above pre-computed output. Use this to predict how much memory/time and how many CPUs will be necessary for running TranD.
