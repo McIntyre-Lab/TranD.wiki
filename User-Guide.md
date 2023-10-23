@@ -151,16 +151,20 @@ It is very important to note that TranD requires significant time and/or memory 
 
 - 2 GTF Minimum indicates the parameter `-p both` and 2 GTF All indicates `-p all`
 
-| Annotation(s) | TranD Mode | Memory (mb) | Time | 
-| ------------- | ---------- | ------ | ---- |
+| Annotation(s) | # Transcripts | TranD Mode | Memory (mb) | Time | 
+| ------------- | ------------- | ---------- | ------ | ---- |
 | | 1 GTF Gene | xx | xx | xx |
 | | 1 GTF Pairwise | xx | xx | xx |
 | | 1 GTF Gene | xx | xx | xx |
 | | 1 GTF Pairwise | xx | xx | xx |
-| [Ensembl vs. Refseq](https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)), **Chromosome 1** | 2 GTF Minimum | 5123.724 | 14:50:06 |
+| [Ensembl vs. Refseq](https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)), **Chromosome 1** | 20492 vs 16075 | 2 GTF Minimum | 5123.724 | 14:50:06 |
+| [Ensembl vs. Refseq](https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)), **Chromosome 2** | 12345 vs 17239 | 2 GTF Minimum | 4674.92 | 10:05:06 |
 | | 2 GTF All | xx | xx | xx |
 | | 2 GTF Minimum | xx | xx |
 | | 2 GTF All | xx | xx | 
+
+- Note about human data: Human annotations tend to be **very large**, so when running it is more efficient to run TranD **by chromosome** on separate machines (or on a computer cluster). No time is saved through running by chromosome on a single machine. More information on how to do this [here](https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)).
+    - This why the above benchmarking information provides parameters on the 2 longest chromosomes.
 
 ## Single Transcriptome Evaluation
 With the input of a single transcriptome (GTF file) TranD can generate 1-GTF analysis in the form of gene-level complexity measures. Gene-level complexity measures are calculated by comparing pairs of transcripts within a gene (‘pairwise’ mode) or by comparing all transcripts within a gene (‘gene’ mode). If ‘gene’ mode is selected then CSV files containing all possible exon regions and exon fragments is created along with a summary plot describing the transcriptome.
