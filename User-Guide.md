@@ -146,6 +146,22 @@ optional arguments:
   --version             Display version
 ```
 
+### Important Benchmarking Information:
+It is very important to note that TranD requires significant time and/or memory to run, especially when comparing two transcriptomes (2GTF mode, and even more so when using the `-p both` parameter, more information on that [below](#input-2). Below is a list of annotations and some benchmarking information to use as an estimate when running TranD on other PCs.
+
+- 2 GTF Minimum indicates the parameter `-p both` and 2 GTF All indicates `-p all`
+
+| Annotation(s) | TranD Mode | Memory | Time | 
+| ------------- | ---------- | ------ | ---- |
+| | 1 GTF Gene | xx | xx | xx |
+| | 1 GTF Pairwise | xx | xx | xx |
+| | 1 GTF Gene | xx | xx | xx |
+| | 1 GTF Pairwise | xx | xx | xx |
+| | 2 GTF Minimum | xx | xx | xx |
+| | 2 GTF All | xx | xx | xx |
+| | 2 GTF Minimum | xx | xx |
+| | 2 GTF All | xx | xx | 
+
 ## Single Transcriptome Evaluation
 With the input of a single transcriptome (GTF file) TranD can generate 1-GTF analysis in the form of gene-level complexity measures. Gene-level complexity measures are calculated by comparing pairs of transcripts within a gene (‘pairwise’ mode) or by comparing all transcripts within a gene (‘gene’ mode). If ‘gene’ mode is selected then CSV files containing all possible exon regions and exon fragments is created along with a summary plot describing the transcriptome.
 
@@ -243,7 +259,7 @@ The sample output can be found [here](https://data.rc.ufl.edu/pub/mcintyre/trand
 Compare two transcriptomes that are from the same genomic coordinates (both sets of transcript coordinates map to the same genome). This mode of TranD is useful for comparing read methods or comparing species (if the species' annotations have been properly mapped to the same genome).
 
 #### Important Disclaimers/Common Errors:
-- Transcriptomes **must** have **shared gene_id values** for transcripts to be compared within each shared gene. This is especially important when comparing two species or different references. This can be done by mapping the two annotations onto the same genome, using GFFCompare. This process is well documented on this wiki for _Drosophila_ (https://github.com/McIntyre-Lab/TranD/wiki/Drosophila-Species-Comparison-(D.-melanogaster-vs.-D.-simulans)) and human (https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)) annotations. Possible errors if gene_ids are not the same:
+- Transcriptomes **must** have **shared gene_id values** for transcripts to be compared within each shared gene. This is especially important when comparing two species or different references. This can be done by mapping the two annotations onto the same genome and using GFFCompare. This process is well documented on this wiki for _Drosophila_ (https://github.com/McIntyre-Lab/TranD/wiki/Drosophila-Species-Comparison-(D.-melanogaster-vs.-D.-simulans)) and human (https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)) annotations. Possible errors if gene_ids are not the same:
     - This can cause a **"No objects to concatenate"** error.
     - This can also be checked by looking at the (gtf1)_vs_(gtf2)_gtf1_only.gtf and (gtf1)_vs_(gtf2)_gtf2_only.gtf files in the output. If these files perfectly match gtf1 and gtf2, it indicates that no transcript pairing was done.
 
@@ -267,7 +283,7 @@ trand \
 1. Two GTF files corresponding to the transcriptomes of interest. Files must contain “exon” features with transcript_id and gene_id values indicated in attributes.
 2. Names associated with each transcriptome to be used in output tables and plots (default: “d1” and “d2”). Names must be alphanumeric with no spaces or special characters other than “_”.
 3. Full path to output directory, if it does not exist, it will automatically be created. The directory can already exist, and the output files will be replaced if present in directory and `-f` (`--force`) option is set.
-4. Output category option allows user to select the output table of transcript pairs to only be minimum pairs from the “first” transcriptome, only minimum pairs from the “second” transcriptome, minimum pairs for “both” transcriptomes (minimum pair in either), or output “all” pairwise transcript pairs regardless of minimum pair classification. (Default: “both”)
+4. `-p`: Output category option allows user to select the output table of transcript pairs to only be minimum pairs from the “first” transcriptome, only minimum pairs from the “second” transcriptome, minimum pairs for “both” transcriptomes (minimum pair in either), or output “all” pairwise transcript pairs regardless of minimum pair classification. (Default: “both”)
 5. Number of CPU to use for parallelization (default: 1, no parallelization). TranD splits by gene to each CPU so if you have many genes with lower numbers of transcripts then increasing this value will help with speed (genes with higher numbers of transcripts may not benefit as well).
 6. **Optional**: Indicator to skip output of intermediate files `-i` (`--skip-intermediate`) and only output the minimum distance output file and all plots.
 5. **Optional**: Using either 1 GTF or 2 GTF output, `-c` (`--complexityOnly`) can be used to generate only the complexity measures.
