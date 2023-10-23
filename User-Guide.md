@@ -165,6 +165,7 @@ It is very important to note that TranD requires significant time and/or memory 
 - Note about human data: Human annotations tend to be **very large**, so when running it is more efficient to run TranD **by chromosome** on separate machines (or on a computer cluster). No time is saved through running by chromosome on a single machine. More information on how to do this [here](https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)).
     - This why the above benchmarking information provides parameters on only the 2 longest chromosomes.
 - Be sure to allocate more time and memory when running TranD 2 GTF Minimum.
+- For a verbose list of many more runtimes (including all chromosomes for the Human Annotation Comparison), please see our [Precomputed Files](https://github.com/McIntyre-Lab/TranD/wiki/Precomputed-Files/)
 
 ## Single Transcriptome Evaluation
 With the input of a single transcriptome (GTF file) TranD can generate 1-GTF analysis in the form of gene-level complexity measures. Gene-level complexity measures are calculated by comparing pairs of transcripts within a gene (‘pairwise’ mode) or by comparing all transcripts within a gene (‘gene’ mode). If ‘gene’ mode is selected then CSV files containing all possible exon regions and exon fragments is created along with a summary plot describing the transcriptome.
