@@ -1,6 +1,7 @@
 ## Table of Contents
 * [Installation](#installation)
 * [TranD Overview](#trand-overview)
+  * [Important Benchmarking Information](#important-benchmarking-information)
 * [Single Transcriptome Evaluation](#single-transcriptome-evaluation) (TranD 1 GTF)
   * [Pairwise Mode](#pairwise-mode)
     * [Typical command line usage](#typical-command-line-usage)
@@ -151,14 +152,14 @@ It is very important to note that TranD requires significant time and/or memory 
 
 - 2 GTF Minimum indicates the parameter `-p both` and 2 GTF All indicates `-p all`
 
-| Annotation(s) | # Transcripts | TranD Mode | Max Memory Usage (mb) | Time | 
-| ------------- | ------------- | ---------- | ------ | ---- |
+| Annotation(s) | Num Transcripts | TranD Mode | Num CPUs | Max Memory Usage (mb) | Time | 
+| ------------- | ------------- | ---------- | -------- | ------ | ---- |
 | | 1 GTF Gene | xx | xx | xx |
 | | 1 GTF Pairwise | xx | xx | xx |
 | | 1 GTF Gene | xx | xx | xx |
 | | 1 GTF Pairwise | xx | xx | xx |
-| [Ensembl vs. Refseq](https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)), **Chromosome 1** | 20492 vs 16075 | 2 GTF All | 5123.724 | 14:50:06 |
-| [Ensembl vs. Refseq](https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)), **Chromosome 2** | 12345 vs 17239 | 2 GTF All | 4674.92 | 10:05:06 |
+| [Ensembl vs. Refseq](https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)), **Chromosome 1** | 20492 vs 16075 | 2 GTF All | 64 | 5123.724 | 14:50:06 |
+| [Ensembl vs. Refseq](https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)), **Chromosome 2** | 12345 vs 17239 | 2 GTF All | 64 | 4674.92 | 10:05:06 |
 | [_Dros. mel. vs sim._](https://github.com/McIntyre-Lab/TranD/wiki/Drosophila-Species-Comparison-(D.-melanogaster-vs.-D.-simulans)) (mapped to mel coordinates) | 33794 vs 41352 | 2 GTF Minimum | 6037.52 | 23:55:51 |
 | | 2 GTF Minimum | xx | xx |
 | | 2 GTF All | xx | xx | 
