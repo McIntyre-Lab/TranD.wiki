@@ -159,7 +159,7 @@ It is very important to note that TranD requires significant time and/or memory 
 | [FlyBase _D. mel._ Reference Annotation (r6.17)](http://ftp.flybase.net/genomes/Drosophila_melanogaster/dmel_r6.17_FB2017_04/gtf/) | 35255 | 1 GTF Gene | 64 | xx | xx |
 | [FlyBase _D. mel._ Reference Annotation (r6.17)](http://ftp.flybase.net/genomes/Drosophila_melanogaster/dmel_r6.17_FB2017_04/gtf/) | 35255 | 1 GTF Pairwise | 64 | xx | xx |
 | [Ensembl vs. Refseq](https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)), **Chromosome 1** | 20492 vs 16075 | 2 GTF All | 64 | 5123.724 | 14:50:06 |
-| [Ensembl vs. Refseq](https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)), **Chromosome 2** | 12345 vs 17239 | 2 GTF All | 64 | 4674.92 | 10:05:06 |
+| [Ensembl vs. Refseq](https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)), **Chromosome 2** | 17239 vs 12345 | 2 GTF All | 64 | 4674.92 | 10:05:06 |
 | [_Dros. mel. vs sim._](https://github.com/McIntyre-Lab/TranD/wiki/Drosophila-Species-Comparison-(D.-melanogaster-vs.-D.-simulans)) (mapped to mel coordinates) | 33794 vs 41352 | 2 GTF Minimum | 64 | 6037.52 | 23:55:51 |
 
 - Note about human data: Human annotations tend to be **very large**, so when running it is more efficient to run TranD **by chromosome** on separate machines (or on a computer cluster). No time is saved through running by chromosome on a single machine. More information on how to do this [here](https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)).
