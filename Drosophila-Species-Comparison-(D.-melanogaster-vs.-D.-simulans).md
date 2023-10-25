@@ -199,7 +199,6 @@ The above process combines mapped reference genes and annotated orthologous gene
 
 NOTE: In the D. melanogaster vs. D. simulans comparison, we have retained all transcripts, but noted where there are differences in the mapping location compared to the respective annotation GTF.
 
-The below script is used to 
 The --gene2 and --gene2 arguments are the names used in the ortholog file for gene_id values.
 
 ```
