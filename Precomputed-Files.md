@@ -60,13 +60,10 @@ This data was computed from pairwise comparisons between genes in two GTF files.
 * D. simulans PacBio FLAIR vs. IsoSeq3 cluster (Raw Data - pending) (IsoSeq3 cluster [GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dros_pb_flair_vs_isoseq3/sim_2_sim_isoseq3cluster_consolidated_transcriptome.gtf)) (FLAIR [GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dros_pb_flair_vs_isoseq3/sim_2_sim_flair_consolidated_transcriptome.gtf)) ([Method](https://github.com/McIntyre-Lab/TranD/wiki/Long-read-Method-Comparison-(Drosophila-PacBio))) ([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dros_pb_flair_vs_isoseq3/TranD_consol_isoseq3cluster_vs_FLAIR_sim_2_sim/))
 
 # Transcript Model Map
-
-* D. mel reference transcripts and D. sim reference transcripts to D. mel reference
-(https://data.rc.ufl.edu/pub/mcintyre/trand)/trand/mel_TMM)
-* D. mel reference transcripts and D. sim reference transcriptst to D. sim reference 
-(https://data.rc.ufl.edu/pub/mcintyre/trand)/trand/sim_TMM)
-* Union file linking D. mel reference to D. sim reference 
-(https://data.rc.ufl.edu/pub/mcintyre/trand)/trand/dros_melRef_simRef_union_map.csv)
+* Drosophila reference mapped to mel: [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/tmm/mel_tmm)
+* Drosophila reference mapped to sim: [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/tmm/sim_tmm)
+* Cross-Species Union: [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/tmm/dros_melRef_simRef_union_map.csv)
+* Ensembl vs. Refseq: [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/tmm/human_tmm)
 
 # TranD Runtime Chart
 The below table contains more thorough runtimes for some of the above pre-computed output. Use this to predict how much memory/time and how many CPUs will be necessary for running TranD.
