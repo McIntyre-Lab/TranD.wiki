@@ -75,6 +75,7 @@ The below table contains more thorough runtimes for some of the above pre-comput
 | ------------------------------------------------- | --------------- | -------------- | -------- | --------------------- | -------- |
 | Dmel 6.17                                         | 35255           | 1 GTF Gene     | 64       | 821.56                | 00:35:29 |
 | Dmel 6.17                                         | 35255           | 1 GTF Pairwise | 64       | 1836.524              | 01:46:42 |
+| Single Refseq Annotation from Ensembl vs Refseq   | 165898          | 1 GTF Gene     | 64       | 4800.968              | 20:59:38 |
 | Ensembl vs Refseq – Chr 1                         | 20492 vs 16075  | 2 GTF All      | 64       | 5123.724              | 14:50:06 |
 | Ensembl vs Refseq – Chr 2                         | 17239 vs 12345  | 2 GTF All      | 64       | 4674.92               | 10:05:42 |
 | Ensembl vs Refseq – Chr 3                         | 14700 vs 10404  | 2 GTF All      | 64       | 4452.216              | 09:00:18 |
