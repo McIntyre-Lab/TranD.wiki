@@ -154,7 +154,7 @@ It is very important to note that TranD requires significant time and/or memory 
 
 | Annotation(s) | Num Transcripts | TranD Mode | Num CPUs | Max Memory Usage (mb) | Time | 
 | ------------- | ------------- | ---------- | -------- | ------ | ---- |
-| [Refseq Human Annotation Mapped to Ensembl Coordinates](https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)#run-gffcompare-on-refseq-gtf-using-ensembl-gtf-file-for-annotation) | 165898 | 1 GTF Gene | 64 | xx | xx |
+| [Refseq Human Annotation Mapped to Ensembl Coordinates](https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)#run-gffcompare-on-refseq-gtf-using-ensembl-gtf-file-for-annotation) | 165898 | 1 GTF Gene | 64 | 4800.968 | 20:59:38 |
 | [Refseq Human Annotation Mapped to Ensembl Coordinates](https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)#run-gffcompare-on-refseq-gtf-using-ensembl-gtf-file-for-annotation) | 165898 | 1 GTF Pairwise | 64 | xx | xx |
 | [FlyBase _D. mel._ Reference Annotation (r6.17)](http://ftp.flybase.net/genomes/Drosophila_melanogaster/dmel_r6.17_FB2017_04/gtf/) | 35255           | 1 GTF Gene     | 64       | 821.56                | 00:35:29 |
 | [FlyBase _D. mel._ Reference Annotation (r6.17)](http://ftp.flybase.net/genomes/Drosophila_melanogaster/dmel_r6.17_FB2017_04/gtf/) | 35255           | 1 GTF Pairwise | 64       | 1836.524              | 01:46:42 |
