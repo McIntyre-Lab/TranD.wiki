@@ -62,7 +62,7 @@ This data was computed from pairwise comparisons between genes in two GTF files.
 # Transcript Model Map
 * Drosophila references (mel v sim) mapped to mel: [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/tmm/mel_tmm)
 * Drosophila references (mel v sim) mapped to sim: [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/tmm/sim_tmm)
-* Cross-Species Union: [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/tmm/dros_melRef_simRef_union_map.csv)
+* Cross-Species Union: [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/tmm/cross_dros_species)
 * HUman (Ensembl vs. Refseq): [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/tmm/human_tmm)
 
 # TranD Runtime Chart
