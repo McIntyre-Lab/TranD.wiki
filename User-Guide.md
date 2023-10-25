@@ -158,7 +158,6 @@ It is very important to note that TranD requires significant time and/or memory 
 | [Refseq Human Annotation Mapped to Ensembl Coordinates](https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)#run-gffcompare-on-refseq-gtf-using-ensembl-gtf-file-for-annotation) | 165898 | 1 GTF Pairwise | 64 | xx | xx |
 | [FlyBase _D. mel._ Reference Annotation (r6.17)](http://ftp.flybase.net/genomes/Drosophila_melanogaster/dmel_r6.17_FB2017_04/gtf/) | 35255           | 1 GTF Gene     | 64       | 821.56                | 00:35:29 |
 | [FlyBase _D. mel._ Reference Annotation (r6.17)](http://ftp.flybase.net/genomes/Drosophila_melanogaster/dmel_r6.17_FB2017_04/gtf/) | 35255           | 1 GTF Pairwise | 64       | 1836.524              | 01:46:42 |
-| [FlyBase _D. mel._ Reference Annotation (r6.17)](http://ftp.flybase.net/genomes/Drosophila_melanogaster/dmel_r6.17_FB2017_04/gtf/) | 35255 | 1 GTF Pairwise | 64 | xx | xx |
 | [Ensembl vs. Refseq](https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)), **Chromosome 1** | 20492 vs 16075 | 2 GTF All | 64 | 5123.724 | 14:50:06 |
 | [Ensembl vs. Refseq](https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)), **Chromosome 2** | 17239 vs 12345 | 2 GTF All | 64 | 4674.92 | 10:05:06 |
 | [_Dros. mel. vs sim._](https://github.com/McIntyre-Lab/TranD/wiki/Drosophila-Species-Comparison-(D.-melanogaster-vs.-D.-simulans)) (mapped to mel coordinates) | 33794 vs 41352 | 2 GTF Minimum | 64 | 6037.52 | 23:55:51 |
