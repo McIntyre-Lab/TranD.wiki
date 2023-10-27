@@ -241,13 +241,13 @@ The TMMs created for mel and sim can be found in the [Example Output](#example-o
 TMMs created for each species can be compared by comparing each portion of the TMM, along with the creation of the cross-species comparison file:
 
 # Make Cross-Species Comparison File
-The Cross-Species Comparison File (or cross-species union map) contains information on the comparison between two transcripts across two separate genomes. It is the result of merging the pair classification file with the list of ERG_ids in the *_xscript_output.csv from the Union ERG files (for ease of reference, we can call this the speciesRef_pair information file). This file can be used to compare two TMMs by merging the two speciesRef_pair files based on `transcript_1` (transcripts from species one, mel) and `transcript_2` (transcripts from species one, sim).
+The Cross-Species Comparison File (or cross-species union map) contains information on the comparison between two transcripts across two separate genomes. It is the result of merging the pair classification file with the list of ERG_ids in the *_xscript_output.csv from the Union ERG files (for ease of reference, we can call this the speciesRef_pair information file). This file can be used to compare two TMMs by merging the two speciesRef_pair files based on `transcript_1` (transcripts from species one, mel) and `transcript_2` (transcripts from species one, sim). SAS code for this process can be found in the [scripts](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/scripts/), with a python script in progress.
 
 An example cross-species comparison file and both "speciesRef_pair" files are linked below in [Example Output](#example-output) for reference.
 
 # Example Output
-- MEL TMM: [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/mel_TMM/) 
-- SIM TMM: [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/sim_TMM)
-- Cross-Species Comparison File: [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/cross_species_comparison/)
+- MEL TMM: [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/tmm/mel_tmm/) 
+- SIM TMM: [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/tmm/sim_tmm/)
+- Cross-Species Comparison File: [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/tmm/cross_dros_species/)
 
 
