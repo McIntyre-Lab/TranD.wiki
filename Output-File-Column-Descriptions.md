@@ -193,7 +193,7 @@ flag_alt_DA | Binary indicator (1,0) if there   is an alternate donor and/or alt
 flag_alt_exon | Binary indicator (1,0) if there   is an alternate exon in the pair (unique exon region in either transcript)
 flag_no_ovlp_nt | Binary indicator (1,0) if the   transcripts do not overlap and share no nucleotides (num_ovlp_nt == 0)
 
-# 2 GTF Pairwise Mode - Additional Columns in Minimum Mode
+# 2 GTF Pairwise - Additional Columns in Minimum Mode
 Column Name | Description
 -- | --
 num_transcript_inGene_{NAME1} | The number of transcripts from   the first transcriptome in the given gene. NAME1 indicates the label given   for the first transcriptome (default: “d1”)
