@@ -22,7 +22,7 @@
 - For a detailed explanation of each TranD utility: tools used in conjunction with TranD and tools that can further analyze TranD output.
 
 ### [Suggested Best Practices for Long Reads](https://github.com/McIntyre-Lab/TranD/wiki/Suggested-Best-Practices-for-Long-Reads)
-- 
+- For an in-progress description of the best way to process long read data into an annotation that can be analyzed by TranD.
 
 ## TranD Analysis Examples:
 ### [Drosophila Species Comparison](https://github.com/McIntyre-Lab/TranD/wiki/Drosophila-Species-Comparison-(D.-melanogaster-vs.-D.-simulans))
