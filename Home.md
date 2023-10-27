@@ -9,6 +9,9 @@
 ### [**User Guide**](https://github.com/McIntyre-Lab/TranD/wiki/User-Guide)
 - For instructions on how to install and use TranD, with examples.
 
+### [Output File Column Descriptions](https://github.com/McIntyre-Lab/TranD/wiki/Output-File-Column-Descriptions)
+- For a description of the various output files created by TranD and certain key utilities.
+
 ### [TranD Precomputed Data](https://github.com/McIntyre-Lab/TranD/wiki/Precomputed-Files)
 - For sets of TranD precomputed output files for commonly used genomes.
 
@@ -19,6 +22,7 @@
 - For a detailed explanation of each TranD utility: tools used in conjunction with TranD and tools that can further analyze TranD output.
 
 ### [Suggested Best Practices for Long Reads](https://github.com/McIntyre-Lab/TranD/wiki/Suggested-Best-Practices-for-Long-Reads)
+- 
 
 ## TranD Analysis Examples:
 ### [Drosophila Species Comparison](https://github.com/McIntyre-Lab/TranD/wiki/Drosophila-Species-Comparison-(D.-melanogaster-vs.-D.-simulans))
