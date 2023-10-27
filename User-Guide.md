@@ -163,7 +163,7 @@ It is very important to note that TranD requires significant time and/or memory 
 
 - Note about human data: Human annotations tend to be **very large**, so when running with large annotations it is **highly recommended to run TranD by chromosome** on separate machines (or on a computer cluster via array job). No time is saved through running by chromosome on a single machine. More information on how to do this [here](https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)).
     - This why the above benchmarking information provides parameters on only the 2 longest chromosomes.
-- Be sure to allocate more time and memory when running TranD 2 GTF Minimum.
+- Be sure to allocate more time and memory when running TranD 2 GTF Minimum and 1 GTF Pairwise (for larger annotations).
 - For a verbose list of many more runtimes (including all chromosomes for the Human Annotation Comparison), please see our [Precomputed Files](https://github.com/McIntyre-Lab/TranD/wiki/Precomputed-Files/).
 
 ## Single Transcriptome Evaluation
