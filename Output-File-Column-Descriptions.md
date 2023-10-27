@@ -3,7 +3,7 @@
 - [1 GTF Gene Mode - Event EF Output File](#1-gtf-gene-mode---event-ef-output-file)
 - [1 GTF Pairwise Mode - Event Output File](#1-gtf-pairwise-mode---event-output-file)
 - [1 GTF Pairwise Mode - Pairwise Distance Output File](#1-gtf-pairwise-mode---pairwise-distance-output-file)
-- [2 GTF Pairwise Mode - Pairwise Distance Output File](#2-gtf-pairwise-mode---pairwise-distance-output-file)
+- [2 GTF Pairwise Mode - Minimum Pairwise Distance Output File](#2-gtf-pairwise-mode---pairwise-distance-output-file)
 
 # 1 GTF Gene Mode - Event ER Output File
 Column Name | Description
@@ -192,6 +192,10 @@ flag_3_var | Binary indicator (1,0) if there   is a difference in 3' transcript 
 flag_alt_DA | Binary indicator (1,0) if there   is an alternate donor and/or alternate acceptor in the pair   (num_nt_only_T1_in_ovlpER + num_nt_only_T2_in_ovlpER > 0)
 flag_alt_exon | Binary indicator (1,0) if there   is an alternate exon in the pair (unique exon region in either transcript)
 flag_no_ovlp_nt | Binary indicator (1,0) if the   transcripts do not overlap and share no nucleotides (num_ovlp_nt == 0)
+
+# 2 GTF Pairwise Mode - Additional Columns in Minimum Mode
+Column Name | Description
+-- | --
 num_transcript_inGene_{NAME1} | The number of transcripts from   the first transcriptome in the given gene. NAME1 indicates the label given   for the first transcriptome (default: “d1”)
 num_transcript_inGene_{NAME2} | The number of transcripts from   the second transcriptome in the given gene. NAME2 indicates the label given   for the first transcriptome (default: “d2”)
 flag_{NAME1}_greater | Binary indicator (1,0) if the   first transcriptome (given label NAME1) has more transcripts that the second   transcriptome within the given gene (num_transcript_inGene_{NAME1} >   num_transcript_inGene_{NAME2}, num_transcript_inGene_{NAME1} > 0, num_transcript_inGene_{NAME2}   > 0)
