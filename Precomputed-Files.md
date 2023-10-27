@@ -68,7 +68,7 @@ This data was computed from pairwise comparisons between genes in two GTF files.
 # TranD Runtime Chart
 The below table contains more thorough runtimes for some of the above pre-computed output. Use this to predict how much memory/time and how many CPUs will be necessary for running TranD.
 
-| Annotation(s)                                     | Num Transcripts | TranD Mode     | Num CPUs | Max Memory Usage (kb) | Time     |
+| Annotation(s)                                     | Num Transcripts | TranD Mode     | Num CPUs | Max Memory Usage (kb) | Time (hh:mm:ss)    |
 | ------------------------------------------------- | --------------- | -------------- | -------- | --------------------- | -------- |
 | Dmel 6.17                                         | 35255           | 1 GTF Gene     | 64       | 821.56                | 00:35:29 |
 | Dmel 6.17                                         | 35255           | 1 GTF Pairwise | 64       | 1836.524              | 01:46:42 |
