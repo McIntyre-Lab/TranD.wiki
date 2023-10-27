@@ -2,7 +2,7 @@
 - [1 GTF Gene Mode - Event ER Output File](#1-gtf-gene-mode---event-er-output-file)
 - [1 GTF Gene Mode - Event EF Output File](#1-gtf-gene-mode---event-ef-output-file)
 - [1 GTF Pairwise Mode - Event Output File](#1-gtf-pairwise-mode---event-output-file)
-- [1 GTF Pairwise Mode - Pairwise Distance Output File](#1-gtf-pairwise-mode---pairwise-distance-output-file)
+- [1 GTF Pairwise Mode - Minimum Pairwise Distance Output File](#1-gtf-pairwise-mode---pairwise-distance-output-file)
 - [2 GTF Pairwise Mode - Pairwise Distance Output File](#2-gtf-pairwise-mode---pairwise-distance-output-file)
 
 # 1 GTF Gene Mode - Event ER Output File
