@@ -195,7 +195,7 @@ trand \
 7. **Optional**: In only pairwise mode, you may select a specific list of transcript pairs to have processed, while the rest are skipped. To do this, enter a CSV file with no header and a list of the pairs in a two column format (transcript_1,transcript_2) with the argument `--subset_file`.
 
 ##### Output:
-1. Output CSV file (called `pairwise_transcript_distance.csv` The distance columns are described in [_transcript_distance_column_descriptions.xlsx_](https://github.com/McIntyre-Lab/TranD/blob/main/docs/transcript_distance_column_descriptions.xlsx) (first 56 columns of output file).
+1. Output CSV file (called `pairwise_transcript_distance.csv`). The distance columns are described [here](https://github.com/McIntyre-Lab/TranD/wiki/Output-File-Column-Descriptions#1-gtf-pairwise-mode---pairwise-distance-output-file).
 2. Box plots of complexity metrics (`complexity_plots.png`) and automatically generated figure legend (`complexity_plots.rtf`) for each transcriptome.
 3. Output CSV file that displays a list of complexity measures (`transcriptome_complexity_counts.csv`).
 4. Various plots described in TranD manuscript and automatically generated figure legends for each.
@@ -295,8 +295,8 @@ trand \
 
 ##### Output:
 1. Output CSV file 
-    a. `pairwise_transcript_distance.csv`) if output category is “all” OR
-    b. `minimum_pairwise_transcript_distance.csv` which includes the transcript distance and minimum distance output for all pairwise transcripts pairs (“all”), all minimum pairs of the first transcriptome to the second transcriptome (“first”), all minimum pairs of the second transcriptome to the first transcriptome (“second”), or the minimum pairs for either the first transcriptome and/or the second transcriptome (“both”). The distance columns are described in [_transcript_distance_column_descriptions.xlsx_](https://github.com/McIntyre-Lab/TranD/blob/main/docs/transcript_distance_column_descriptions.xlsx) (first 56 columns of output file). The minimum distance columns are described in [_minimum_distance_column_descriptions.xlsx_](https://github.com/McIntyre-Lab/TranD/blob/main/docs/minimum_distance_column_descriptions.xlsx) (last 60 columns of output file).
+**    a. `pairwise_transcript_distance.csv`) if output category is “all” OR**
+**    b. `minimum_pairwise_transcript_distance.csv` which includes the transcript distance and minimum distance output for all pairwise transcripts pairs (“all”), all minimum pairs of the first transcriptome to the second transcriptome (“first”), all minimum pairs of the second transcriptome to the first transcriptome (“second”), or the minimum pairs for either the first transcriptome and/or the second transcriptome (“both”). The distance columns are described in [here](https://github.com/McIntyre-Lab/TranD/wiki/Output-File-Column-Descriptions#2-gtf-pairwise-mode---pairwise-distance-output-file). The additional columns added to the pairwise distance file when using minimum mode are described [here](https://github.com/McIntyre-Lab/TranD/wiki/Output-File-Column-Descriptions#2-gtf-pairwise-minimum-mode---pairwise-distance-additional-columns).**
 2. Box plots of complexity metrics (`[name]_complexity_plots.png`) and automatically generated figure legend (`[name]_complexity_plots.rtf`) for each transcriptome, where `[name]` represents the names given to each transcriptome (or “d1” and “d2” as default).
 3. Various plots described in TranD manuscript and automatically generated figure legends for each.
 4. Output CSV file that displays a list of complexity measures for each transcriptome (`[name]_complexity_counts.csv`).
