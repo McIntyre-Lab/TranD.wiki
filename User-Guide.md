@@ -152,7 +152,7 @@ It is very important to note that TranD requires significant time and/or memory 
 
 - 2 GTF Minimum indicates the parameter `-p both` and 2 GTF All indicates `-p all`
 
-| Annotation(s) | Num Transcripts | TranD Mode | Num CPUs | Max Memory Usage (mb) | Time | 
+| Annotation(s) | Num Transcripts | TranD Mode | Num CPUs | Max Memory Usage (mb) | Time (hh:mm:ss) | 
 | ------------- | ------------- | ---------- | -------- | ------ | ---- |
 | [Refseq Human Annotation Mapped to Ensembl Coordinates](https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)#run-gffcompare-on-refseq-gtf-using-ensembl-gtf-file-for-annotation) | 165898 | 1 GTF Gene | 64 | 4800.968 | 20:59:38 |
 | [Refseq Human Annotation Mapped to Ensembl Coordinates](https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl)#run-gffcompare-on-refseq-gtf-using-ensembl-gtf-file-for-annotation) | 165898 | 1 GTF Pairwise | 64 | xx | xx |
