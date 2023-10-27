@@ -4,7 +4,7 @@
 - [1 GTF Pairwise Mode - Event Output File](#1-gtf-pairwise-mode---event-output-file)
 - [1 GTF Pairwise Mode - Pairwise Distance Output File](#1-gtf-pairwise-mode---pairwise-distance-output-file)
 - [2 GTF Pairwise Mode - Pairwise Distance Output File](#2-gtf-pairwise-mode---pairwise-distance-output-file)
-- [2 GTF Pairwise Minimum Mode - Pairwise Distance Additional Columns](#2-gtf-pairwise-mode---pairwise-distance-output-file)
+- [2 GTF Pairwise Minimum Mode - Pairwise Distance Additional Columns](#2-gtf-pairwise-minimum-mode---pairwise-distance-additional-columns)
 
 # 1 GTF Gene Mode - Event ER Output File
 Column Name | Description
