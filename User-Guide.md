@@ -173,8 +173,8 @@ With the input of a single transcriptome (GTF file) TranD can generate 1-GTF ana
 
 Pairwise distances can be calculated for all pairs within a gene and the patterns of splicing (5’/3’ variation, alternate donor/acceptor, alternate exons, intron retentions) as well as the number of nucleotide positions that differ for each metric can summarized.
 
-Disclaimers about Pairwise Mode: 
-- If a gene only has one transcript, it will not be included in the analysis files output by TranD. 
+#### Important Disclaimers about 1GTF Pairwise Mode:
+- **If a gene only has one transcript, it will not be included in the analysis files output by TranD (that gene is completely removed during analysis).**
 - If two transcripts on opposite strands have the same gene identifier, TranD will output a warning and skip comparison of those two transcripts.
 
 #### Typical command line usage:
