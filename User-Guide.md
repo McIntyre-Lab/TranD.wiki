@@ -4,6 +4,7 @@
   * [Important Benchmarking Information](#important-benchmarking-information)
 * [Single Transcriptome Evaluation](#single-transcriptome-evaluation) (TranD 1 GTF)
   * [Pairwise Mode](#pairwise-mode)
+    * [Important Disclaimers](#important-disclaimers-about-1GTF-pairwise-mode)
     * [Typical command line usage](#typical-command-line-usage)
     * [Sample Usage](#sample-usage)
   * [Gene Mode](#gene-mode)
