@@ -5,8 +5,7 @@ A preprint of the TranD manuscript is available [here](https://www.biorxiv.org/c
 
 Citation:
 ```
-Adalena Nanni, James Titus-McQuillan, Oleksandr Moskalenko, Francisco Pardo-Palacios, Zihao Liu, Ana Conesa, Rebekah L. Rogers, Lauren M McIntyre
-bioRxiv 2021.09.28.462251; doi: https://doi.org/10.1101/2021.09.28.462251 
+Nanni, A., Titus-McQuillan, J., Moskalenko, O., Pardo-Palacios, F., Liu, Z., Conesa, A., Rogers, R. L., & McIntyre, L. M. (2021). The evolution of splicing: transcriptome complexity and transcript distances implemented in TranD. https://doi.org/10.1101/2021.09.28.462251 
 ```
 
 # **TranD Table of Contents**
