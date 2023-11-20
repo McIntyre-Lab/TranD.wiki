@@ -1,12 +1,13 @@
 # Welcome to the TranD project!
 <img src="https://github.com/McIntyre-Lab/TranD/blob/main/docs/TranD_logo_white_bg.png" width="445" height="175">
 
-Please cite the following preprint when using TranD: https://www.biorxiv.org/content/10.1101/2021.09.28.462251v1.full
+A preprint of the TranD manuscript is available [here](https://www.biorxiv.org/content/10.1101/2021.09.28.462251v1.full).
+
+Citation:
 ```
 Adalena Nanni, James Titus-McQuillan, Oleksandr Moskalenko, Francisco Pardo-Palacios, Zihao Liu, Ana Conesa, Rebekah L. Rogers, Lauren M McIntyre
 bioRxiv 2021.09.28.462251; doi: https://doi.org/10.1101/2021.09.28.462251 
 ```
-
 
 # **TranD Table of Contents**
 
