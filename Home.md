@@ -1,6 +1,12 @@
 # Welcome to the TranD project!
 <img src="https://github.com/McIntyre-Lab/TranD/blob/main/docs/TranD_logo_white_bg.png" width="445" height="175">
 
+Please cite the following preprint when using TranD: https://www.biorxiv.org/content/10.1101/2021.09.28.462251v1.full
+```
+Adalena Nanni, James Titus-McQuillan, Oleksandr Moskalenko, Francisco Pardo-Palacios, Zihao Liu, Ana Conesa, Rebekah L. Rogers, Lauren M McIntyre
+bioRxiv 2021.09.28.462251; doi: https://doi.org/10.1101/2021.09.28.462251 
+```
+
 
 # **TranD Table of Contents**
 
@@ -13,7 +19,7 @@
 - For a description of the various output files created by TranD and certain key utilities.
 
 ### [TranD Precomputed Data](https://github.com/McIntyre-Lab/TranD/wiki/Precomputed-Files)
-- For sets of TranD precomputed output files for commonly used genomes.
+- Contains TranD precomputed output files for 1GTF and 2GTF usage of TranD, as well as example Transcript Model Maps.
 
 ### [Transcript Model Map](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map)
 - For a detailed guide following the data analysis pipeline used for creating a Transcript Model Map.
