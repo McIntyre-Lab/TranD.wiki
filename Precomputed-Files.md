@@ -61,7 +61,7 @@ This data was computed from pairwise comparisons between genes in two GTF files.
 
 * D. yakuba annotation comparison: Rogers annotation ([Paper](https://pubmed.ncbi.nlm.nih.gov/25273863/)) ([GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dyak_comparison/transform_dyak_rogers.final.gtf)) vs. FlyBase ([GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dyak_comparison/dyak-all-r1.05.gtf_consolidation_all_transcript.gtf)) ([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dyak_comparison/))
 
-* D. simulans annotation comparison: dsim WXD1 annotation (Source: [Chakraborty et al.](https://genome.cshlp.org/content/early/2021/02/09/gr.263442.120)) ([Input](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dsim_fb_vs_new_wxd1/input/)) vs FlyBase (D. simulans [GTF](https://ftp.flybase.net/releases/FB2017_04/dsim_r2.02/gtf/dsim-all-r2.02.gtf.gz) ([Trand Output](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dsim_fb_vs_new_wxd1/])
+* D. simulans annotation comparison: dsim WXD1 annotation (Source: [Chakraborty et al.](https://genome.cshlp.org/content/early/2021/02/09/gr.263442.120)) ([Input](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dsim_fb_vs_new_wxd1/input/)) vs FlyBase (D. simulans [GTF](https://ftp.flybase.net/releases/FB2017_04/dsim_r2.02/gtf/dsim-all-r2.02.gtf.gz)) ([Trand Output](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dsim_fb_vs_new_wxd1/])
 
 # Transcript Model Map
 * Drosophila references (mel v sim) mapped to mel: [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/tmm/mel_tmm)
