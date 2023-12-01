@@ -20,9 +20,10 @@ For more information on how to run and install TranD, see the [User Guide](https
 All steps described below are also implemented as 2 Nextflow scripts: 
 
 ### Input Files
-- _D. melanogaster_ annotation (aka, "mel"): [GTF](https://ftp.flybase.net/releases/FB2017_04/dmel_r6.17/gtf/dmel-all-r6.17.gtf.gz)
-- _D. simulans_ annotation (aka, "sim"): [GTF](https://ftp.flybase.net/releases/FB2017_04/dsim_r2.02/gtf/dsim-all-r2.02.gtf.gz)
+- _D. melanogaster_ FlyBase reference annotation (r6.17) (aka, "mel"): [GTF](https://ftp.flybase.net/releases/FB2017_04/dmel_r6.17/gtf/dmel-all-r6.17.gtf.gz)
+- _D. simulans_ reference annotation (r2.02) (aka, "sim"): [GTF](https://ftp.flybase.net/releases/FB2017_04/dsim_r2.02/gtf/dsim-all-r2.02.gtf.gz)
 - [Annotated ortholog file from FlyBase](https://ftp.flybase.net/releases/FB2017_04/precomputed_files/orthologs/dmel_orthologs_in_drosophila_species_fb_2017_04.tsv.gz)
+    - From the FB2017_04 Release of FlyBase
 
 All steps are described below and in more detailed [documentation](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/documentation/) and [scripts](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dmel617_vs_dsim202/scripts/).
 ***
