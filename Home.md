@@ -3,7 +3,7 @@
 
 A preprint of the TranD manuscript is available [here](https://www.biorxiv.org/content/10.1101/2021.09.28.462251v1.full).
 
-Citation:
+Pre-print Citation:
 ```
 Nanni, A., Titus-McQuillan, J., Moskalenko, O., Pardo-Palacios, F., Liu, Z., 
      Conesa, A., Rogers, R. L., & McIntyre, L. M. (2021). The evolution of splicing: 
