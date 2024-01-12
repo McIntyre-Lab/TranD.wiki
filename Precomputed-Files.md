@@ -61,7 +61,7 @@ This data was computed from pairwise comparisons between genes in two GTF files.
 
 * Human hg38 RefSeq vs. Ensembl (RefSeq Input [GTF](https://ftp.ncbi.nlm.nih.gov/genomes/refseq/vertebrate_mammalian/Homo_sapiens/annotation_releases/109.20210514/GCF_000001405.39_GRCh38.p13/GCF_000001405.39_GRCh38.p13_genomic.gtf.gz) [Assembly Report](https://ftp.ncbi.nlm.nih.gov/genomes/refseq/vertebrate_mammalian/Homo_sapiens/annotation_releases/109.20210514/GCF_000001405.39_GRCh38.p13/GCF_000001405.39_GRCh38.p13_assembly_report.txt)) (Ensembl Input [GTF](http://ftp.ensembl.org/pub/release-104/gtf/homo_sapiens/Homo_sapiens.GRCh38.104.chr_patch_hapl_scaff.gtf.gz)) ([Method](https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl))) ([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/human_hg38_refseq_vs_ensembl/))
 
-* MANE Comparison (Ensembl/Refseq Protein Coding Union vs. MANE): [MANE](https://www.ncbi.nlm.nih.gov/refseq/MANE/) [TranD Output](https://pubmed.ncbi.nlm.nih.gov/25273863/)) ([GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/mane_comparison)
+* MANE Comparison (Ensembl/Refseq Protein Coding Union vs. MANE): [MANE](https://www.ncbi.nlm.nih.gov/refseq/MANE/) [TranD Output](https://pubmed.ncbi.nlm.nih.gov/25273863/)
 
 * D. yakuba annotation comparison: Rogers annotation ([Paper](https://pubmed.ncbi.nlm.nih.gov/25273863/)) ([GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dyak_comparison/transform_dyak_rogers.final.gtf)) vs. Consolidated FlyBase r1.05 ([GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dyak_comparison/dyak-all-r1.05.gtf_consolidation_all_transcript.gtf)) ([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dyak_comparison/TranD_output))
 
@@ -78,14 +78,13 @@ This data was computed from pairwise comparisons between genes in two GTF files.
 
 * Z. mays B73v4 FLAIR vs. Isoseq3 (Raw Data - pending) (IsoSeq3 cluster [GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/z_mays_b73_flair_vs_isoseq/input/B73_R_isoseq3_ISM_IR_filter_ref_FSM_representative.gtf)) (FLAIR [GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/z_mays_b73_flair_vs_isoseq/input/B73_R_FLAIR_ISM_IR_filter_ref_FSM_representative.gtf)) ([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/two_gtf/z_mays_b73_flair_vs_isoseq))
 
-* C. elegans ONT FLAIR vs. Isoseq3 (Raw Data - pending) (IsoSeq3 cluster [GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/celegans_ONT_L1_flair_vs_isoseq/input/L1_isoseq3_ISM_IR_filter_ref_FSM_representative.gtf)) (FLAIR [GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/celegans_ONT_L1_flair_vs_isoseq
-/L1_FLAIR_ISM_IR_filter_ref_FSM_representative.gtf)) ([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/two_gtf/celegans_ONT_L1_flair_vs_isoseq))
+* C. elegans ONT FLAIR vs. Isoseq3 (Raw Data - pending) (IsoSeq3 cluster [GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/celegans_ONT_L1_flair_vs_isoseq/input/L1_isoseq3_ISM_IR_filter_ref_FSM_representative.gtf)) (FLAIR [GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/celegans_ONT_L1_flair_vs_isoseq/L1_FLAIR_ISM_IR_filter_ref_FSM_representative.gtf)) ([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/two_gtf/celegans_ONT_L1_flair_vs_isoseq))
 
 # Transcript Model Map
 * Drosophila references (mel v sim) mapped to mel: [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/tmm/mel_tmm)
 * Drosophila references (mel v sim) mapped to sim: [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/tmm/sim_tmm)
 * Cross-Species Union: [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/tmm/cross_dros_species)
-* HUman (Ensembl vs. Refseq): [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/tmm/human_tmm)
+* Human (Ensembl vs. Refseq): [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/tmm/human_tmm)
 
 # TranD Runtime Chart
 The below table contains more thorough runtimes for some of the above pre-computed output. Use this to predict how much memory/time and how many CPUs will be necessary for running TranD.
