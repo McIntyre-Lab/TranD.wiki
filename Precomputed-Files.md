@@ -32,6 +32,10 @@ This data was computed from pairwise and full gene transcript complements in a s
 ([Input GTF](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/405/GCF_000001405.40_GRCh38.p14/GCF_000001405.40_GRCh38.p14_genomic.gtf.gz))
 ([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/one_gtf/h_sapiens_GRch38p14))
 
+* H. sapiens - GRch38.104
+([Input GTF](http://ftp.ensembl.org/pub/release-104/gtf/homo_sapiens/Homo_sapiens.GRCh38.104.chr_patch_hapl_scaff.gtf.gz))
+([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/one_gtf/h_sapiens_GRch38.104))
+
 * M. musculus - GRCm39
 ([Input GTF](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/635/GCF_000001635.27_GRCm39/GCF_000001635.27_GRCm39_genomic.gtf.gz))
 ([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/one_gtf/m_musculus_GRCm39))
@@ -48,6 +52,10 @@ This data was computed from pairwise and full gene transcript complements in a s
 ([Input GTF](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/902/167/145/GCF_902167145.1_Zm-B73-REFERENCE-NAM-5.0/GCF_902167145.1_Zm-B73-REFERENCE-NAM-5.0_genomic.gtf.gz))
 ([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/one_gtf/z_mays_B73v5))
 
+* Z. mays - Mo17
+([Input GTF](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/003/185/045/GCA_003185045.1_Zm-Mo17-REFERENCE-CAU-1.0/GCA_003185045.1_Zm-Mo17-REFERENCE-CAU-1.0_genomic.gtf.gz))
+([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/one_gtf/z_mays_mo17))
+
 # Two GTF TranD
 This data was computed from pairwise comparisons between genes in two GTF files. Transcripts are compared for each gene pair.
 
@@ -59,9 +67,9 @@ This data was computed from pairwise comparisons between genes in two GTF files.
 
 * D. simulans PacBio FLAIR vs. IsoSeq3 cluster (Raw Data - pending) (IsoSeq3 cluster [GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dros_pb_flair_vs_isoseq3/sim_2_sim_isoseq3cluster_consolidated_transcriptome.gtf)) (FLAIR [GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dros_pb_flair_vs_isoseq3/sim_2_sim_flair_consolidated_transcriptome.gtf)) ([Method](https://github.com/McIntyre-Lab/TranD/wiki/Long-read-Method-Comparison-(Drosophila-PacBio))) ([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dros_pb_flair_vs_isoseq3/TranD_consol_isoseq3cluster_vs_FLAIR_sim_2_sim/))
 
-* D. yakuba annotation comparison: Rogers annotation ([Paper](https://pubmed.ncbi.nlm.nih.gov/25273863/)) ([GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dyak_comparison/transform_dyak_rogers.final.gtf)) vs. FlyBase ([GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dyak_comparison/dyak-all-r1.05.gtf_consolidation_all_transcript.gtf)) ([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dyak_comparison/))
+* D. yakuba annotation comparison: Rogers annotation ([Paper](https://pubmed.ncbi.nlm.nih.gov/25273863/)) ([GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dyak_comparison/transform_dyak_rogers.final.gtf)) vs. Consolidated FlyBase r1.05 ([GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dyak_comparison/dyak-all-r1.05.gtf_consolidation_all_transcript.gtf)) ([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dyak_comparison/TranD_output))
 
-* D. simulans annotation comparison: dsim WXD1 annotation (Source: [Chakraborty et al.](https://genome.cshlp.org/content/early/2021/02/09/gr.263442.120)) ([Input](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dsim_fb_vs_new_wxd1/input/)) vs FlyBase (D. simulans [GTF](https://ftp.flybase.net/releases/FB2017_04/dsim_r2.02/gtf/dsim-all-r2.02.gtf.gz)) ([Trand Output](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dsim_fb_vs_new_wxd1/]))
+* D. simulans annotation comparison: dsim WXD1 annotation (Source: [Chakraborty et al.](https://genome.cshlp.org/content/early/2021/02/09/gr.263442.120)) ([Input](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dsim_fb_vs_new_wxd1/input/)) vs FlyBase (D. simulans [GTF](https://ftp.flybase.net/releases/FB2017_04/dsim_r2.02/gtf/dsim-all-r2.02.gtf.gz)) ([Trand Output](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dsim_fb_vs_new_wxd1/))
 
 # Transcript Model Map
 * Drosophila references (mel v sim) mapped to mel: [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/tmm/mel_tmm)
