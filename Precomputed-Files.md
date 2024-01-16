@@ -61,7 +61,7 @@ This data was computed from pairwise comparisons between genes in two GTF files.
 
 * Human hg38 RefSeq vs. Ensembl (RefSeq Input [GTF](https://ftp.ncbi.nlm.nih.gov/genomes/refseq/vertebrate_mammalian/Homo_sapiens/annotation_releases/109.20210514/GCF_000001405.39_GRCh38.p13/GCF_000001405.39_GRCh38.p13_genomic.gtf.gz) [Assembly Report](https://ftp.ncbi.nlm.nih.gov/genomes/refseq/vertebrate_mammalian/Homo_sapiens/annotation_releases/109.20210514/GCF_000001405.39_GRCh38.p13/GCF_000001405.39_GRCh38.p13_assembly_report.txt)) (Ensembl Input [GTF](http://ftp.ensembl.org/pub/release-104/gtf/homo_sapiens/Homo_sapiens.GRCh38.104.chr_patch_hapl_scaff.gtf.gz)) ([Method](https://github.com/McIntyre-Lab/TranD/wiki/Human-Annotation-Comparison-(RefSeq-vs.-Ensembl))) ([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/human_hg38_refseq_vs_ensembl/))
 
-* MANE Comparison (Ensembl/Refseq Protein Coding Union vs. MANE): [MANE](https://www.ncbi.nlm.nih.gov/refseq/MANE/) [TranD Output](https://pubmed.ncbi.nlm.nih.gov/25273863/)
+* MANE Comparison (Ensembl/Refseq Protein Coding Union vs. MANE): [Information about MANE](https://www.ncbi.nlm.nih.gov/refseq/MANE/) | [TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/mane_comparison/)
 
 * D. yakuba annotation comparison: Rogers annotation ([Paper](https://pubmed.ncbi.nlm.nih.gov/25273863/)) ([GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dyak_comparison/transform_dyak_rogers.final.gtf)) vs. Consolidated FlyBase r1.05 ([GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dyak_comparison/dyak-all-r1.05.gtf_consolidation_all_transcript.gtf)) ([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/dyak_comparison/TranD_output))
 
