@@ -78,7 +78,7 @@ This data was computed from pairwise comparisons between genes in two GTF files.
 
 * Z. mays B73v4 FLAIR vs. Isoseq3 (Raw Data - pending) (IsoSeq3 cluster [GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/z_mays_b73_flair_vs_isoseq/input/B73_R_isoseq3_ISM_IR_filter_ref_FSM_representative.gtf)) (FLAIR [GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/z_mays_b73_flair_vs_isoseq/input/B73_R_FLAIR_ISM_IR_filter_ref_FSM_representative.gtf)) ([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/z_mays_b73_flair_vs_isoseq/))
 
-* C. elegans ONT FLAIR vs. Isoseq3 (Raw Data - pending) (IsoSeq3 cluster [GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/celegans_ont_flair_vs_isoseq/input/L1_isoseq3_ISM_IR_filter_ref_FSM_representative.gtf)) (FLAIR [GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/celegans_ont_flair_vs_isoseq/L1_FLAIR_ISM_IR_filter_ref_FSM_representative.gtf)) ([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/two_gtf/celegans_ont_flair_vs_isoseq))
+* C. elegans ONT FLAIR vs. Isoseq3 (Raw Data - pending) (IsoSeq3 cluster [GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/celegans_ont_flair_vs_isoseq/input/L1_isoseq3_ISM_IR_filter_ref_FSM_representative.gtf)) (FLAIR [GTF](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/celegans_ont_flair_vs_isoseq/L1_FLAIR_ISM_IR_filter_ref_FSM_representative.gtf)) ([TranD Output](https://data.rc.ufl.edu/pub/mcintyre/trand/two_gtf/celegans_ont_flair_vs_isoseq3/))
 
 # Transcript Model Map
 * Drosophila references (mel v sim) mapped to mel: [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/tmm/mel_tmm)
