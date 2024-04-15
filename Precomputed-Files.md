@@ -86,6 +86,9 @@ This data was computed from pairwise comparisons between genes in two GTF files.
 * Cross-Species Union: [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/tmm/cross_dros_species)
 * Human (Ensembl vs. Refseq): [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/tmm/human_tmm)
 
+# Other Files
+* The extracted transcript FASTA for five different _Drosophila_ species (melanogaster, simulans, santomea, yakuba, serrata): [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/five_dros_species_transcript_FASTA/)
+
 # TranD Runtime Chart
 The below table contains more thorough runtimes for some of the above pre-computed output. Use this to predict how much memory/time and how many CPUs will be necessary for running TranD.
 
