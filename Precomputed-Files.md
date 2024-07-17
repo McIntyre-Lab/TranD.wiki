@@ -89,6 +89,8 @@ This data was computed from pairwise comparisons between genes in two GTF files.
 # Other Files
 * The extracted transcript FASTA for five different _Drosophila_ species (melanogaster, simulans, santomea, yakuba, serrata): [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/five_dros_species_transcript_FASTA/)
 
+* TranD 1GTF (gene mode) output run on the Ensembl vs. Refseq Union Reference created in the [Transcript Model Map](https://github.com/McIntyre-Lab/TranD/wiki/Create-within-Species-Transcript-Model-Map#3-make-union-reference) process: [Link](https://data.rc.ufl.edu/pub/mcintyre/trand/trand_1gtf_geneMode_hg38_union_UJC/)
+
 # TranD Runtime Chart
 The below table contains more thorough runtimes for some of the above pre-computed output. Use this to predict how much memory/time and how many CPUs will be necessary for running TranD.
 
