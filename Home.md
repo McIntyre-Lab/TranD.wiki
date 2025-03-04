@@ -1,14 +1,14 @@
 # Welcome to the TranD project!
 <img src="https://github.com/McIntyre-Lab/TranD/blob/main/docs/TranD_logo_white_bg.png" width="445" height="175">
 
-A preprint of the TranD manuscript is available [here](https://academic.oup.com/nar/article/52/5/e28/7606259).
+The TranD manuscript is available [here](https://academic.oup.com/nar/article/52/5/e28/7606259).
 
-Pre-print Citation:
+Citation:
 ```
 Nanni, A., Titus-McQuillan, J., Moskalenko, O., Pardo-Palacios, F., Liu, Z., 
      Conesa, A., Rogers, R. L., & McIntyre, L. M. (2024). Nucleotide-level distance metrics to quantify 
      alternative splicing implemented in TranD. 
-     https://doi.org/10.1093/nar/gkae056 
+https://doi.org/10.1093/nar/gkae056 
 ```
 
 # **TranD Table of Contents**
