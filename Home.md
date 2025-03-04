@@ -6,7 +6,8 @@ A preprint of the TranD manuscript is available [here](https://academic.oup.com/
 Pre-print Citation:
 ```
 Nanni, A., Titus-McQuillan, J., Moskalenko, O., Pardo-Palacios, F., Liu, Z., 
-     Conesa, A., Rogers, R. L., & McIntyre, L. M. (2024). Nucleotide-level distance metrics to quantify alternative splicing implemented in TranD. 
+     Conesa, A., Rogers, R. L., & McIntyre, L. M. (2024). Nucleotide-level distance metrics to quantify 
+     alternative splicing implemented in TranD. 
      https://doi.org/10.1093/nar/gkae056 
 ```
 
