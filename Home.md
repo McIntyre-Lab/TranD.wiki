@@ -5,7 +5,11 @@ The TranD manuscript is available [here](https://academic.oup.com/nar/article/52
 
 Citation:
 ```
-Adalena Nanni, James Titus-McQuillan, Kinfeosioluwa S Bankole, Francisco Pardo-Palacios, Sarah Signor, Srna Vlaho, Oleksandr Moskalenko, Alison M Morse, Rebekah L Rogers, Ana Conesa, Lauren M McIntyre. Nucleotide-level distance metrics to quantify alternative splicing implemented in TranD. Nucleic Acids Research, Volume 52, Issue 5, 21 March 2024, Page e28, https://doi.org/10.1093/nar/gkae056
+Adalena Nanni, James Titus-McQuillan, Kinfeosioluwa S Bankole, Francisco Pardo-Palacios, Sarah Signor, 
+Srna Vlaho, Oleksandr Moskalenko, Alison M Morse, Rebekah L Rogers, Ana Conesa, Lauren M McIntyre. 
+Nucleotide-level distance metrics to quantify alternative splicing implemented in TranD. 
+Nucleic Acids Research, Volume 52, Issue 5, 21 March 2024, Page e28, 
+https://doi.org/10.1093/nar/gkae056
 ```
 
 # **TranD Table of Contents**
